@@ -95,6 +95,18 @@ godot --headless --export-release "Android" build/android/ArabicLettersRacing.ap
 
 لبناء **AAB** لمتجر Google Play: افتح `Project > Export > Android` وفعّل `Use Gradle Build` ثم اختر صيغة `Android App Bundle`.
 
+### نسخة موقعة للنشر
+
+الملف المنشور على GitHub مبني بـ debug signing لتتمكن من تثبيته فوراً. للنشر في المتاجر أنشئ مفتاحك الخاص:
+
+```bash
+keytool -genkeypair -v -keystore release.keystore -alias arabicletters \
+  -keyalg RSA -keysize 2048 -validity 10000
+```
+
+ثم ضع مسار المفتاح وكلمة المرور في `Project > Export > Android > Keystore` وصدّر:
+`godot --headless --export-release "Android" build/android/ArabicLettersRacing.aab` (بعد تفعيل Gradle Build).
+
 لبناء **iOS**: صدّر مشروع Xcode من Godot ثم ابنِ IPA على macOS:
 
 ```bash
