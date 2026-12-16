@@ -8,11 +8,13 @@ signal race_completed(summary: Dictionary)
 signal countdown_tick(step: int)
 signal level_restarted
 signal reward_collected(points: int)
+signal options_revealed
 
 const ROW_SPACING := 128.0
 const ROW_COUNT := 4
 const FIRST_ROW_Z := -95.0
 const PROMPT_DISTANCE := 46.0
+const REVEAL_DISTANCE := 18.0
 const THINK_STOP_TIME := 1.15
 const THINK_CRAWL := 0.30
 const RECYCLE_BEHIND := 20.0
@@ -144,6 +146,9 @@ func _process(delta: float) -> void:
 			if dist > RECYCLE_BEHIND:
 				_recycle(r)
 			continue
+		if r.hidden and not r.revealed and dist >= -REVEAL_DISTANCE:
+			r.reveal()
+			options_revealed.emit()
 		if not r.prompted and dist >= -PROMPT_DISTANCE:
 			r.prompted = true
 			_play_prompt(r)

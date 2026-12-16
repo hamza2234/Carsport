@@ -22,6 +22,8 @@ var _option_cards: Array[PanelContainer] = []
 var _option_labels: Array[Label] = []
 var _option_marks: Array[Label] = []
 var _option_audio: Array[String] = ["", "", ""]
+var _option_texts: Array[String] = ["", "", ""]
+var _options_hidden := false
 var _hint_timer := 0.0
 var _hint_shown := false
 var _current_target := ""
@@ -214,6 +216,17 @@ func set_score(score: int, streak: int) -> void:
 	_streak_label.text = ("سلسلة x%d" % streak) if streak > 1 else ""
 
 
+func reveal_options() -> void:
+	if not _options_hidden:
+		return
+	_options_hidden = false
+	for i in _option_labels.size():
+		_option_labels[i].text = _option_texts[i]
+		_option_labels[i].scale = Vector2(0.7, 0.7)
+		var tw := create_tween()
+		tw.tween_property(_option_labels[i], "scale", Vector2.ONE, 0.24).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+
+
 func set_question(index: int, total: int, question: Dictionary) -> void:
 	_counter_label.text = "السؤال %d من %d" % [index + 1, total]
 	_current_target = String(question.get("target_text", ""))
@@ -223,16 +236,20 @@ func set_question(index: int, total: int, question: Dictionary) -> void:
 
 
 func _show_options(question: Dictionary) -> void:
+	_options_hidden = bool(question.get("hidden", false))
 	var options: Array = question.get("options", [])
 	for i in _option_cards.size():
 		var card := _option_cards[i]
 		var text := String((options[i] as Dictionary).get("text", "")) if i < options.size() else ""
+		_option_texts[i] = text
 		_option_labels[i].text = text
 		_option_labels[i].add_theme_color_override("font_color", UiTheme.COL_TEXT)
 		_option_marks[i].add_theme_color_override("font_color", UiTheme.COL_MUTED)
 		_option_audio[i] = String((options[i] as Dictionary).get("audio", "")) if i < options.size() else ""
 		card.add_theme_stylebox_override("panel", UiTheme.stylebox(UiTheme.COL_PANEL_SOFT, 26, Color(1, 1, 1, 0.10), 2, 8))
 		card.modulate = Color(1, 1, 1, 1 if text != "" else 0)
+		if _options_hidden and text != "":
+			_option_labels[i].text = "؟"
 
 
 func _on_card_input(event: InputEvent, index: int) -> void:

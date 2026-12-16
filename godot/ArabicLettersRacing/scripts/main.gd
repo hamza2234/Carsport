@@ -36,6 +36,7 @@ func _ready() -> void:
 	add_child(race)
 	race.setup(car, camera, world)
 	race.prompt_started.connect(_on_prompt_started)
+	race.options_revealed.connect(_on_options_revealed)
 	race.answer_resolved.connect(_on_answer_resolved)
 	race.race_completed.connect(_on_race_completed)
 	race.countdown_tick.connect(_on_countdown_tick)
@@ -120,6 +121,7 @@ func start_level(level_id: int) -> void:
 	var find_lines := {
 		"alif": "cast_find_alif", "waw": "cast_find_waw", "ya": "cast_find_ya",
 		"mixed": "cast_find_mixed", "words": "cast_find_words", "letters": "cast_find_letters",
+		"hunt": "cast_find_letters", "train": "cast_find_train", "memory": "cast_find_memory",
 	}
 	var find_line: String = String(find_lines.get(String(level.get("mode", "listen")), "cast_ready"))
 	Sound.play_voice_queue(["cast_ready", find_line])
@@ -186,6 +188,10 @@ func _on_car_selected(car_id: String) -> void:
 # ------------------------------------------------------------------ race events
 func _on_prompt_started(question: Dictionary, index: int, total: int) -> void:
 	ui.hud.set_question(index, total, question)
+
+
+func _on_options_revealed() -> void:
+	ui.hud.reveal_options()
 
 
 func _on_answer_resolved(correct: bool, question: Dictionary, chosen: String, gained: int) -> void:

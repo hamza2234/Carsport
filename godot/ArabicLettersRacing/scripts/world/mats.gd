@@ -132,9 +132,9 @@ static func building(albedo: Color, emission: bool = false) -> StandardMaterial3
 		})
 		if emission:
 			m.set("emission_enabled", true)
-			m.set("emission", Color(1.0, 0.82, 0.55))
+			m.set("emission", Color(1.0, 0.72, 0.36))
 			m.set("emission_texture", tex("facade_emit"))
-			m.set("emission_energy_multiplier", 1.6)
+			m.set("emission_energy_multiplier", 0.8)
 		return m) as StandardMaterial3D
 
 

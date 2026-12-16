@@ -16,6 +16,7 @@ var _frame_mat: StandardMaterial3D
 var _time := 0.0
 var _state := 0  # 0 idle, 1 opened, 2 exploded
 var _burst: CPUParticles3D
+var _hidden := false
 
 
 func build(opt: Dictionary, lane_index: int, madd_color: Color) -> void:
@@ -113,6 +114,25 @@ func _process(delta: float) -> void:
 		var pulse := 0.85 + 0.35 * sin(_time * 2.6)
 		_panel_mat.emission_energy_multiplier = 1.15 * pulse
 		_panel_mat.albedo_color.a = 0.24 + 0.10 * sin(_time * 2.6)
+
+
+func hide_label() -> void:
+	if _hidden:
+		return
+	_hidden = true
+	label.text = "؟"
+	label.modulate = Color(0.72, 0.80, 1.0, 0.85)
+
+
+func reveal_label() -> void:
+	if not _hidden or _state != 0:
+		return
+	_hidden = false
+	label.text = String(option.get("text", ""))
+	label.modulate = Color(1, 1, 1, 1)
+	var tw := create_tween()
+	label.scale = Vector3(0.55, 0.55, 0.55)
+	tw.tween_property(label, "scale", Vector3.ONE, 0.28).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 
 
 func open() -> void:

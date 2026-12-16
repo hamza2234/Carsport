@@ -254,6 +254,8 @@ MODES = [
     {"id": "words", "title": "الكلمة والصورة", "subtitle": "يسمع كلمة ويختار الكلمة الصحيحة", "icon": "star"},
     {"id": "hunt", "title": "صيد الحروف", "subtitle": "يسمع اسم الحرف ويجمع الحرف", "icon": "trophy"},
     {"id": "complete", "title": "أكمل الكلمة", "subtitle": "يختار المقطع الناقص في الكلمة", "icon": "badge"},
+    {"id": "train", "title": "قطار الحروف", "subtitle": "يختار أول مقطع في الكلمة", "icon": "train"},
+    {"id": "memory", "title": "ذاكرة الحروف", "subtitle": "يسمع الصوت ويختار من الذاكرة", "icon": "memory"},
 ]
 
 WORLDS = [
@@ -307,6 +309,12 @@ LEVELS = [
     {"id": 14, "title": "بطل الحروف", "subtitle": "المرحلة الأخيرة", "madd": "words", "mode": "words",
      "environment": "city_night", "music": "city", "questions": 14, "base_speed": 26.0, "speed_step": 1.4,
      "difficulty": 5},
+    {"id": 15, "title": "قطار الحروف", "subtitle": "أول مقطع في الكلمة", "madd": "words", "mode": "train",
+     "environment": "forest", "music": "forest", "questions": 10, "base_speed": 18.0, "speed_step": 0.9,
+     "difficulty": 3},
+    {"id": 16, "title": "ذاكرة الحروف", "subtitle": "تذكّر الصوت واختر", "madd": "mixed", "mode": "memory",
+     "environment": "city_night", "music": "city", "questions": 10, "base_speed": 20.0, "speed_step": 1.0,
+     "difficulty": 4},
 ]
 
 CARS = [
@@ -386,6 +394,8 @@ def build():
             {"id": "cast_find_mixed", "text": "انتبه، المدود مختلطة!"},
             {"id": "cast_find_words", "text": "اسمع الكلمة واختر الصحيح!"},
             {"id": "cast_find_letters", "text": "اسمع الحرف واختره!"},
+            {"id": "cast_find_train", "text": "رتّب مقاطع الكلمة!"},
+            {"id": "cast_find_memory", "text": "تذكّر الصوت جيداً واختر!"},
             {"id": "cast_stars5", "text": "ممتاز! لقد جمعت خمس نجوم!"},
             {"id": "cast_try_again", "text": "حاول مرة أخرى، أنت تستطيع التعلم!"},
             {"id": "cast_reward", "text": "طريق المكافآت! اجمع النجوم"},

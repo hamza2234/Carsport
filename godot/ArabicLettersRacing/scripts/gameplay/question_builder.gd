@@ -12,6 +12,10 @@ static func build(level: Dictionary, content: Dictionary, count: int, rng: Rando
 			return _build_hunt(level, content, count, rng)
 		"complete":
 			return _build_complete(level, content, count, rng)
+		"train":
+			return _build_train(level, content, count, rng)
+		"memory":
+			return _build_memory(level, content, count, rng)
 		"words":
 			return _build_words(level, content, count, rng)
 		"madd":
@@ -211,6 +215,52 @@ static func _build_complete(level: Dictionary, content: Dictionary, count: int, 
 			"options": _shuffled(options, rng),
 			"explain": "كلمة %s تبدأ بالمقطع %s" % [String(item.get("text", "")), lead],
 		})
+	return questions
+
+
+## قطار الحروف: the announcer says a syllable, the barriers show words that start
+## with it, so the child links sound -> word in the opposite direction of "words".
+static func _build_train(level: Dictionary, content: Dictionary, count: int, rng: RandomNumberGenerator) -> Array:
+	var syllables: Array = content.get("syllables", [])
+	var pool: Array = []
+	for w in content.get("words", []):
+		if String(w.get("lead", "")) != "" and String(w.get("audio", "")) != "":
+			pool.append(w)
+	if pool.is_empty() or syllables.is_empty():
+		return _build_words(level, content, count, rng)
+	var chosen := _shuffled(pool, rng)
+	var questions: Array = []
+	for i in maxi(count, 1):
+		var item: Dictionary = chosen[i % chosen.size()]
+		var lead := String(item.get("lead", ""))
+		var others: Array = []
+		for w in pool:
+			if String(w.get("lead", "")) != lead:
+				others.append(w)
+		others = _shuffled(others, rng)
+		var options := [_option_from(item, true)]
+		for o in others.slice(0, 2):
+			options.append(_option_from(o, false))
+		questions.append({
+			"kind": "train",
+			"prompt_audio": "cast_find_train",
+			"target_text": lead,
+			"target_audio": _syllable_audio(lead, syllables),
+			"madd": String(item.get("madd", "")),
+			"options": _shuffled(options, rng),
+			"explain": "كلمة %s تبدأ بالمقطع %s" % [String(item.get("text", "")), lead],
+		})
+	return questions
+
+
+## ذاكرة الحروف: same syllables as "listen" but every label stays hidden until the
+## row is close, so the child has to hold the sound in memory instead of scanning.
+static func _build_memory(level: Dictionary, content: Dictionary, count: int, rng: RandomNumberGenerator) -> Array:
+	var questions := _build_mixed(level, content, count, rng)
+	for q in questions:
+		var d: Dictionary = q
+		d["hidden"] = true
+		d["prompt_audio"] = "cast_find_memory"
 	return questions
 
 

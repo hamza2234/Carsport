@@ -81,10 +81,20 @@ func _ready() -> void:
 	await get_tree().create_timer(0.9).timeout
 	await _shot("13_reward_gate")
 
-	for mode_level in [6, 8]:
+	for mode_level in [6, 8, 15, 16]:
 		main.start_level(mode_level)
 		await get_tree().create_timer(3.4).timeout
 		await _shot("14_mode_%d" % mode_level)
+		# every level must produce a full question set with exactly one correct option
+		for q in GameState.questions:
+			var d: Dictionary = q
+			var opts: Array = d.get("options", [])
+			var correct := 0
+			for o in opts:
+				if bool((o as Dictionary).get("correct", false)):
+					correct += 1
+			assert(opts.size() == 3 and correct == 1)
+	print("QUESTIONS_OK ", GameState.questions.size())
 
 	print("HARNESS_DONE")
 	get_tree().quit()
