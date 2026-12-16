@@ -10,7 +10,7 @@ signal countdown_tick(step: int)
 const ROW_SPACING := 84.0
 const ROW_COUNT := 4
 const FIRST_ROW_Z := -72.0
-const PROMPT_DISTANCE := 68.0
+const PROMPT_DISTANCE := 52.0
 const RECYCLE_BEHIND := 20.0
 
 var car: CarController

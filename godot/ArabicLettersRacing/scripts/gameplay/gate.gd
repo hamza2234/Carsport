@@ -56,7 +56,7 @@ func build(opt: Dictionary, lane_index: int, madd_color: Color) -> void:
 	label.text = String(opt.get("text", ""))
 	label.font = load("res://assets/fonts/Almarai-ExtraBold.ttf")
 	label.font_size = 260
-	label.pixel_size = 0.0062
+	label.pixel_size = 0.0070
 	label.outline_size = 34
 	label.outline_modulate = Color(0.03, 0.05, 0.12, 0.95)
 	label.modulate = Color(1, 1, 1, 1)

@@ -43,7 +43,7 @@ static func _explain(kind: String, item: Dictionary, content: Dictionary) -> Str
 			hint = String(m.get("hint", ""))
 	if kind == "word":
 		return "كلمة %s فيها %s" % [String(item.get("text", "")), hint]
-	return "%s فيها %s" % [String(item.get("text", "")), hint]
+	return "المقطع %s فيه %s" % [String(item.get("text", "")), hint]
 
 
 static func _pick_distractors_same_letter(item: Dictionary, pool: Array, rng: RandomNumberGenerator) -> Array:

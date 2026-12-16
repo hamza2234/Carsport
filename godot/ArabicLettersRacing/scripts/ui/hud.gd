@@ -16,6 +16,9 @@ var _feedback_hint: Label
 var _feedback_button: Button
 var _countdown: Label
 var _streak_label: Label
+var _option_cards: Array[PanelContainer] = []
+var _option_labels: Array[Label] = []
+var _option_marks: Array[Label] = []
 var _hint_timer := 0.0
 var _hint_shown := false
 var _current_target := ""
@@ -98,6 +101,36 @@ func _build() -> void:
 	_countdown.modulate = Color(1, 1, 1, 0)
 	add_child(_countdown)
 
+	# option strip: mirrors the three 3D gates so the choices stay readable at distance
+	var strip := UiTheme.hbox(14)
+	strip.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
+	strip.offset_left = 26
+	strip.offset_right = -26
+	strip.offset_top = -368
+	strip.offset_bottom = -196
+	strip.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(strip)
+
+	var arrows := ["◀", "▲", "▶"]
+	for i in 3:
+		var card := UiTheme.panel(UiTheme.COL_PANEL_SOFT, 26, Color(1, 1, 1, 0.10))
+		card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		card.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		card.modulate = Color(1, 1, 1, 0)
+		var v := UiTheme.vbox(2)
+		v.alignment = BoxContainer.ALIGNMENT_CENTER
+		var lbl := UiTheme.label("", 46, UiTheme.COL_TEXT, "heavy", HORIZONTAL_ALIGNMENT_CENTER)
+		lbl.text_direction = Control.TEXT_DIRECTION_RTL
+		lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		v.add_child(lbl)
+		var mark := UiTheme.label(arrows[i], 18, UiTheme.COL_MUTED, "bold", HORIZONTAL_ALIGNMENT_CENTER)
+		v.add_child(mark)
+		card.add_child(v)
+		strip.add_child(card)
+		_option_cards.append(card)
+		_option_labels.append(lbl)
+		_option_marks.append(mark)
+
 	# feedback card
 	_feedback = UiTheme.panel(UiTheme.COL_PANEL, 32, UiTheme.COL_GREEN)
 	_feedback.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
@@ -135,6 +168,7 @@ func reset() -> void:
 	_hint_shown = false
 	_hint_timer = 0.0
 	_current_target = ""
+	hide_options()
 
 
 func set_hearts(count: int) -> void:
@@ -152,6 +186,36 @@ func set_question(index: int, total: int, question: Dictionary) -> void:
 	_current_target = String(question.get("target_text", ""))
 	_hint_shown = false
 	_hint_timer = 0.0
+	_show_options(question)
+
+
+func _show_options(question: Dictionary) -> void:
+	var options: Array = question.get("options", [])
+	for i in _option_cards.size():
+		var card := _option_cards[i]
+		var text := String((options[i] as Dictionary).get("text", "")) if i < options.size() else ""
+		_option_labels[i].text = text
+		_option_labels[i].add_theme_color_override("font_color", UiTheme.COL_TEXT)
+		_option_marks[i].add_theme_color_override("font_color", UiTheme.COL_MUTED)
+		card.add_theme_stylebox_override("panel", UiTheme.stylebox(UiTheme.COL_PANEL_SOFT, 26, Color(1, 1, 1, 0.10), 2, 8))
+		card.modulate = Color(1, 1, 1, 1 if text != "" else 0)
+
+
+func highlight_option(lane: int, correct: bool) -> void:
+	if lane < 0 or lane >= _option_cards.size():
+		return
+	var color := UiTheme.COL_GREEN if correct else UiTheme.COL_RED
+	_option_labels[lane].add_theme_color_override("font_color", color)
+	_option_marks[lane].add_theme_color_override("font_color", color)
+	_option_cards[lane].add_theme_stylebox_override("panel", UiTheme.stylebox(UiTheme.COL_PANEL, 26, color, 3, 8))
+	_option_cards[lane].scale = Vector2(1.06, 1.06)
+	var tw := create_tween()
+	tw.tween_property(_option_cards[lane], "scale", Vector2.ONE, 0.25).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+
+
+func hide_options() -> void:
+	for card in _option_cards:
+		card.modulate = Color(1, 1, 1, 0)
 
 
 func show_countdown(text: String) -> void:

@@ -157,11 +157,22 @@ func _on_prompt_started(question: Dictionary, index: int, total: int) -> void:
 
 
 func _on_answer_resolved(correct: bool, question: Dictionary, chosen: String, gained: int) -> void:
+	var options: Array = question.get("options", [])
+	var correct_lane := -1
+	var chosen_lane := -1
+	for i in options.size():
+		if bool((options[i] as Dictionary).get("correct", false)):
+			correct_lane = i
+		if String((options[i] as Dictionary).get("text", "")) == chosen:
+			chosen_lane = i
 	if correct:
 		ui.hud.show_correct(gained, SaveGame.display_name())
+		ui.hud.highlight_option(correct_lane, true)
 		Input.vibrate_handheld(40)
 	else:
 		ui.hud.show_wrong(question, chosen)
+		ui.hud.highlight_option(chosen_lane, false)
+		ui.hud.highlight_option(correct_lane, true)
 		Input.vibrate_handheld(180)
 
 
