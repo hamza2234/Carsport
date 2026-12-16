@@ -8,49 +8,59 @@ on:
 permissions:
   contents: write
 
+env:
+  GODOT_VERSION: 4.4.1
+
 jobs:
   android:
     runs-on: ubuntu-latest
-    container:
-      image: barichello/godot-ci:4.4.1
     steps:
       - uses: actions/checkout@v4
 
-      - name: Toolchain info
-        run: |
-          godot --version
-          echo "ANDROID_HOME=${ANDROID_HOME:-unset}"
-          ls -d /opt/android-sdk /usr/lib/android-sdk /root/android-sdk 2>/dev/null || true
-          ls ~/.local/share/godot/export_templates || true
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
 
-      - name: Configure export environment
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android build tools
+        run: |
+          sdkmanager --install "platform-tools" "platforms;android-34" "build-tools;34.0.0"
+          echo "SDK: $ANDROID_HOME"
+          ls "$ANDROID_HOME/platforms" "$ANDROID_HOME/build-tools"
+
+      - name: Install Godot and export templates
         run: |
           set -e
-          SDK="${ANDROID_HOME:-/opt/android-sdk}"
-          if [ ! -d "$SDK/platforms" ]; then
-            for candidate in /opt/android-sdk /usr/lib/android-sdk /root/android-sdk /usr/local/android-sdk; do
-              if [ -d "$candidate/platforms" ]; then SDK="$candidate"; break; fi
-            done
-          fi
-          echo "Using Android SDK: $SDK"
-          JAVA="$(dirname "$(dirname "$(readlink -f "$(which javac)")")")"
-          echo "Using JDK: $JAVA"
+          BASE="https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable"
+          wget -q "$BASE/Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip" -O /tmp/godot.zip
+          unzip -q /tmp/godot.zip -d /tmp/godot-bin
+          sudo install -m 755 "/tmp/godot-bin/Godot_v${GODOT_VERSION}-stable_linux.x86_64" /usr/local/bin/godot
+          godot --version
 
-          KEYSTORE="$PWD/debug.keystore"
-          if [ ! -f "$KEYSTORE" ]; then
-            keytool -genkeypair -v -keystore "$KEYSTORE" -storepass android -keypass android \
-              -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 10000 \
-              -dname "CN=Android Debug,O=Android,C=US"
-          fi
+          wget -q "$BASE/Godot_v${GODOT_VERSION}-stable_export_templates.tpz" -O /tmp/templates.tpz
+          mkdir -p ~/.local/share/godot/export_templates
+          unzip -q /tmp/templates.tpz -d /tmp/tpl
+          mv /tmp/tpl/templates ~/.local/share/godot/export_templates/${GODOT_VERSION}.stable
+          ls ~/.local/share/godot/export_templates/${GODOT_VERSION}.stable | head
 
+      - name: Configure editor settings
+        run: |
+          set -e
+          keytool -genkeypair -v -keystore "$PWD/debug.keystore" -storepass android -keypass android \
+            -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 10000 \
+            -dname "CN=Android Debug,O=Android,C=US"
           mkdir -p ~/.config/godot
           cat > ~/.config/godot/editor_settings-4.4.tres <<EOF
           [gd_resource type="EditorSettings" format=3]
 
           [resource]
-          export/android/android_sdk_path = "$SDK"
-          export/android/java_sdk_path = "$JAVA"
-          export/android/debug_keystore = "$KEYSTORE"
+          export/android/android_sdk_path = "$ANDROID_HOME"
+          export/android/java_sdk_path = "$JAVA_HOME"
+          export/android/debug_keystore = "$PWD/debug.keystore"
           export/android/debug_keystore_user = "androiddebugkey"
           export/android/debug_keystore_pass = "android"
           EOF
@@ -59,7 +69,7 @@ jobs:
       - name: Import project
         run: |
           cd godot/ArabicLettersRacing
-          godot --headless --editor --quit-after 120 || true
+          godot --headless --import || godot --headless --editor --quit || true
 
       - name: Export APK
         run: |
@@ -71,8 +81,8 @@ jobs:
       - name: Verify APK
         run: |
           cd godot/ArabicLettersRacing
-          AAPT="$(ls -d ${ANDROID_HOME:-/opt/android-sdk}/build-tools/*/aapt2 2>/dev/null | tail -1)"
-          if [ -n "$AAPT" ]; then "$AAPT" dump badging build/android/ArabicLettersRacing.apk | head -5; fi
+          AAPT2="$(ls -d $ANDROID_HOME/build-tools/*/aapt2 | tail -1)"
+          "$AAPT2" dump badging build/android/ArabicLettersRacing.apk | head -8
 
       - uses: actions/upload-artifact@v4
         with:
