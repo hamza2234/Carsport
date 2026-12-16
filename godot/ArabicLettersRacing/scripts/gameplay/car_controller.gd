@@ -7,7 +7,9 @@ signal lane_changed(lane: int)
 
 const LANE_WIDTH := 3.0
 const WHEEL_RADIUS := 0.37
-const MAX_LATERAL := 11.0
+const MAX_LATERAL := 8.5
+const ROAD_HALF := 4.2
+const STEER_METERS_PER_PIXEL := 0.014
 
 var lane := 1
 var target_speed := 0.0
@@ -19,6 +21,8 @@ var stopped := false
 var visual: Node3D
 var wheels: Array = []
 var _steer := 0.0
+var _desired_x := 0.0
+var _steering := false
 var _wheel_angle := 0.0
 var _dust: CPUParticles3D
 var _body_pivot: Node3D
@@ -99,12 +103,36 @@ func request_lane(dir: int) -> void:
 	if next == lane:
 		return
 	lane = next
+	_desired_x = lane_center_x(lane)
 	lane_changed.emit(lane)
 	Sound.play_sfx("whoosh", -6.0, 0.9 + float(lane) * 0.06)
 
 
+## Continuous steering: the finger drag moves the car freely inside the road.
+func steer_by_pixels(dx: float) -> void:
+	if stopped:
+		return
+	_steering = true
+	_desired_x = clampf(_desired_x + dx * STEER_METERS_PER_PIXEL, -ROAD_HALF, ROAD_HALF)
+	lane = clampi(int(round(_desired_x / LANE_WIDTH)) + 1, 0, 2)
+
+
+## Released finger: settle on the nearest lane centre instead of snapping hard.
+func release_steer() -> void:
+	if not _steering:
+		return
+	_steering = false
+	var snapped := clampi(int(round(_desired_x / LANE_WIDTH)) + 1, 0, 2)
+	if snapped != lane:
+		lane = snapped
+		lane_changed.emit(lane)
+	_desired_x = lane_center_x(lane)
+
+
 func reset_to_start() -> void:
 	lane = 1
+	_desired_x = 0.0
+	_steering = false
 	global_position = Vector3(0, 0, 0)
 	velocity = Vector3.ZERO
 	current_speed = 0.0
@@ -135,8 +163,9 @@ func _physics_process(delta: float) -> void:
 		return
 
 	current_speed = move_toward(current_speed, target_speed * speed_scale, acceleration * delta)
-	var desired_x := lane_center_x(lane)
-	var dx := desired_x - global_position.x
+	if not _steering:
+		_desired_x = lane_center_x(lane)
+	var dx := _desired_x - global_position.x
 	var lateral := clampf(dx * 7.0, -MAX_LATERAL, MAX_LATERAL)
 	_steer = lerpf(_steer, lateral / MAX_LATERAL, 1.0 - exp(-delta * 10.0))
 
@@ -145,7 +174,7 @@ func _physics_process(delta: float) -> void:
 	velocity.z = -current_speed
 	move_and_slide()
 
-	global_position.x = clampf(global_position.x, -4.3, 4.3)
+	global_position.x = clampf(global_position.x, -ROAD_HALF - 0.1, ROAD_HALF + 0.1)
 	global_position.y = 0.0
 
 	for i in get_slide_collision_count():

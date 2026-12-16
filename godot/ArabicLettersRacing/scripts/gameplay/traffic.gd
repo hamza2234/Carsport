@@ -4,8 +4,8 @@ extends Node3D
 ## They never collide with the player - they simply move aside when the player
 ## is close, so the road feels alive without adding unfair crashes.
 
-const COUNT := 7
-const SPAWN_AHEAD := 150.0
+const COUNT := 12
+const SPAWN_AHEAD := 170.0
 const DESPAWN_BEHIND := 30.0
 const LANE_WIDTH := 3.0
 const COLORS := [Color(0.85, 0.2, 0.2), Color(0.2, 0.4, 0.8), Color(0.9, 0.75, 0.2),
@@ -64,7 +64,7 @@ func _build_pool() -> void:
 func _place(tc: TrafficCar, z_offset: float, base_speed: float) -> void:
 	tc.lane = _rng.randi_range(0, 2)
 	tc.target_lane = tc.lane
-	tc.speed = base_speed * _rng.randf_range(0.42, 0.66)
+	tc.speed = base_speed * _rng.randf_range(0.45, 0.78)
 	tc.node.visible = true
 	tc.node.position = Vector3(_lane_x(tc.lane), 0.0, (car.global_position.z if car != null else 0.0) + z_offset)
 
@@ -84,8 +84,8 @@ func _process(delta: float) -> void:
 		if gap > DESPAWN_BEHIND:
 			_place(tc, -SPAWN_AHEAD - _rng.randf_range(0.0, 40.0), car.target_speed)
 			continue
-		# move aside when the player is right behind in the same lane
-		if absf(gap) < 22.0 and tc.lane == car.lane:
+		# move aside only when the player is right behind, so the lanes feel busy
+		if absf(gap) < 13.0 and tc.lane == car.lane:
 			tc.target_lane = 0 if tc.lane == 1 else (2 if tc.lane == 0 else 1)
 		var desired := _lane_x(tc.target_lane)
 		node.position.x = lerpf(node.position.x, desired, 1.0 - exp(-delta * 2.2))

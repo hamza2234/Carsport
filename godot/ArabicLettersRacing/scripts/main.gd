@@ -125,6 +125,11 @@ func start_level(level_id: int) -> void:
 	}
 	var find_line: String = String(find_lines.get(String(level.get("mode", "listen")), "cast_ready"))
 	Sound.play_voice_queue(["cast_ready", find_line])
+	ui.hud.set_cards_visible(not bool(level.get("hide_cards", false)))
+	if current_level_id == 1 and not SaveGame.seen_tutorial:
+		SaveGame.seen_tutorial = true
+		SaveGame.save_profile()
+		ui.hud.show_tutorial()
 	ui.hud.set_question(0, GameState.questions.size(), {})
 	Sound.duck_music(false)
 
@@ -212,6 +217,16 @@ func _on_answer_resolved(correct: bool, question: Dictionary, chosen: String, ga
 		ui.hud.highlight_option(chosen_lane, false)
 		ui.hud.highlight_option(correct_lane, true)
 		Input.vibrate_handheld(180)
+		_auto_retry_after_feedback()
+
+
+func _auto_retry_after_feedback() -> void:
+	# Kids should not have to hunt for a button: the same question comes back on its own.
+	await get_tree().create_timer(6.0).timeout
+	if not in_race or not race.awaiting_continue:
+		return
+	ui.hud.hide_feedback_panel()
+	race.resume_after_feedback()
 
 
 func _on_level_restarted() -> void:
@@ -254,11 +269,14 @@ func _unhandled_input(event: InputEvent) -> void:
 			_drag_accum = 0.0
 		else:
 			_dragging = false
+			car.release_steer()
 	elif event is InputEventScreenDrag and _dragging:
 		_accumulate_drag(event.relative.x)
 	elif event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
 		_dragging = event.pressed
 		_drag_accum = 0.0
+		if not event.pressed:
+			car.release_steer()
 	elif event is InputEventMouseMotion and _dragging:
 		_accumulate_drag(event.relative.x)
 	elif event is InputEventKey and event.pressed and not event.echo:
@@ -272,7 +290,9 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _accumulate_drag(dx: float) -> void:
 	_drag_accum += dx
-	var threshold := 58.0 / clampf(SaveGame.drag_sensitivity, 0.25, 3.0)
+	car.steer_by_pixels(dx * clampf(SaveGame.drag_sensitivity, 0.25, 3.0))
+	# A fast flick still counts as one whole lane, so tapping stays easy for kids.
+	var threshold := 120.0 / clampf(SaveGame.drag_sensitivity, 0.25, 3.0)
 	if absf(_drag_accum) >= threshold:
 		car.request_lane(1 if _drag_accum > 0.0 else -1)
 		_drag_accum = 0.0

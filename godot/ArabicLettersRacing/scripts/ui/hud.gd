@@ -24,6 +24,8 @@ var _option_marks: Array[Label] = []
 var _option_audio: Array[String] = ["", "", ""]
 var _option_texts: Array[String] = ["", "", ""]
 var _options_hidden := false
+var _audio_only := false
+var _strip: Control
 var _reveal_pending := false
 var _hint_timer := 0.0
 var _hint_shown := false
@@ -86,7 +88,7 @@ func _build() -> void:
 	bottom.offset_bottom = -176
 	add_child(bottom)
 
-	var hint := UiTheme.label("اسحب يميناً أو يساراً لاختيار المسار", 20, Color(1, 1, 1, 0.55), "regular", HORIZONTAL_ALIGNMENT_RIGHT)
+	var hint := UiTheme.label("اسحب إصبعك يميناً أو يساراً لتقود السيارة", 20, Color(1, 1, 1, 0.55), "regular", HORIZONTAL_ALIGNMENT_RIGHT)
 	hint.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	hint.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	bottom.add_child(hint)
@@ -116,6 +118,7 @@ func _build() -> void:
 	strip.offset_bottom = -196
 	strip.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(strip)
+	_strip = strip
 
 	var arrows := ["◀", "▲", "▶"]
 	for i in 3:
@@ -215,6 +218,15 @@ func set_hearts(count: int) -> void:
 func set_score(score: int, streak: int) -> void:
 	_score_label.text = str(score)
 	_streak_label.text = ("سلسلة x%d" % streak) if streak > 1 else ""
+
+
+## Early levels are sound-first: the letters live only on the 3D barriers.
+func set_cards_visible(value: bool) -> void:
+	_audio_only = not value
+	if _strip != null:
+		_strip.visible = value
+	if not value:
+		hide_options()
 
 
 func reveal_options() -> void:
@@ -330,11 +342,30 @@ func show_wrong(question: Dictionary, _chosen: String) -> void:
 	_feedback_text.text = String(question.get("target_text", ""))
 	_feedback_text.text_direction = Control.TEXT_DIRECTION_RTL
 	_feedback_text.add_theme_color_override("font_color", UiTheme.COL_ACCENT)
-	_feedback_hint.text = "%s\nستعود إلى بداية المرحلة" % String(question.get("explain", ""))
-	_feedback_button.text = "أعد المرحلة"
+	_feedback_hint.text = "%s\nاستمع ثم جرّب نفس السؤال من جديد" % String(question.get("explain", ""))
+	_feedback_button.text = "حاول مرة أخرى"
 	_feedback_button.visible = true
 	_feedback.add_theme_stylebox_override("panel", UiTheme.stylebox(UiTheme.COL_PANEL, 32, UiTheme.COL_RED, 3, 12))
 	_auto_hide_timer = -1.0
+
+
+## First-run explainer: what the child has to do in a sound-first level.
+func show_tutorial() -> void:
+	_feedback.visible = true
+	_feedback.modulate = Color(1, 1, 1, 1)
+	_feedback_title.text = "كيف تلعب؟"
+	_feedback_title.add_theme_color_override("font_color", UiTheme.COL_ACCENT)
+	_feedback_text.text = "🎧"
+	_feedback_text.text_direction = Control.TEXT_DIRECTION_LTR
+	_feedback_hint.text = "اسمع المقطع من السماعة، ثم اسحب إصبعك يميناً أو يساراً لتقود السيارة وادخل الطريق الذي يحمل نفس المقطع."
+	_feedback_button.text = "فهمت، هيا بنا"
+	_feedback_button.visible = true
+	_feedback.add_theme_stylebox_override("panel", UiTheme.stylebox(UiTheme.COL_PANEL, 32, UiTheme.COL_ACCENT, 3, 12))
+	_auto_hide_timer = -1.0
+
+
+func hide_feedback_panel() -> void:
+	_hide_feedback()
 
 
 func _hide_feedback() -> void:

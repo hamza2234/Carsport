@@ -31,6 +31,16 @@ def tts_jobs():
         voc2 = "ممتازة يا" if girl else "ممتاز يا"
         jobs.append((f"praise_{name}", f"{voc} {name}", "-4%"))
         jobs.append((f"great_{name}", f"{voc2} {name}", "-4%"))
+    # Clear "ask" clips: repeat the target twice and say where to go.
+    for s2 in data["syllables"]:
+        t = s2["text"]
+        jobs.append((f"ask_{s2['audio']}", f"{t}، {t}. اذهب إلى طريق {t}", "-12%"))
+    for w in data["words"]:
+        t = w["text"]
+        jobs.append((f"ask_{w['audio']}", f"أين كلمة {t}؟ {t}، {t}. اذهب إلى كلمة {t}", "-10%"))
+    for l2 in data["letters"]:
+        n = str(l2["name"])
+        jobs.append((f"ask_{l2['audio']}", f"أين حرف {n}؟ اذهب إلى حرف {n}، {n}", "-10%"))
     for lv in data["levels"]:
         jobs.append((f"level_{lv['id']}", f"المرحلة {lv['id']}، {lv['title']}", "-6%"))
     return jobs

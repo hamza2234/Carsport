@@ -14,6 +14,7 @@ var sfx_volume: float = 0.85
 var voice_volume: float = 1.0
 var drag_sensitivity: float = 1.0
 var gender: String = "boy"
+var seen_tutorial := false
 const AVATAR_PATH := "user://avatar.png"
 
 signal profile_changed

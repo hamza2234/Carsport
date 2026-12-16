@@ -134,9 +134,10 @@ func _steer_to_answer(correct: bool) -> void:
 		lane = (lane + 1) % 3
 	main.car.lane = lane
 	main.car.global_position.x = main.car.lane_center_x(lane)
+	main.car.speed_scale = 1.0
 	# wait until the row resolves
 	var guard := 0
-	while row.state == 0 and guard < 400:
+	while row.state == 0 and guard < 1500:
 		await get_tree().process_frame
 		guard += 1
 
@@ -144,34 +145,28 @@ func _steer_to_answer(correct: bool) -> void:
 func _finish_level() -> void:
 	var started := Time.get_ticks_msec()
 	var tick := 0
-	while main.race.active and Time.get_ticks_msec() - started < 75000:
+	while main.race.active and Time.get_ticks_msec() - started < 180000:
 		if main.race.awaiting_continue:
 			main.race.resume_after_feedback()
 		var row: QuestionRow = null
-		var best := -1e9
+		var nearest := -1e9
 		for r in main.race.rows:
 			var rr: QuestionRow = r
-			if rr.state == 0:
-				var dist: float = rr.position.z - main.car.global_position.z
-				if dist > best:
-					best = dist
-					row = rr
-		if row != null and best < 30.0:
+			if rr.state == 0 and rr.position.z > nearest:
+				nearest = rr.position.z
+				row = rr
+		if row != null:
+			# Jump close to the next question so a 16-question level runs in seconds.
+			if nearest - main.car.global_position.z < -18.0:
+				main.car.global_position.z = row.position.z + 16.0
+			main.car.speed_scale = 1.0
 			var lane := row.correct_lane()
 			main.car.lane = lane
 			main.car.global_position.x = main.car.lane_center_x(lane)
 		if tick % 90 == 0:
-			var info := ""
-			for i in main.car.get_slide_collision_count():
-				var col: KinematicCollision3D = main.car.get_slide_collision(i)
-				var c: Object = col.get_collider()
-				if c != null:
-					var g: Node = (c as Node).get_parent()
-					info += " [%s lane=%s correct=%s]" % [str(c.get("name")), str(g.get("lane")), str(g.get("is_correct"))]
-			print("FIN z=%.1f stopped=%s paused=%s awaiting=%s lane=%d best=%.1f coll=%d%s" % [
-				main.car.global_position.z, str(main.car.stopped), str(main.race.paused),
-				str(main.race.awaiting_continue), main.car.lane, best,
-				main.car.get_slide_collision_count(), info])
+			print("FIN z=%.1f q=%d/%d correct=%d wrong=%d hearts=%d" % [
+				main.car.global_position.z, GameState.question_index, GameState.questions.size(),
+				GameState.correct_count, GameState.wrong_count, GameState.hearts])
 		tick += 1
 		await get_tree().process_frame
 

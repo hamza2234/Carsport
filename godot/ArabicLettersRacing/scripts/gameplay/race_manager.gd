@@ -10,14 +10,15 @@ signal level_restarted
 signal reward_collected(points: int)
 signal options_revealed
 
-const ROW_SPACING := 128.0
+const ROW_SPACING := 170.0
 const ROW_COUNT := 4
-const FIRST_ROW_Z := -95.0
-const PROMPT_DISTANCE := 46.0
-const REVEAL_DISTANCE := 18.0
-const THINK_STOP_TIME := 1.15
-const THINK_CRAWL := 0.30
-const RECYCLE_BEHIND := 20.0
+const FIRST_ROW_Z := -110.0
+const PROMPT_DISTANCE := 58.0
+const REVEAL_DISTANCE := 22.0
+const THINK_STOP_TIME := 0.9
+const THINK_CRAWL := 0.55
+const RECYCLE_BEHIND := 24.0
+const RETRY_GAP := 120.0
 
 var car: CarController
 var camera: CameraRig
@@ -185,7 +186,12 @@ func _car_lane() -> int:
 
 
 func _prompt_clips(q: Dictionary) -> Array:
-	var clips: Array = [String(q.get("target_audio", ""))]
+	var target := String(q.get("target_audio", ""))
+	var ask := "ask_" + target
+	if Sound.has_voice(ask):
+		# "ذَا، ذَا. اذهب إلى طريق ذَا" - repeats the target and says what to do.
+		return [ask]
+	var clips: Array = [target]
 	var first := true
 	for o in q.get("options", []):
 		var a := String((o as Dictionary).get("audio", ""))
@@ -273,11 +279,13 @@ func _handle_wrong(row: QuestionRow, gate: Gate) -> void:
 	if companion != null:
 		companion.sad()
 	GameState.register_wrong(String(gate.option.get("text", "")))
-	GameState.advance_question()
 	var cg := row.correct_gate()
 	if cg != null:
 		cg.highlight_correct()
-	Sound.play_voice_queue(["ui_wrong", String(row.question.get("target_audio", "")), "cast_try_again"])
+	var target := String(row.question.get("target_audio", ""))
+	var ask := "ask_" + target
+	var repeat: Array = [ask] if Sound.has_voice(ask) else [target]
+	Sound.play_voice_queue(["ui_wrong", "cast_wrong_retry"] + repeat)
 	answer_resolved.emit(false, row.question, String(gate.option.get("text", "")), 0)
 
 
@@ -296,19 +304,45 @@ func resume_after_feedback() -> void:
 		return
 	awaiting_continue = false
 	paused = false
-	# A single mistake sends the child back to the start of the level.
-	restart_level()
+	var row := _last_wrong_row
+	_last_wrong_row = null
+	if GameState.out_of_hearts() or not is_instance_valid(row):
+		_complete_race()
+		return
+	# Give the same question another go instead of restarting the whole level.
+	_retry_row(row)
+	car.speed_scale = 1.0
+	car.resume_car(GameState.level_speed_for(GameState.question_index))
+
+
+func _retry_row(row: QuestionRow) -> void:
+	var color := Content.madd_color(String(GameState.current_level.get("madd", "alif")))
+	row.setup(row.question, color, row.index)
+	var pending: Array = []
+	for r in rows:
+		var rr: QuestionRow = r
+		if rr != row and rr.state == 0:
+			pending.append(rr)
+	pending.sort_custom(func(a, b): return a.position.z > b.position.z)
+	var z := car.global_position.z - RETRY_GAP
+	row.position.z = z
+	row.visible = true
+	for rr in pending:
+		rr.position.z = z - ROW_SPACING
+		z -= ROW_SPACING
 
 
 func _after_answer() -> void:
 	if GameState.streak > 0 and GameState.streak % REWARD_STREAK == 0 and not _reward_pending:
 		_spawn_reward_gate()
-	var answered := GameState.correct_count + GameState.wrong_count
+	var answered := GameState.question_index
 	if answered >= GameState.questions.size():
 		_spawn_finish()
 		return
 	var speed := GameState.level_speed_for(answered)
-	car.target_speed = speed
+	# Full throttle again after a correct answer, with a short boost for the win.
+	car.speed_scale = 1.0
+	car.target_speed = speed + 2.5
 
 
 func _spawn_reward_gate() -> void:

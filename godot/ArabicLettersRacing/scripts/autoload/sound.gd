@@ -166,6 +166,10 @@ func _play_sequence(ids: Array, index: int) -> void:
 	_play_sequence(ids, index + 1)
 
 
+func has_voice(id: String) -> bool:
+	return id != "" and ResourceLoader.exists(VOICE_DIR + id + ".mp3")
+
+
 func is_voice_playing() -> bool:
 	return _voice.playing
 
