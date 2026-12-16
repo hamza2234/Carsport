@@ -1,0 +1,98 @@
+extends Node
+## Loads the shared content database (letters, syllables, words, levels, cars, UI strings).
+
+const DATA_PATH := "res://assets/data/content.json"
+
+var data: Dictionary = {}
+var levels: Array = []
+var syllables: Array = []
+var words: Array = []
+var cars: Array = []
+var names: Array = []
+var madds: Array = []
+var ui: Dictionary = {}
+
+
+func _ready() -> void:
+	reload()
+
+
+func reload() -> void:
+	var f := FileAccess.open(DATA_PATH, FileAccess.READ)
+	if f == null:
+		push_error("content.json not found at %s" % DATA_PATH)
+		return
+	var parsed: Variant = JSON.parse_string(f.get_as_text())
+	if typeof(parsed) != TYPE_DICTIONARY:
+		push_error("content.json is not valid JSON")
+		return
+	data = parsed
+	levels = data.get("levels", [])
+	syllables = data.get("syllables", [])
+	words = data.get("words", [])
+	cars = data.get("cars", [])
+	names = data.get("names", [])
+	madds = data.get("madds", [])
+	ui = data.get("ui_texts", {})
+
+
+func t(key: String, fallback: String = "") -> String:
+	return String(ui.get(key, fallback if fallback != "" else key))
+
+
+func level(index: int) -> Dictionary:
+	if index < 0 or index >= levels.size():
+		return {}
+	return levels[index]
+
+
+func level_by_id(id: int) -> Dictionary:
+	for lv in levels:
+		if int(lv.get("id", -1)) == id:
+			return lv
+	return {}
+
+
+func car_by_id(id: String) -> Dictionary:
+	for c in cars:
+		if String(c.get("id", "")) == id:
+			return c
+	return cars[0] if cars.size() > 0 else {}
+
+
+func syllables_for_madd(madd_id: String) -> Array:
+	var out: Array = []
+	for s in syllables:
+		if String(s.get("madd", "")) == madd_id:
+			out.append(s)
+	return out
+
+
+func madd_name(madd_id: String) -> String:
+	for m in madds:
+		if String(m.get("id", "")) == madd_id:
+			return String(m.get("name", madd_id))
+	return madd_id
+
+
+func madd_color(madd_id: String) -> Color:
+	for m in madds:
+		if String(m.get("id", "")) == madd_id:
+			return Color(String(m.get("color", "#4FC3F7")))
+	return Color.WHITE
+
+
+func madd_hint(madd_id: String) -> String:
+	match madd_id:
+		"alif":
+			return "المد بالألف: فتحة ثم ألف ( ـَا )"
+		"waw":
+			return "المد بالواو: ضمة ثم واو ( ـُو )"
+		"ya":
+			return "المد بالياء: كسرة ثم ياء ( ـِي )"
+		_:
+			return ""
+
+
+func has_voice(id: String) -> bool:
+	return ResourceLoader.exists("res://assets/audio/voice/%s.mp3" % id)

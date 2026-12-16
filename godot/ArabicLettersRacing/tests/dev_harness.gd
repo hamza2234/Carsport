@@ -1,0 +1,139 @@
+extends Node
+## Dev harness: boots the real game, drives it through a scripted session and
+## saves screenshots so the visuals / flow can be reviewed without a device.
+## Run: godot --path . --rendering-driver opengl3 --audio-driver Dummy res://tests/dev_harness.tscn
+
+var main: Node
+var out_dir := "res://shots"
+
+
+func _ready() -> void:
+	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(out_dir))
+	main = load("res://scenes/main.tscn").instantiate()
+	add_child(main)
+	await get_tree().create_timer(1.2).timeout
+	await _shot("01_menu")
+
+	# car beauty shots
+	main.camera.attract = false
+	main.camera.set_process(false)
+	main.camera.global_position = Vector3(4.6, 2.1, -5.4)
+	main.camera.look_at(Vector3(0, 0.7, 0), Vector3.UP)
+	await get_tree().create_timer(0.3).timeout
+	await _shot("00_car_front")
+	main.camera.global_position = Vector3(-4.4, 2.0, 5.6)
+	main.camera.look_at(Vector3(0, 0.75, 0), Vector3.UP)
+	await get_tree().create_timer(0.3).timeout
+	await _shot("00_car_rear")
+	main.camera.set_process(true)
+	main.camera.attract = true
+
+	# levels + garage + settings screens
+	main.ui.show_only("levels")
+	await get_tree().create_timer(0.5).timeout
+	await _shot("02_levels")
+	main.ui.show_only("garage")
+	await get_tree().create_timer(0.5).timeout
+	await _shot("03_garage")
+	main.ui.show_only("settings")
+	await get_tree().create_timer(0.5).timeout
+	await _shot("04_settings")
+
+	# start level 1
+	main.start_level(1)
+	await get_tree().create_timer(1.0).timeout
+	await _shot("05_countdown")
+	await get_tree().create_timer(3.2).timeout
+	await _shot("06_race_start")
+	await get_tree().create_timer(2.4).timeout
+	await _shot("07_approaching")
+
+	# steer into the correct gate of the nearest pending row, then a wrong one
+	await _steer_to_answer(true)
+	await get_tree().create_timer(1.1).timeout
+	await _shot("08_correct")
+	await get_tree().create_timer(2.0).timeout
+	await _steer_to_answer(false)
+	await get_tree().create_timer(1.2).timeout
+	await _shot("09_wrong")
+	main.race.resume_after_feedback()
+	await get_tree().create_timer(2.5).timeout
+	await _shot("10_resume")
+
+	# finish the level quickly by answering everything correctly
+	await _finish_level()
+	await get_tree().create_timer(1.2).timeout
+	await _shot("11_result")
+
+	print("HARNESS_DONE")
+	get_tree().quit()
+
+
+func _steer_to_answer(correct: bool) -> void:
+	var row: QuestionRow = null
+	var best := -1e9
+	for r in main.race.rows:
+		var rr: QuestionRow = r
+		if rr.state == 0:
+			var dist: float = rr.position.z - main.car.global_position.z
+			if dist > best:
+				best = dist
+				row = rr
+	if row == null:
+		return
+	var lane := row.correct_lane()
+	if not correct:
+		lane = (lane + 1) % 3
+	main.car.lane = lane
+	main.car.global_position.x = main.car.lane_center_x(lane)
+	# wait until the row resolves
+	var guard := 0
+	while row.state == 0 and guard < 400:
+		await get_tree().process_frame
+		guard += 1
+
+
+func _finish_level() -> void:
+	var started := Time.get_ticks_msec()
+	var tick := 0
+	while main.race.active and Time.get_ticks_msec() - started < 75000:
+		if main.race.awaiting_continue:
+			main.race.resume_after_feedback()
+		var row: QuestionRow = null
+		var best := -1e9
+		for r in main.race.rows:
+			var rr: QuestionRow = r
+			if rr.state == 0:
+				var dist: float = rr.position.z - main.car.global_position.z
+				if dist > best:
+					best = dist
+					row = rr
+		if row != null and best < 30.0:
+			var lane := row.correct_lane()
+			main.car.lane = lane
+			main.car.global_position.x = main.car.lane_center_x(lane)
+		if tick % 90 == 0:
+			var info := ""
+			for i in main.car.get_slide_collision_count():
+				var col: KinematicCollision3D = main.car.get_slide_collision(i)
+				var c: Object = col.get_collider()
+				if c != null:
+					var g: Node = (c as Node).get_parent()
+					info += " [%s lane=%s correct=%s]" % [str(c.get("name")), str(g.get("lane")), str(g.get("is_correct"))]
+			print("FIN z=%.1f stopped=%s paused=%s awaiting=%s lane=%d best=%.1f coll=%d%s" % [
+				main.car.global_position.z, str(main.car.stopped), str(main.race.paused),
+				str(main.race.awaiting_continue), main.car.lane, best,
+				main.car.get_slide_collision_count(), info])
+		tick += 1
+		await get_tree().process_frame
+
+
+func _shot(name: String) -> void:
+	await RenderingServer.frame_post_draw
+	var img := get_viewport().get_texture().get_image()
+	var path := "%s/%s.png" % [out_dir, name]
+	img.save_png(path)
+	var car_z: float = main.car.global_position.z
+	print("SHOT ", path, " z=%.1f spd=%.1f correct=%d wrong=%d hearts=%d q=%d" % [
+		car_z, main.car.current_speed, GameState.correct_count, GameState.wrong_count,
+		GameState.hearts, GameState.question_index])

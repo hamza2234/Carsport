@@ -1,0 +1,278 @@
+extends Control
+## In-race HUD: hearts, score, question counter, listen button, feedback panels.
+
+signal pause_pressed
+signal continue_pressed
+signal listen_pressed
+
+var _hearts: Array[TextureRect] = []
+var _score_label: Label
+var _counter_label: Label
+var _listen_btn: Button
+var _feedback: PanelContainer
+var _feedback_title: Label
+var _feedback_text: Label
+var _feedback_hint: Label
+var _feedback_button: Button
+var _countdown: Label
+var _streak_label: Label
+var _option_cards: Array[PanelContainer] = []
+var _option_labels: Array[Label] = []
+var _option_marks: Array[Label] = []
+var _hint_timer := 0.0
+var _hint_shown := false
+var _current_target := ""
+var _auto_hide_timer := -1.0
+
+
+func _ready() -> void:
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	mouse_filter = Control.MOUSE_FILTER_PASS
+	_build()
+
+
+func _build() -> void:
+	var top := UiTheme.hbox(12)
+	top.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
+	top.offset_left = 20
+	top.offset_right = -20
+	top.offset_top = 22
+	top.offset_bottom = 96
+	add_child(top)
+
+	var hearts := UiTheme.hbox(2)
+	for i in 3:
+		var h := UiTheme.icon_texture("heart", 40, UiTheme.COL_RED)
+		_hearts.append(h)
+		hearts.add_child(h)
+	top.add_child(hearts)
+
+	var score_pill := UiTheme.panel(UiTheme.COL_PANEL_SOFT, 24)
+	var score_h := UiTheme.hbox(8)
+	score_h.add_child(UiTheme.icon_texture("star", 26, UiTheme.COL_ACCENT))
+	_score_label = UiTheme.label("0", 28, UiTheme.COL_ACCENT, "heavy", HORIZONTAL_ALIGNMENT_LEFT)
+	score_h.add_child(_score_label)
+	score_pill.add_child(score_h)
+	top.add_child(score_pill)
+
+	_streak_label = UiTheme.label("", 22, UiTheme.COL_GREEN, "bold", HORIZONTAL_ALIGNMENT_LEFT)
+	top.add_child(_streak_label)
+	top.add_child(UiTheme.spacer())
+
+	var pause := UiTheme.icon_button("pause", 64)
+	pause.pressed.connect(func() -> void:
+		Sound.play_sfx("click")
+		pause_pressed.emit())
+	top.add_child(pause)
+
+	_counter_label = UiTheme.label("", 24, UiTheme.COL_TEXT, "bold", HORIZONTAL_ALIGNMENT_CENTER)
+	_counter_label.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
+	_counter_label.offset_top = 100
+	_counter_label.offset_bottom = 142
+	add_child(_counter_label)
+
+	# bottom: listen button + swipe hint
+	var bottom := UiTheme.hbox(12)
+	bottom.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
+	bottom.offset_left = 24
+	bottom.offset_right = -24
+	bottom.offset_top = -190
+	bottom.offset_bottom = -34
+	add_child(bottom)
+
+	var hint := UiTheme.label("اسحب يميناً أو يساراً لاختيار المسار", 20, Color(1, 1, 1, 0.55), "regular", HORIZONTAL_ALIGNMENT_RIGHT)
+	hint.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	hint.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	bottom.add_child(hint)
+
+	_listen_btn = UiTheme.icon_button("speaker", 96)
+	_listen_btn.pressed.connect(func() -> void:
+		Sound.play_sfx("click")
+		listen_pressed.emit())
+	bottom.add_child(_listen_btn)
+
+	# countdown
+	_countdown = UiTheme.label("", 140, UiTheme.COL_ACCENT, "heavy", HORIZONTAL_ALIGNMENT_CENTER)
+	_countdown.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
+	_countdown.offset_left = -200
+	_countdown.offset_right = 200
+	_countdown.offset_top = -140
+	_countdown.offset_bottom = 140
+	_countdown.modulate = Color(1, 1, 1, 0)
+	add_child(_countdown)
+
+	# option strip: mirrors the three 3D gates so the choices stay readable at distance
+	var strip := UiTheme.hbox(14)
+	strip.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
+	strip.offset_left = 26
+	strip.offset_right = -26
+	strip.offset_top = -368
+	strip.offset_bottom = -196
+	strip.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(strip)
+
+	var arrows := ["◀", "▲", "▶"]
+	for i in 3:
+		var card := UiTheme.panel(UiTheme.COL_PANEL_SOFT, 26, Color(1, 1, 1, 0.10))
+		card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		card.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		card.modulate = Color(1, 1, 1, 0)
+		var v := UiTheme.vbox(2)
+		v.alignment = BoxContainer.ALIGNMENT_CENTER
+		var lbl := UiTheme.label("", 46, UiTheme.COL_TEXT, "heavy", HORIZONTAL_ALIGNMENT_CENTER)
+		lbl.text_direction = Control.TEXT_DIRECTION_RTL
+		lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		v.add_child(lbl)
+		var mark := UiTheme.label(arrows[i], 18, UiTheme.COL_MUTED, "bold", HORIZONTAL_ALIGNMENT_CENTER)
+		v.add_child(mark)
+		card.add_child(v)
+		strip.add_child(card)
+		_option_cards.append(card)
+		_option_labels.append(lbl)
+		_option_marks.append(mark)
+
+	# feedback card
+	_feedback = UiTheme.panel(UiTheme.COL_PANEL, 32, UiTheme.COL_GREEN)
+	_feedback.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
+	_feedback.offset_left = -300
+	_feedback.offset_right = 300
+	_feedback.offset_top = -230
+	_feedback.offset_bottom = 190
+	_feedback.visible = false
+	add_child(_feedback)
+
+	var fv := UiTheme.vbox(14)
+	_feedback_title = UiTheme.label("", 44, UiTheme.COL_GREEN, "heavy", HORIZONTAL_ALIGNMENT_CENTER)
+	fv.add_child(_feedback_title)
+	_feedback_text = UiTheme.label("", 76, UiTheme.COL_ACCENT, "heavy", HORIZONTAL_ALIGNMENT_CENTER)
+	fv.add_child(_feedback_text)
+	_feedback_hint = UiTheme.label("", 24, UiTheme.COL_TEXT, "regular", HORIZONTAL_ALIGNMENT_CENTER)
+	_feedback_hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_feedback_hint.custom_minimum_size = Vector2(0, 70)
+	fv.add_child(_feedback_hint)
+	_feedback_button = UiTheme.button("متابعة", 30, true, 76)
+	_feedback_button.pressed.connect(func() -> void:
+		Sound.play_sfx("click")
+		_hide_feedback()
+		continue_pressed.emit())
+	fv.add_child(_feedback_button)
+	_feedback.add_child(fv)
+
+
+func reset() -> void:
+	set_hearts(3)
+	set_score(0, 0)
+	_hide_feedback()
+	_countdown.modulate = Color(1, 1, 1, 0)
+	_counter_label.text = ""
+	_hint_shown = false
+	_hint_timer = 0.0
+	_current_target = ""
+	hide_options()
+
+
+func set_hearts(count: int) -> void:
+	for i in _hearts.size():
+		_hearts[i].modulate = UiTheme.COL_RED if i < count else Color(1, 1, 1, 0.16)
+
+
+func set_score(score: int, streak: int) -> void:
+	_score_label.text = str(score)
+	_streak_label.text = ("سلسلة x%d" % streak) if streak > 1 else ""
+
+
+func set_question(index: int, total: int, question: Dictionary) -> void:
+	_counter_label.text = "السؤال %d من %d" % [index + 1, total]
+	_current_target = String(question.get("target_text", ""))
+	_hint_shown = false
+	_hint_timer = 0.0
+	_show_options(question)
+
+
+func _show_options(question: Dictionary) -> void:
+	var options: Array = question.get("options", [])
+	for i in _option_cards.size():
+		var card := _option_cards[i]
+		var text := String((options[i] as Dictionary).get("text", "")) if i < options.size() else ""
+		_option_labels[i].text = text
+		_option_labels[i].add_theme_color_override("font_color", UiTheme.COL_TEXT)
+		_option_marks[i].add_theme_color_override("font_color", UiTheme.COL_MUTED)
+		card.add_theme_stylebox_override("panel", UiTheme.stylebox(UiTheme.COL_PANEL_SOFT, 26, Color(1, 1, 1, 0.10), 2, 8))
+		card.modulate = Color(1, 1, 1, 1 if text != "" else 0)
+
+
+func highlight_option(lane: int, correct: bool) -> void:
+	if lane < 0 or lane >= _option_cards.size():
+		return
+	var color := UiTheme.COL_GREEN if correct else UiTheme.COL_RED
+	_option_labels[lane].add_theme_color_override("font_color", color)
+	_option_marks[lane].add_theme_color_override("font_color", color)
+	_option_cards[lane].add_theme_stylebox_override("panel", UiTheme.stylebox(UiTheme.COL_PANEL, 26, color, 3, 8))
+	_option_cards[lane].scale = Vector2(1.06, 1.06)
+	var tw := create_tween()
+	tw.tween_property(_option_cards[lane], "scale", Vector2.ONE, 0.25).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+
+
+func hide_options() -> void:
+	for card in _option_cards:
+		card.modulate = Color(1, 1, 1, 0)
+
+
+func show_countdown(text: String) -> void:
+	_countdown.text = text
+	_countdown.modulate = Color(1, 1, 1, 1)
+	_countdown.scale = Vector2(1.4, 1.4)
+	var tw := create_tween()
+	tw.set_parallel(true)
+	tw.tween_property(_countdown, "scale", Vector2.ONE, 0.35).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tw.tween_property(_countdown, "modulate", Color(1, 1, 1, 0), 0.9).set_delay(0.25)
+
+
+func show_correct(gained: int, name_hint: String) -> void:
+	_feedback.visible = true
+	_feedback_title.text = "أحسنت يا %s!" % name_hint
+	_feedback_title.add_theme_color_override("font_color", UiTheme.COL_GREEN)
+	_feedback_text.text = "+%d" % gained
+	_feedback_text.text_direction = Control.TEXT_DIRECTION_LTR
+	_feedback_text.add_theme_color_override("font_color", UiTheme.COL_ACCENT)
+	_feedback_hint.text = "إجابة صحيحة"
+	_feedback_button.visible = false
+	_feedback.add_theme_stylebox_override("panel", UiTheme.stylebox(UiTheme.COL_PANEL, 32, UiTheme.COL_GREEN, 3, 12))
+	_feedback.modulate = Color(1, 1, 1, 0)
+	var tw := create_tween()
+	tw.tween_property(_feedback, "modulate", Color(1, 1, 1, 1), 0.15)
+	tw.tween_interval(1.1)
+	tw.tween_property(_feedback, "modulate", Color(1, 1, 1, 0), 0.3)
+	_auto_hide_timer = 1.5
+
+
+func show_wrong(question: Dictionary, _chosen: String) -> void:
+	_feedback.visible = true
+	_feedback.modulate = Color(1, 1, 1, 1)
+	_feedback_title.text = "الإجابة الصحيحة"
+	_feedback_title.add_theme_color_override("font_color", UiTheme.COL_ACCENT)
+	_feedback_text.text = String(question.get("target_text", ""))
+	_feedback_text.text_direction = Control.TEXT_DIRECTION_RTL
+	_feedback_text.add_theme_color_override("font_color", UiTheme.COL_ACCENT)
+	_feedback_hint.text = String(question.get("explain", ""))
+	_feedback_button.visible = true
+	_feedback.add_theme_stylebox_override("panel", UiTheme.stylebox(UiTheme.COL_PANEL, 32, UiTheme.COL_RED, 3, 12))
+	_auto_hide_timer = -1.0
+
+
+func _hide_feedback() -> void:
+	_feedback.visible = false
+	_auto_hide_timer = -1.0
+
+
+func _process(delta: float) -> void:
+	if _auto_hide_timer > 0.0:
+		_auto_hide_timer -= delta
+		if _auto_hide_timer <= 0.0:
+			_hide_feedback()
+	if not _hint_shown and _current_target != "" and _feedback.visible == false:
+		_hint_timer += delta
+		if _hint_timer > 7.0:
+			_hint_shown = true
+			_feedback_hint.text = ""
+			_counter_label.text = _counter_label.text + "   •   %s" % _current_target

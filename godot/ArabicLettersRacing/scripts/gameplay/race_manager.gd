@@ -1,0 +1,317 @@
+class_name RaceManager
+extends Node3D
+## Owns the question flow: spawns rows ahead, plays prompts, judges answers.
+
+signal prompt_started(question: Dictionary, index: int, total: int)
+signal answer_resolved(correct: bool, question: Dictionary, chosen_text: String, gained: int)
+signal race_completed(summary: Dictionary)
+signal countdown_tick(step: int)
+
+const ROW_SPACING := 84.0
+const ROW_COUNT := 4
+const FIRST_ROW_Z := -72.0
+const PROMPT_DISTANCE := 52.0
+const RECYCLE_BEHIND := 20.0
+
+var car: CarController
+var camera: CameraRig
+var world: WorldBuilder
+var rows: Array = []
+var active := false
+var paused := false
+var awaiting_continue := false
+
+var _next_assign := 0
+var _countdown := 0.0
+var _countdown_step := -1
+var _finish_z := 0.0
+var _finish_spawned := false
+var _finish_arch: Node3D
+var _last_wrong_row: QuestionRow
+var _finish_pending := false
+var _hint_elapsed := 0.0
+
+
+func setup(car_ref: CarController, cam: CameraRig, world_ref: WorldBuilder) -> void:
+	car = car_ref
+	camera = cam
+	world = world_ref
+	car.hit_gate.connect(_on_car_hit_gate)
+
+
+func start_level(level: Dictionary) -> void:
+	_clear_rows()
+	GameState.start_level(level)
+	world.apply_environment(String(level.get("environment", "city")))
+	car.reset_to_start()
+	car.target_speed = 0.0
+	car.stopped = true
+	active = true
+	paused = false
+	awaiting_continue = false
+	_finish_pending = false
+	_finish_spawned = false
+	_finish_z = 0.0
+	_next_assign = 0
+	_last_wrong_row = null
+	_hint_elapsed = 0.0
+
+	for i in ROW_COUNT:
+		var row := QuestionRow.new()
+		row.name = "Row%d" % i
+		row.position = Vector3(0, 0, FIRST_ROW_Z - float(i) * ROW_SPACING)
+		add_child(row)
+		rows.append(row)
+
+	var color := Content.madd_color(String(level.get("madd", "alif")))
+	for i in ROW_COUNT:
+		if i < GameState.questions.size():
+			rows[i].setup(GameState.questions[i], color, i)
+		else:
+			rows[i].hide_row()
+	_next_assign = ROW_COUNT
+
+	_countdown = 3.4
+	_countdown_step = -1
+	Sound.start_engine()
+	Sound.duck_music(false)
+
+
+func stop_level() -> void:
+	active = false
+	paused = false
+	Sound.stop_engine()
+	_clear_rows()
+
+
+func _clear_rows() -> void:
+	for r in rows:
+		if is_instance_valid(r):
+			r.queue_free()
+	rows.clear()
+	if is_instance_valid(_finish_arch):
+		_finish_arch.queue_free()
+	_finish_arch = null
+
+
+func _process(delta: float) -> void:
+	if not active:
+		return
+	if _countdown > 0.0:
+		_tick_countdown(delta)
+		return
+	if paused:
+		return
+
+	world.update_for_car(car.global_position.z)
+	var car_z := car.global_position.z
+	var car_lane := _car_lane()
+
+	for row in rows:
+		var r: QuestionRow = row
+		if r.state == 2:
+			continue
+		# Signed distance: negative while the row is still ahead of the car.
+		var dist := r.position.z - car_z
+		if r.state == 1:
+			if dist > RECYCLE_BEHIND:
+				_recycle(r)
+			continue
+		if not r.prompted and dist >= -PROMPT_DISTANCE:
+			r.prompted = true
+			_play_prompt(r)
+		# A prompted row that the car reached (or slipped past) is judged once.
+		if r.prompted and dist >= -0.9:
+			_resolve(r, car_lane)
+
+	if _finish_spawned and _finish_z != 0.0 and car_z < _finish_z:
+		_complete_race()
+
+	Sound.set_engine_pitch(0.72 + clampf(car.current_speed / 34.0, 0.0, 0.9))
+
+
+func _tick_countdown(delta: float) -> void:
+	_countdown -= delta
+	var step := int(ceil(_countdown))
+	if step != _countdown_step and step <= 3 and step >= 1:
+		_countdown_step = step
+		Sound.play_sfx("beep", 0.0, 1.0 + (3 - step) * 0.08)
+		countdown_tick.emit(step)
+	if _countdown <= 0.0:
+		countdown_tick.emit(0)
+		Sound.play_voice("ui_go")
+		Sound.play_sfx("whoosh", 2.0, 1.2)
+		car.stopped = false
+		car.target_speed = GameState.level_speed_for(0)
+		car.current_speed = 2.0
+
+
+func _car_lane() -> int:
+	var lane := int(round(car.global_position.x / 3.0)) + 1
+	return clampi(lane, 0, 2)
+
+
+func _play_prompt(row: QuestionRow) -> void:
+	var q := row.question
+	Sound.play_voice_queue([String(q.get("prompt_audio", "ui_prompt_mixed")), String(q.get("target_audio", ""))])
+	prompt_started.emit(q, row.index, GameState.questions.size())
+	_hint_elapsed = 0.0
+
+
+func replay_question() -> void:
+	var q := GameState.current_question()
+	if q.is_empty():
+		return
+	Sound.play_voice(String(q.get("target_audio", "")), true)
+
+
+func _resolve(row: QuestionRow, car_lane: int) -> void:
+	row.state = 1
+	var gate := row.gate_for_lane(car_lane)
+	if gate == null:
+		return
+	if gate.is_correct:
+		gate.open()
+		Sound.play_sfx("success", 0.0)
+		camera.add_shake(0.14)
+		var gained := GameState.register_correct(String(gate.option.get("text", "")))
+		GameState.advance_question()
+		Sound.praise_for(SaveGame.display_name(), GameState.correct_count)
+		answer_resolved.emit(true, row.question, String(gate.option.get("text", "")), gained)
+		_after_answer()
+	else:
+		_handle_wrong(row, gate)
+
+
+func _on_car_hit_gate(gate_node: Node) -> void:
+	if not active or paused:
+		return
+	var gate := gate_node as Gate
+	if gate == null or gate.is_correct:
+		return
+	var row := gate.get_parent() as QuestionRow
+	if row == null or row.state != 0:
+		return
+	row.state = 1
+	_handle_wrong(row, gate)
+
+
+func _handle_wrong(row: QuestionRow, gate: Gate) -> void:
+	paused = true
+	awaiting_continue = true
+	_last_wrong_row = row
+	gate.explode()
+	car.stop_car()
+	camera.add_shake(0.65)
+	Sound.play_sfx("crash", 3.0)
+	GameState.register_wrong(String(gate.option.get("text", "")))
+	GameState.advance_question()
+	var cg := row.correct_gate()
+	if cg != null:
+		cg.highlight_correct()
+	Sound.play_voice_queue(["ui_wrong", String(row.question.get("target_audio", ""))])
+	answer_resolved.emit(false, row.question, String(gate.option.get("text", "")), 0)
+	_finish_pending = GameState.out_of_hearts()
+
+
+func resume_after_feedback() -> void:
+	if not awaiting_continue:
+		return
+	awaiting_continue = false
+	paused = false
+	if _finish_pending:
+		_finish_pending = false
+		_complete_race()
+		return
+	var speed := GameState.level_speed_for(GameState.correct_count + GameState.wrong_count)
+	car.resume_car(speed)
+	if _last_wrong_row != null and is_instance_valid(_last_wrong_row):
+		for g in _last_wrong_row.gates:
+			var gate: Gate = g
+			gate.wall.collision_layer = 0
+	Sound.play_sfx("whoosh", -2.0, 1.1)
+
+
+func _after_answer() -> void:
+	var answered := GameState.correct_count + GameState.wrong_count
+	if answered >= GameState.questions.size():
+		_spawn_finish()
+		return
+	var speed := GameState.level_speed_for(answered)
+	car.target_speed = speed
+
+
+func _spawn_finish() -> void:
+	if _finish_spawned:
+		return
+	_finish_spawned = true
+	_finish_z = car.global_position.z - 58.0
+	_finish_arch = _build_finish_arch()
+	_finish_arch.position = Vector3(0, 0, _finish_z)
+	add_child(_finish_arch)
+	Sound.play_voice("ui_level_done")
+
+
+func _build_finish_arch() -> Node3D:
+	var root := Node3D.new()
+	root.name = "FinishArch"
+	var pillar := BoxMesh.new()
+	pillar.size = Vector3(0.4, 5.0, 0.4)
+	for side in [-1.0, 1.0]:
+		var mi := MeshInstance3D.new()
+		mi.mesh = pillar
+		mi.material_override = Mats.frame(Color(1.0, 0.85, 0.3))
+		mi.position = Vector3(side * 5.0, 2.5, 0)
+		root.add_child(mi)
+	var beam := MeshInstance3D.new()
+	var beam_mesh := BoxMesh.new()
+	beam_mesh.size = Vector3(10.4, 1.2, 0.4)
+	beam.mesh = beam_mesh
+	beam.material_override = Mats.flat(Color(0.95, 0.95, 0.95), 0.6)
+	beam.position = Vector3(0, 5.0, 0)
+	root.add_child(beam)
+	var label := Label3D.new()
+	label.text = "النهاية"
+	label.font = load("res://assets/fonts/Almarai-ExtraBold.ttf")
+	label.font_size = 180
+	label.pixel_size = 0.006
+	label.outline_size = 26
+	label.modulate = Color(0.1, 0.15, 0.3)
+	label.position = Vector3(0, 5.0, 0.24)
+	root.add_child(label)
+	for i in 10:
+		var stripe := MeshInstance3D.new()
+		var sm := BoxMesh.new()
+		sm.size = Vector3(1.0, 0.3, 0.5)
+		stripe.mesh = sm
+		stripe.material_override = Mats.flat(Color(0.08, 0.08, 0.1) if i % 2 == 0 else Color(0.95, 0.95, 0.95), 0.7)
+		stripe.position = Vector3(-4.5 + float(i), 0.15, 0)
+		root.add_child(stripe)
+	return root
+
+
+func _recycle(row: QuestionRow) -> void:
+	if _next_assign >= GameState.questions.size():
+		row.hide_row()
+		return
+	var lowest := 1e9
+	for r in rows:
+		var rr: QuestionRow = r
+		if rr != row and rr.state != 2:
+			lowest = minf(lowest, rr.position.z)
+	if lowest > 1e8:
+		lowest = car.global_position.z - ROW_SPACING
+	var color := Content.madd_color(String(GameState.current_level.get("madd", "alif")))
+	row.position.z = lowest - ROW_SPACING
+	row.setup(GameState.questions[_next_assign], color, _next_assign)
+	_next_assign += 1
+
+
+func _complete_race() -> void:
+	if not active:
+		return
+	active = false
+	Sound.stop_engine()
+	Sound.play_sfx("reward", 0.0)
+	var summary := GameState.finish_level()
+	race_completed.emit(summary)

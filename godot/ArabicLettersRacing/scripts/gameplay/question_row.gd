@@ -1,0 +1,58 @@
+class_name QuestionRow
+extends Node3D
+## A row of three gates (one per lane) for a single question.
+
+var gates: Array = []
+var question: Dictionary = {}
+var state := 0  # 0 = pending, 1 = resolved, 2 = empty
+var prompted := false
+var index := -1
+
+
+func setup(q: Dictionary, madd_color: Color, question_index: int) -> void:
+	clear()
+	question = q
+	index = question_index
+	state = 0
+	prompted = false
+	visible = true
+	var options: Array = q.get("options", [])
+	for i in 3:
+		var gate := Gate.new()
+		gate.name = "Gate%d" % i
+		add_child(gate)
+		gate.build(options[i] if i < options.size() else {}, i, madd_color)
+		gates.append(gate)
+
+
+func clear() -> void:
+	for g in gates:
+		if is_instance_valid(g):
+			g.queue_free()
+	gates.clear()
+
+
+func gate_for_lane(lane: int) -> Gate:
+	if lane < 0 or lane >= gates.size():
+		return null
+	return gates[lane]
+
+
+func correct_gate() -> Gate:
+	for g in gates:
+		if g.is_correct:
+			return g
+	return null
+
+
+func correct_lane() -> int:
+	for i in gates.size():
+		if gates[i].is_correct:
+			return i
+	return -1
+
+
+func hide_row() -> void:
+	state = 2
+	visible = false
+	clear()
