@@ -5,6 +5,7 @@ var world: WorldBuilder
 var car: CarController
 var camera: CameraRig
 var race: RaceManager
+var traffic: Traffic
 var ui: UiRoot
 
 var current_level_id := 1
@@ -38,6 +39,13 @@ func _ready() -> void:
 	race.answer_resolved.connect(_on_answer_resolved)
 	race.race_completed.connect(_on_race_completed)
 	race.countdown_tick.connect(_on_countdown_tick)
+	race.level_restarted.connect(_on_level_restarted)
+	race.reward_collected.connect(_on_reward_collected)
+
+	traffic = Traffic.new()
+	traffic.name = "Traffic"
+	add_child(traffic)
+	traffic.setup(car)
 
 	ui = UiRoot.new()
 	ui.name = "UI"
@@ -47,8 +55,20 @@ func _ready() -> void:
 	GameState.score_changed.connect(_on_score_changed)
 	GameState.hearts_changed.connect(_on_hearts_changed)
 
-	Sound.play_music()
+	Sound.play_track("city")
 	_enter_menu()
+	_play_welcome()
+
+
+func _on_reward_collected(points: int) -> void:
+	ui.hud.show_toast("طريق المكافآت!  +%d" % points)
+
+
+func _play_welcome() -> void:
+	if SaveGame.display_name() != "":
+		Sound.play_voice_queue(["cast_welcome", "cast_companion"])
+	else:
+		Sound.play_voice("cast_welcome")
 
 
 func _connect_ui() -> void:
@@ -68,10 +88,13 @@ func _enter_menu() -> void:
 	in_race = false
 	paused = false
 	race.stop_level()
+	traffic.stop()
 	car.reset_to_start()
 	car.stopped = true
 	car.target_speed = 0.0
+	world.reset_chunks()
 	world.apply_environment("city")
+	Sound.play_track("city")
 	camera.attract = true
 	ui.show_only("menu")
 	ui.show_pause(false)
@@ -89,8 +112,17 @@ func start_level(level_id: int) -> void:
 	camera.attract = false
 	ui.show_only("race")
 	ui.hud.reset()
+	car.reset_to_start()
+	world.reset_chunks()
 	camera.snap()
 	race.start_level(level)
+	traffic.start(float(level.get("base_speed", 14.0)))
+	var find_lines := {
+		"alif": "cast_find_alif", "waw": "cast_find_waw", "ya": "cast_find_ya",
+		"mixed": "cast_find_mixed", "words": "cast_find_words", "letters": "cast_find_letters",
+	}
+	var find_line: String = String(find_lines.get(String(level.get("mode", "listen")), "cast_ready"))
+	Sound.play_voice_queue(["cast_ready", find_line])
 	ui.hud.set_question(0, GameState.questions.size(), {})
 	Sound.duck_music(false)
 
@@ -176,6 +208,12 @@ func _on_answer_resolved(correct: bool, question: Dictionary, chosen: String, ga
 		Input.vibrate_handheld(180)
 
 
+func _on_level_restarted() -> void:
+	ui.hud.reset()
+	ui.hud.set_question(0, GameState.questions.size(), {})
+	camera.snap()
+
+
 func _on_countdown_tick(step: int) -> void:
 	if step > 0:
 		ui.hud.show_countdown(str(step))
@@ -186,6 +224,7 @@ func _on_countdown_tick(step: int) -> void:
 func _on_race_completed(summary: Dictionary) -> void:
 	in_race = false
 	paused = false
+	traffic.stop()
 	await get_tree().create_timer(0.6).timeout
 	ui.show_only("result")
 	ui.result.show_summary(summary)

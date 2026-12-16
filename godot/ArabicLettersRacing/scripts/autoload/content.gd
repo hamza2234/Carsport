@@ -10,6 +10,8 @@ var words: Array = []
 var cars: Array = []
 var names: Array = []
 var madds: Array = []
+var modes: Array = []
+var worlds: Array = []
 var ui: Dictionary = {}
 
 
@@ -33,6 +35,8 @@ func reload() -> void:
 	cars = data.get("cars", [])
 	names = data.get("names", [])
 	madds = data.get("madds", [])
+	modes = data.get("modes", [])
+	worlds = data.get("worlds", [])
 	ui = data.get("ui_texts", {})
 
 
@@ -51,6 +55,24 @@ func level_by_id(id: int) -> Dictionary:
 		if int(lv.get("id", -1)) == id:
 			return lv
 	return {}
+
+
+func name_entry(value: String) -> Dictionary:
+	for n in names:
+		if String((n as Dictionary).get("name", "")) == value:
+			return n
+	return {}
+
+
+func name_gender(value: String) -> String:
+	var entry := name_entry(value)
+	if not entry.is_empty():
+		return String(entry.get("gender", "boy"))
+	return SaveGame.gender
+
+
+func has_name_voice(value: String) -> bool:
+	return ResourceLoader.exists("res://assets/audio/voice/praise_%s.mp3" % value)
 
 
 func car_by_id(id: String) -> Dictionary:
@@ -96,3 +118,17 @@ func madd_hint(madd_id: String) -> String:
 
 func has_voice(id: String) -> bool:
 	return ResourceLoader.exists("res://assets/audio/voice/%s.mp3" % id)
+
+
+func mode_title(id: String) -> String:
+	for m in modes:
+		if String((m as Dictionary).get("id", "")) == id:
+			return String((m as Dictionary).get("title", id))
+	return id
+
+
+func world_title(id: String) -> String:
+	for w in worlds:
+		if String((w as Dictionary).get("id", "")) == id:
+			return String((w as Dictionary).get("title", id))
+	return id

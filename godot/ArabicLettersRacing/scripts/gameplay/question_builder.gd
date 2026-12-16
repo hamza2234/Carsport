@@ -5,15 +5,22 @@ extends RefCounted
 
 
 static func build(level: Dictionary, content: Dictionary, count: int, rng: RandomNumberGenerator) -> Array:
+	var mode := String(level.get("mode", "listen"))
 	var kind := String(level.get("madd", "alif"))
-	var questions: Array = []
+	match mode:
+		"hunt":
+			return _build_hunt(level, content, count, rng)
+		"complete":
+			return _build_complete(level, content, count, rng)
+		"words":
+			return _build_words(level, content, count, rng)
+		"madd":
+			return _build_mixed(level, content, count, rng)
 	if kind == "words":
-		questions = _build_words(level, content, count, rng)
-	elif kind == "mixed":
-		questions = _build_mixed(level, content, count, rng)
-	else:
-		questions = _build_madd(level, kind, content, count, rng)
-	return questions
+		return _build_words(level, content, count, rng)
+	if kind == "mixed":
+		return _build_mixed(level, content, count, rng)
+	return _build_madd(level, kind, content, count, rng)
 
 
 static func _shuffled(source: Array, rng: RandomNumberGenerator) -> Array:
@@ -141,3 +148,74 @@ static func _build_words(level: Dictionary, content: Dictionary, count: int, rng
 			"explain": _explain("word", item, content),
 		})
 	return questions
+
+
+static func _build_hunt(level: Dictionary, content: Dictionary, count: int, rng: RandomNumberGenerator) -> Array:
+	var letters: Array = content.get("letters", [])
+	if letters.is_empty():
+		return []
+	var chosen := _shuffled(letters, rng)
+	var questions: Array = []
+	for i in maxi(count, 1):
+		var item: Dictionary = chosen[i % chosen.size()]
+		var others: Array = []
+		for l in letters:
+			if String(l.get("char", "")) != String(item.get("char", "")):
+				others.append(l)
+		others = _shuffled(others, rng)
+		var options: Array = [
+			{"text": String(item.get("char", "")), "audio": String(item.get("audio", "")), "madd": "", "correct": true},
+			{"text": String(others[0].get("char", "")), "audio": String(others[0].get("audio", "")), "madd": "", "correct": false},
+			{"text": String(others[1].get("char", "")), "audio": String(others[1].get("audio", "")), "madd": "", "correct": false},
+		]
+		questions.append({
+			"kind": "letter",
+			"prompt_audio": "cast_find_letters",
+			"target_text": String(item.get("name", "")),
+			"target_audio": String(item.get("audio", "")),
+			"madd": "",
+			"options": _shuffled(options, rng),
+			"explain": "الحرف %s هو %s" % [String(item.get("name", "")), String(item.get("char", ""))],
+		})
+	return questions
+
+
+static func _build_complete(level: Dictionary, content: Dictionary, count: int, rng: RandomNumberGenerator) -> Array:
+	var pool: Array = []
+	for w in content.get("words", []):
+		if String(w.get("lead", "")) != "":
+			pool.append(w)
+	if pool.is_empty():
+		return _build_words(level, content, count, rng)
+	var all_syllables: Array = content.get("syllables", [])
+	var chosen := _shuffled(pool, rng)
+	var questions: Array = []
+	for i in maxi(count, 1):
+		var item: Dictionary = chosen[i % chosen.size()]
+		var lead := String(item.get("lead", ""))
+		var correct := {"text": lead, "audio": _syllable_audio(lead, all_syllables), "madd": String(item.get("madd", "")), "correct": true}
+		var distractors: Array = []
+		for sy in all_syllables:
+			if String(sy.get("text", "")) != lead:
+				distractors.append({"text": String(sy.get("text", "")), "audio": String(sy.get("audio", "")), "madd": String(sy.get("madd", "")), "correct": false})
+		distractors = _shuffled(distractors, rng)
+		var options: Array = [correct]
+		for d in distractors.slice(0, 2):
+			options.append(d)
+		questions.append({
+			"kind": "complete",
+			"prompt_audio": "cast_find_words",
+			"target_text": "%s؟" % String(item.get("rest", "")),
+			"target_audio": String(item.get("audio", "")),
+			"madd": String(item.get("madd", "")),
+			"options": _shuffled(options, rng),
+			"explain": "كلمة %s تبدأ بالمقطع %s" % [String(item.get("text", "")), lead],
+		})
+	return questions
+
+
+static func _syllable_audio(text: String, syllables: Array) -> String:
+	for sy in syllables:
+		if String(sy.get("text", "")) == text:
+			return String(sy.get("audio", ""))
+	return ""

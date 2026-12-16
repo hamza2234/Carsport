@@ -12,6 +12,7 @@ const MAX_LATERAL := 11.0
 var lane := 1
 var target_speed := 0.0
 var current_speed := 0.0
+var speed_scale := 1.0
 var acceleration := 9.0
 var stopped := false
 
@@ -133,7 +134,7 @@ func _physics_process(delta: float) -> void:
 		velocity = Vector3.ZERO
 		return
 
-	current_speed = move_toward(current_speed, target_speed, acceleration * delta)
+	current_speed = move_toward(current_speed, target_speed * speed_scale, acceleration * delta)
 	var desired_x := lane_center_x(lane)
 	var dx := desired_x - global_position.x
 	var lateral := clampf(dx * 7.0, -MAX_LATERAL, MAX_LATERAL)

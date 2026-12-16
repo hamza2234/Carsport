@@ -20,13 +20,7 @@ func _ready() -> void:
 	_voice = _make_player("Voice")
 	for i in 6:
 		_sfx_pool.append(_make_player("SFX"))
-	var music_stream := _load_stream(SFX_DIR + "music_loop.wav")
-	if music_stream is AudioStreamWAV:
-		var wav: AudioStreamWAV = music_stream.duplicate()
-		wav.loop_mode = AudioStreamWAV.LOOP_FORWARD
-		wav.loop_end = wav.data.size() / 2
-		music_stream = wav
-	_music.stream = music_stream
+	_music.stream = _looped_music("music_loop")
 	var engine_stream := _load_stream(SFX_DIR + "engine_loop.wav")
 	if engine_stream is AudioStreamWAV:
 		var ew: AudioStreamWAV = engine_stream.duplicate()
@@ -35,6 +29,34 @@ func _ready() -> void:
 		engine_stream = ew
 	_engine.stream = engine_stream
 	apply_volumes()
+
+
+func _looped_music(track: String) -> AudioStream:
+	var path := SFX_DIR + track + ".wav"
+	if not ResourceLoader.exists(path):
+		path = SFX_DIR + "music_loop.wav"
+	var stream := _load_stream(path)
+	if stream is AudioStreamWAV:
+		var wav: AudioStreamWAV = stream.duplicate()
+		wav.loop_mode = AudioStreamWAV.LOOP_FORWARD
+		wav.loop_end = wav.data.size() / 2
+		return wav
+	return stream
+
+
+var current_track: String = "music_loop"
+
+
+func play_track(track: String) -> void:
+	var want := "music_" + track if track != "" and not track.begins_with("music") else track
+	if want == "":
+		want = "music_loop"
+	if current_track == want and _music.playing:
+		return
+	current_track = want
+	_music.stream = _looped_music(want)
+	if _music.stream != null:
+		_music.play()
 
 
 func _make_player(name_hint: String) -> AudioStreamPlayer:
@@ -139,6 +161,8 @@ func _play_sequence(ids: Array, index: int) -> void:
 	_voice.stream = stream
 	_voice.play()
 	await _voice.finished
+	if index + 1 < ids.size():
+		await get_tree().create_timer(0.18).timeout
 	_play_sequence(ids, index + 1)
 
 
@@ -146,10 +170,17 @@ func is_voice_playing() -> bool:
 	return _voice.playing
 
 
+func praise_id(name: String, variant: int = 0) -> String:
+	if name != "" and Content.has_name_voice(name):
+		return "praise_%s" % name if variant % 2 == 0 else "great_%s" % name
+	return "praise_hero_f" if SaveGame.gender == "girl" else "praise_hero_m"
+
+
 func praise_for(name: String, variant: int = 0) -> void:
-	var clips := ["praise_%s" % name, "great_%s" % name] if variant % 2 == 0 else ["great_%s" % name, "praise_%s" % name]
-	for c in clips:
-		if ResourceLoader.exists(VOICE_DIR + c + ".mp3"):
-			play_voice(c)
-			return
-	play_voice("ui_correct_hero")
+	play_voice(praise_id(name, variant))
+
+
+func praise_for_queue(name: String, variant: int = 0, extra: Array = []) -> void:
+	var ids: Array = [praise_id(name, variant)]
+	ids.append_array(extra)
+	play_voice_queue(ids)

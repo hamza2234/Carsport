@@ -17,17 +17,61 @@ def tts_jobs():
     data = json.load(open(os.path.join(SHARED, "data", "content.json"), encoding="utf-8"))
     jobs = []
     for s in data["syllables"]:
-        jobs.append((s["audio"], s["text"], "-12%"))
+        jobs.append((s["audio"], s["text"], "-10%"))
+    for l in data["letters"]:
+        jobs.append((l["audio"], str(l["name"]), "-10%"))
     for w in data["words"]:
         jobs.append((w["audio"], w["text"], "-8%"))
     for u in data["ui_audio"]:
         jobs.append((u["id"], u["text"], "-4%"))
-    for n in data["names"]:
-        jobs.append((f"praise_{n}", f"أحسنتَ يا {n}", "-4%"))
-        jobs.append((f"great_{n}", f"ممتاز يا {n}", "-4%"))
+    for entry in data["names"]:
+        name = entry["name"] if isinstance(entry, dict) else str(entry)
+        girl = isinstance(entry, dict) and entry.get("gender") == "girl"
+        voc = "أحسنتِ يا" if girl else "أحسنتَ يا"
+        voc2 = "ممتازة يا" if girl else "ممتاز يا"
+        jobs.append((f"praise_{name}", f"{voc} {name}", "-4%"))
+        jobs.append((f"great_{name}", f"{voc2} {name}", "-4%"))
     for lv in data["levels"]:
         jobs.append((f"level_{lv['id']}", f"المرحلة {lv['id']}، {lv['title']}", "-6%"))
     return jobs
+
+
+
+# ----------------------------------------------------------------------------- trim
+def trim_and_normalize(path, head_ms=40, tail_ms=140, peak=0.89):
+    """Trims TTS padding and levels the clip so queue playback has no dead air."""
+    import miniaudio
+    try:
+        dec = miniaudio.decode_file(path, output_format=miniaudio.SampleFormat.SIGNED16,
+                                    nchannels=1, sample_rate=SR)
+    except Exception:
+        return False
+    data = np.frombuffer(bytes(dec.samples), dtype=np.int16).astype(np.float32) / 32768.0
+    if data.size < 100:
+        return False
+    win = 256
+    env = np.sqrt(np.convolve(data ** 2, np.ones(win) / win, mode="same"))
+    thr = max(env.max() * 0.045, 0.004)
+    voiced = np.where(env > thr)[0]
+    if voiced.size == 0:
+        return False
+    start = max(0, voiced[0] - int(SR * head_ms / 1000))
+    end = min(data.size, voiced[-1] + int(SR * tail_ms / 1000))
+    clip = data[start:end]
+    m = float(np.abs(clip).max())
+    if m > 1e-4:
+        clip = clip * (peak / m)
+    import lameenc
+    enc = lameenc.Encoder()
+    enc.set_bit_rate(48)
+    enc.set_in_sample_rate(SR)
+    enc.set_channels(1)
+    enc.set_quality(2)
+    mp3 = enc.encode((clip * 32767).astype(np.int16).tobytes())
+    mp3 += enc.flush()
+    with open(path, "wb") as f:
+        f.write(bytes(mp3))
+    return True
 
 
 async def synth_all():
@@ -55,6 +99,19 @@ async def synth_all():
     print(f"tts: {len(jobs)} clips, {len(failed)} failed")
     if failed:
         print("failed:", failed[:10])
+
+    marker = os.path.join(VOICE_DIR, ".trimmed.json")
+    done = set(json.load(open(marker)) if os.path.exists(marker) else [])
+    trimmed = 0
+    for n, _t, _r in jobs:
+        if n in done:
+            continue
+        if trim_and_normalize(os.path.join(VOICE_DIR, f"{n}.mp3")):
+            done.add(n)
+            trimmed += 1
+    with open(marker, "w") as f:
+        json.dump(sorted(done), f)
+    print(f"trimmed {trimmed} new clips ({len(done)} total)")
 
 
 # ----------------------------------------------------------------------------- SFX
@@ -210,7 +267,62 @@ def make_sfx():
     y = buf[: total - 1]
     y = np.tanh(y * 1.1) * 0.75
     save_wav(os.path.join(SFX_DIR, "music_loop.wav"), y)
+
+    for name, cfg in MUSIC_TRACKS.items():
+        make_music_track(dict(cfg, name=name))
     print("sfx written:", sorted(os.listdir(SFX_DIR)))
+
+
+# ------------------------------------------------------------------ world music
+# Each world gets its own short loop: different tempo, scale and timbre.
+MUSIC_TRACKS = {
+    "city": dict(bpm=104, root=220.0, scale=[0, 2, 4, 7, 9], lead="bell", bass=0.18, hat=0.05, pad=0.10),
+    "forest": dict(bpm=88, root=196.0, scale=[0, 2, 3, 7, 8], lead="sine", bass=0.14, hat=0.03, pad=0.13),
+    "desert": dict(bpm=96, root=174.61, scale=[0, 1, 4, 5, 7], lead="bell", bass=0.16, hat=0.04, pad=0.11),
+    "island": dict(bpm=112, root=261.63, scale=[0, 2, 4, 5, 7], lead="bell", bass=0.15, hat=0.06, pad=0.09),
+    "snow": dict(bpm=80, root=233.08, scale=[0, 2, 3, 5, 7], lead="sine", bass=0.13, hat=0.02, pad=0.14),
+}
+
+
+def make_music_track(cfg):
+    """Renders a seamless 8 bar loop using the world's scale and tempo."""
+    rng = np.random.default_rng(abs(hash(cfg["lead"])) % 9973)
+    beat = 60.0 / cfg["bpm"]
+    bars = 8
+    total = int(bars * 4 * beat * SR) + 1
+    buf = np.zeros(total)
+    root = cfg["root"]
+    steps = cfg["scale"]
+    semi = [2 ** (n / 12.0) for n in steps]
+    chords = []
+    for i in range(4):
+        base = semi[(i * 2) % len(semi)]
+        chords.append([root * base, root * base * 1.2, root * base * 1.5])
+    melody = []
+    for i in range(32):
+        if i % 4 == 3:
+            melody.append(0.0)
+        else:
+            melody.append(root * 2 * semi[(i * 3 + (i // 4)) % len(semi)] * (2 if i % 8 >= 4 else 1))
+    for bar in range(bars):
+        ch = chords[bar % 4]
+        for f in ch:
+            seg = tone(f * 2, beat * 3.6, wave_type="sine") * env(int(beat * 3.6 * SR), 0.02, 0.5, 1.2) * cfg["pad"]
+            add(buf, seg, bar * 4 * beat)
+        for b in range(4):
+            seg = tone(ch[0] / 2, beat * 0.9, wave_type="sine") * env(int(beat * 0.9 * SR), 0.005, 1.4, 1.8) * cfg["bass"]
+            add(buf, seg, (bar * 4 + b) * beat)
+        for b in range(4):
+            m = melody[(bar * 4 + b) % len(melody)]
+            if m:
+                seg = tone(m, beat * 1.6, wave_type=cfg["lead"]) * env(int(beat * 1.6 * SR), 0.006, 0.9, 1.6) * 0.12
+                add(buf, seg, (bar * 4 + b) * beat)
+        for b in range(8):
+            n = int(0.05 * SR)
+            hat = rng.normal(0, 1, n) * np.exp(-np.arange(n) / (0.012 * SR)) * cfg["hat"]
+            add(buf, hat, (bar * 4 + b * 0.5) * beat)
+    y = np.tanh(buf[: total - 1] * 1.1) * 0.75
+    save_wav(os.path.join(SFX_DIR, "music_%s.wav" % cfg["name"]), y)
 
 
 if __name__ == "__main__":

@@ -6,6 +6,8 @@ signal continue_pressed
 signal listen_pressed
 
 var _hearts: Array[TextureRect] = []
+var _avatar: TextureRect
+var _name_label: Label
 var _score_label: Label
 var _counter_label: Label
 var _listen_btn: Button
@@ -19,9 +21,11 @@ var _streak_label: Label
 var _option_cards: Array[PanelContainer] = []
 var _option_labels: Array[Label] = []
 var _option_marks: Array[Label] = []
+var _option_audio: Array[String] = ["", "", ""]
 var _hint_timer := 0.0
 var _hint_shown := false
 var _current_target := ""
+var _toast: Label
 var _auto_hide_timer := -1.0
 
 
@@ -40,12 +44,11 @@ func _build() -> void:
 	top.offset_bottom = 96
 	add_child(top)
 
-	var hearts := UiTheme.hbox(2)
-	for i in 3:
-		var h := UiTheme.icon_texture("heart", 40, UiTheme.COL_RED)
-		_hearts.append(h)
-		hearts.add_child(h)
-	top.add_child(hearts)
+	var player := UiTheme.hbox(10)
+	player.add_child(_build_avatar())
+	_name_label = UiTheme.label("", 26, UiTheme.COL_TEXT, "heavy", HORIZONTAL_ALIGNMENT_LEFT)
+	player.add_child(_name_label)
+	top.add_child(player)
 
 	var score_pill := UiTheme.panel(UiTheme.COL_PANEL_SOFT, 24)
 	var score_h := UiTheme.hbox(8)
@@ -76,8 +79,8 @@ func _build() -> void:
 	bottom.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
 	bottom.offset_left = 24
 	bottom.offset_right = -24
-	bottom.offset_top = -190
-	bottom.offset_bottom = -34
+	bottom.offset_top = -232
+	bottom.offset_bottom = -176
 	add_child(bottom)
 
 	var hint := UiTheme.label("اسحب يميناً أو يساراً لاختيار المسار", 20, Color(1, 1, 1, 0.55), "regular", HORIZONTAL_ALIGNMENT_RIGHT)
@@ -127,6 +130,8 @@ func _build() -> void:
 		v.add_child(mark)
 		card.add_child(v)
 		strip.add_child(card)
+		card.mouse_filter = Control.MOUSE_FILTER_STOP
+		card.gui_input.connect(_on_card_input.bind(i))
 		_option_cards.append(card)
 		_option_labels.append(lbl)
 		_option_marks.append(mark)
@@ -134,23 +139,23 @@ func _build() -> void:
 	# feedback card
 	_feedback = UiTheme.panel(UiTheme.COL_PANEL, 32, UiTheme.COL_GREEN)
 	_feedback.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
-	_feedback.offset_left = -300
-	_feedback.offset_right = 300
-	_feedback.offset_top = -230
-	_feedback.offset_bottom = 190
+	_feedback.offset_left = -330
+	_feedback.offset_right = 330
+	_feedback.offset_top = -520
+	_feedback.offset_bottom = -180
 	_feedback.visible = false
 	add_child(_feedback)
 
 	var fv := UiTheme.vbox(14)
-	_feedback_title = UiTheme.label("", 44, UiTheme.COL_GREEN, "heavy", HORIZONTAL_ALIGNMENT_CENTER)
+	_feedback_title = UiTheme.label("", 40, UiTheme.COL_GREEN, "heavy", HORIZONTAL_ALIGNMENT_CENTER)
 	fv.add_child(_feedback_title)
-	_feedback_text = UiTheme.label("", 76, UiTheme.COL_ACCENT, "heavy", HORIZONTAL_ALIGNMENT_CENTER)
+	_feedback_text = UiTheme.label("", 64, UiTheme.COL_ACCENT, "heavy", HORIZONTAL_ALIGNMENT_CENTER)
 	fv.add_child(_feedback_text)
 	_feedback_hint = UiTheme.label("", 24, UiTheme.COL_TEXT, "regular", HORIZONTAL_ALIGNMENT_CENTER)
 	_feedback_hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_feedback_hint.custom_minimum_size = Vector2(0, 70)
+	_feedback_hint.custom_minimum_size = Vector2(0, 64)
 	fv.add_child(_feedback_hint)
-	_feedback_button = UiTheme.button("متابعة", 30, true, 76)
+	_feedback_button = UiTheme.button("متابعة", 28, true, 66)
 	_feedback_button.pressed.connect(func() -> void:
 		Sound.play_sfx("click")
 		_hide_feedback()
@@ -158,8 +163,36 @@ func _build() -> void:
 	fv.add_child(_feedback_button)
 	_feedback.add_child(fv)
 
+	_toast = UiTheme.label("", 34, UiTheme.COL_ACCENT, "heavy", HORIZONTAL_ALIGNMENT_CENTER)
+	_toast.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP)
+	_toast.offset_top = 150
+	_toast.offset_left = -260
+	_toast.offset_right = 260
+	_toast.modulate.a = 0.0
+	add_child(_toast)
+
+
+func _build_avatar() -> Control:
+	var ring := UiTheme.panel(UiTheme.COL_PANEL_SOFT, 999, Color(1, 1, 1, 0.16))
+	ring.custom_minimum_size = Vector2(62, 62)
+	ring.clip_children = CanvasItem.CLIP_CHILDREN_ONLY
+	_avatar = TextureRect.new()
+	_avatar.custom_minimum_size = Vector2(62, 62)
+	_avatar.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_avatar.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	ring.add_child(_avatar)
+	return ring
+
+
+func refresh_profile() -> void:
+	_name_label.text = SaveGame.display_name()
+	_avatar.texture = SaveGame.avatar_texture()
+	if _avatar.texture == null:
+		_avatar.texture = UiTheme.icon_texture("user", 40, UiTheme.COL_MUTED).texture
+
 
 func reset() -> void:
+	refresh_profile()
 	set_hearts(3)
 	set_score(0, 0)
 	_hide_feedback()
@@ -197,8 +230,29 @@ func _show_options(question: Dictionary) -> void:
 		_option_labels[i].text = text
 		_option_labels[i].add_theme_color_override("font_color", UiTheme.COL_TEXT)
 		_option_marks[i].add_theme_color_override("font_color", UiTheme.COL_MUTED)
+		_option_audio[i] = String((options[i] as Dictionary).get("audio", "")) if i < options.size() else ""
 		card.add_theme_stylebox_override("panel", UiTheme.stylebox(UiTheme.COL_PANEL_SOFT, 26, Color(1, 1, 1, 0.10), 2, 8))
 		card.modulate = Color(1, 1, 1, 1 if text != "" else 0)
+
+
+func _on_card_input(event: InputEvent, index: int) -> void:
+	if index < 0 or index >= _option_cards.size():
+		return
+	if _option_cards[index].modulate.a < 0.5:
+		return
+	var tapped := false
+	if event is InputEventScreenTouch:
+		tapped = not event.pressed
+	elif event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
+		tapped = not event.pressed
+	if not tapped:
+		return
+	var id: String = _option_audio[index]
+	if id != "":
+		Sound.play_voice(id)
+		var card := _option_cards[index]
+		card.scale = Vector2(0.94, 0.94)
+		create_tween().tween_property(card, "scale", Vector2.ONE, 0.18).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 
 
 func highlight_option(lane: int, correct: bool) -> void:
@@ -249,12 +303,13 @@ func show_correct(gained: int, name_hint: String) -> void:
 func show_wrong(question: Dictionary, _chosen: String) -> void:
 	_feedback.visible = true
 	_feedback.modulate = Color(1, 1, 1, 1)
-	_feedback_title.text = "الإجابة الصحيحة"
+	_feedback_title.text = "أخطأت — الإجابة الصحيحة"
 	_feedback_title.add_theme_color_override("font_color", UiTheme.COL_ACCENT)
 	_feedback_text.text = String(question.get("target_text", ""))
 	_feedback_text.text_direction = Control.TEXT_DIRECTION_RTL
 	_feedback_text.add_theme_color_override("font_color", UiTheme.COL_ACCENT)
-	_feedback_hint.text = String(question.get("explain", ""))
+	_feedback_hint.text = "%s\nستعود إلى بداية المرحلة" % String(question.get("explain", ""))
+	_feedback_button.text = "أعد المرحلة"
 	_feedback_button.visible = true
 	_feedback.add_theme_stylebox_override("panel", UiTheme.stylebox(UiTheme.COL_PANEL, 32, UiTheme.COL_RED, 3, 12))
 	_auto_hide_timer = -1.0
@@ -276,3 +331,13 @@ func _process(delta: float) -> void:
 			_hint_shown = true
 			_feedback_hint.text = ""
 			_counter_label.text = _counter_label.text + "   •   %s" % _current_target
+
+
+func show_toast(text: String) -> void:
+	if _toast == null:
+		return
+	_toast.text = text
+	_toast.modulate.a = 1.0
+	var tw := create_tween()
+	tw.tween_interval(1.1)
+	tw.tween_property(_toast, "modulate:a", 0.0, 0.5)

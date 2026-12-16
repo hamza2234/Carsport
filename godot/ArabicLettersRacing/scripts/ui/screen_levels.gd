@@ -76,6 +76,9 @@ func _populate() -> void:
 		if best > 0:
 			sub += "  •  أفضل نتيجة: %d" % best
 		info.add_child(UiTheme.label(sub, 21, UiTheme.COL_MUTED, "regular", HORIZONTAL_ALIGNMENT_RIGHT))
+
+		var tags := "%s  •  %s" % [Content.mode_title(String(lv.get("mode", "listen"))), Content.world_title(String(lv.get("environment", "city")))]
+		info.add_child(UiTheme.label(tags, 19, UiTheme.COL_ACCENT if unlocked else Color(1, 1, 1, 0.3), "bold", HORIZONTAL_ALIGNMENT_RIGHT))
 		h.add_child(info)
 
 		if unlocked:

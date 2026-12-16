@@ -65,6 +65,27 @@ func _ready() -> void:
 	await get_tree().create_timer(1.2).timeout
 	await _shot("11_result")
 
+	# world gallery + reward gate + new modes
+	main.ui.show_only("race")
+	main.race.active = false
+	main.car.stopped = true
+	main.car.target_speed = 0.0
+	for env_id in ["city", "forest", "desert", "island", "mountains", "snow"]:
+		main.world.apply_environment(env_id)
+		main.camera.snap()
+		await get_tree().create_timer(0.8).timeout
+		await _shot("12_world_" + env_id)
+
+	main.world.apply_environment("city")
+	main.race._spawn_reward_gate()
+	await get_tree().create_timer(0.9).timeout
+	await _shot("13_reward_gate")
+
+	for mode_level in [6, 8]:
+		main.start_level(mode_level)
+		await get_tree().create_timer(3.4).timeout
+		await _shot("14_mode_%d" % mode_level)
+
 	print("HARNESS_DONE")
 	get_tree().quit()
 

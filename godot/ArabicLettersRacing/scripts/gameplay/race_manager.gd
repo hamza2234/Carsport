@@ -6,11 +6,15 @@ signal prompt_started(question: Dictionary, index: int, total: int)
 signal answer_resolved(correct: bool, question: Dictionary, chosen_text: String, gained: int)
 signal race_completed(summary: Dictionary)
 signal countdown_tick(step: int)
+signal level_restarted
+signal reward_collected(points: int)
 
-const ROW_SPACING := 84.0
+const ROW_SPACING := 128.0
 const ROW_COUNT := 4
-const FIRST_ROW_Z := -72.0
-const PROMPT_DISTANCE := 52.0
+const FIRST_ROW_Z := -95.0
+const PROMPT_DISTANCE := 46.0
+const THINK_STOP_TIME := 1.15
+const THINK_CRAWL := 0.30
 const RECYCLE_BEHIND := 20.0
 
 var car: CarController
@@ -30,6 +34,11 @@ var _finish_arch: Node3D
 var _last_wrong_row: QuestionRow
 var _finish_pending := false
 var _hint_elapsed := 0.0
+var _think_timer := 0.0
+var companion: Companion
+var _reward_gate: RewardGate
+var _reward_pending := false
+const REWARD_STREAK := 3
 
 
 func setup(car_ref: CarController, cam: CameraRig, world_ref: WorldBuilder) -> void:
@@ -37,6 +46,11 @@ func setup(car_ref: CarController, cam: CameraRig, world_ref: WorldBuilder) -> v
 	camera = cam
 	world = world_ref
 	car.hit_gate.connect(_on_car_hit_gate)
+	companion = Companion.new()
+	companion.name = "Companion"
+	add_child(companion)
+	companion.setup(car)
+	companion.global_position = car.global_position + Vector3(2.4, 2.0, -0.4)
 
 
 func start_level(level: Dictionary) -> void:
@@ -55,6 +69,13 @@ func start_level(level: Dictionary) -> void:
 	_next_assign = 0
 	_last_wrong_row = null
 	_hint_elapsed = 0.0
+	_think_timer = 0.0
+	_reward_pending = false
+	if is_instance_valid(_reward_gate):
+		_reward_gate.queue_free()
+	_reward_gate = null
+	Sound.play_track(String(level.get("music", "city")))
+	Sound.play_voice_queue(["cast_level_start"])
 
 	for i in ROW_COUNT:
 		var row := QuestionRow.new()
@@ -103,9 +124,11 @@ func _process(delta: float) -> void:
 	if paused:
 		return
 
+	_tick_thinking(delta)
 	world.update_for_car(car.global_position.z)
 	var car_z := car.global_position.z
 	var car_lane := _car_lane()
+	_tick_reward_gate()
 
 	for row in rows:
 		var r: QuestionRow = row
@@ -114,6 +137,10 @@ func _process(delta: float) -> void:
 		# Signed distance: negative while the row is still ahead of the car.
 		var dist := r.position.z - car_z
 		if r.state == 1:
+			# Hide a resolved row as soon as it slips behind the chase camera so the
+			# gate panels never fill the screen.
+			if dist > 2.5 and r.visible:
+				r.visible = false
 			if dist > RECYCLE_BEHIND:
 				_recycle(r)
 			continue
@@ -151,18 +178,47 @@ func _car_lane() -> int:
 	return clampi(lane, 0, 2)
 
 
+func _prompt_clips(q: Dictionary) -> Array:
+	var clips: Array = [String(q.get("target_audio", ""))]
+	var first := true
+	for o in q.get("options", []):
+		var a := String((o as Dictionary).get("audio", ""))
+		if a == "":
+			continue
+		if not first:
+			clips.append("ui_or")
+		clips.append(a)
+		first = false
+	return clips
+
+
 func _play_prompt(row: QuestionRow) -> void:
 	var q := row.question
-	Sound.play_voice_queue([String(q.get("prompt_audio", "ui_prompt_mixed")), String(q.get("target_audio", ""))])
+	# Speaks "با ... با، أو، بو، أو، بي" instead of a long instruction sentence.
+	Sound.play_voice_queue(_prompt_clips(q))
 	prompt_started.emit(q, row.index, GameState.questions.size())
 	_hint_elapsed = 0.0
+	_think_timer = THINK_STOP_TIME
+	car.speed_scale = 0.0
+
+
+func _tick_thinking(delta: float) -> void:
+	if _think_timer <= 0.0:
+		return
+	# Hold the car while the question is still being spoken, then crawl.
+	if Sound.is_voice_playing():
+		_think_timer = maxf(_think_timer, 0.3)
+		return
+	_think_timer -= delta
+	if _think_timer <= 0.0:
+		car.speed_scale = THINK_CRAWL
 
 
 func replay_question() -> void:
 	var q := GameState.current_question()
 	if q.is_empty():
 		return
-	Sound.play_voice(String(q.get("target_audio", "")), true)
+	Sound.play_voice_queue(_prompt_clips(q))
 
 
 func _resolve(row: QuestionRow, car_lane: int) -> void:
@@ -174,9 +230,12 @@ func _resolve(row: QuestionRow, car_lane: int) -> void:
 		gate.open()
 		Sound.play_sfx("success", 0.0)
 		camera.add_shake(0.14)
+		if companion != null:
+			companion.cheer()
 		var gained := GameState.register_correct(String(gate.option.get("text", "")))
 		GameState.advance_question()
-		Sound.praise_for(SaveGame.display_name(), GameState.correct_count)
+		var milestone: Array = ["cast_stars5"] if GameState.correct_count % 5 == 0 else []
+		Sound.praise_for_queue(SaveGame.display_name(), GameState.correct_count, milestone)
 		answer_resolved.emit(true, row.question, String(gate.option.get("text", "")), gained)
 		_after_answer()
 	else:
@@ -202,16 +261,28 @@ func _handle_wrong(row: QuestionRow, gate: Gate) -> void:
 	_last_wrong_row = row
 	gate.explode()
 	car.stop_car()
+	car.speed_scale = 1.0
 	camera.add_shake(0.65)
 	Sound.play_sfx("crash", 3.0)
+	if companion != null:
+		companion.sad()
 	GameState.register_wrong(String(gate.option.get("text", "")))
 	GameState.advance_question()
 	var cg := row.correct_gate()
 	if cg != null:
 		cg.highlight_correct()
-	Sound.play_voice_queue(["ui_wrong", String(row.question.get("target_audio", ""))])
+	Sound.play_voice_queue(["ui_wrong", String(row.question.get("target_audio", "")), "cast_try_again"])
 	answer_resolved.emit(false, row.question, String(gate.option.get("text", "")), 0)
-	_finish_pending = GameState.out_of_hearts()
+
+
+func restart_level() -> void:
+	awaiting_continue = false
+	_last_wrong_row = null
+	var level: Dictionary = GameState.current_level
+	if level.is_empty():
+		return
+	start_level(level)
+	level_restarted.emit()
 
 
 func resume_after_feedback() -> void:
@@ -219,26 +290,53 @@ func resume_after_feedback() -> void:
 		return
 	awaiting_continue = false
 	paused = false
-	if _finish_pending:
-		_finish_pending = false
-		_complete_race()
-		return
-	var speed := GameState.level_speed_for(GameState.correct_count + GameState.wrong_count)
-	car.resume_car(speed)
-	if _last_wrong_row != null and is_instance_valid(_last_wrong_row):
-		for g in _last_wrong_row.gates:
-			var gate: Gate = g
-			gate.wall.collision_layer = 0
-	Sound.play_sfx("whoosh", -2.0, 1.1)
+	# A single mistake sends the child back to the start of the level.
+	restart_level()
 
 
 func _after_answer() -> void:
+	if GameState.streak > 0 and GameState.streak % REWARD_STREAK == 0 and not _reward_pending:
+		_spawn_reward_gate()
 	var answered := GameState.correct_count + GameState.wrong_count
 	if answered >= GameState.questions.size():
 		_spawn_finish()
 		return
 	var speed := GameState.level_speed_for(answered)
 	car.target_speed = speed
+
+
+func _spawn_reward_gate() -> void:
+	_reward_pending = true
+	_reward_gate = RewardGate.new()
+	_reward_gate.name = "RewardGate"
+	add_child(_reward_gate)
+	var gate_z := car.global_position.z - 30.0
+	for r in rows:
+		var rr: QuestionRow = r
+		if rr.state == 0:
+			# Keep the bonus arch in the gap before the next row so it never overlaps a question.
+			gate_z = maxf(gate_z, rr.position.z + 20.0)
+			break
+	_reward_gate.position = Vector3(0, 0, gate_z)
+	_reward_gate.collected.connect(_on_reward_collected)
+	Sound.play_voice_queue(["cast_reward"])
+
+
+func _on_reward_collected(points: int) -> void:
+	_reward_pending = false
+	GameState.score += points
+	GameState.score_changed.emit(GameState.score, GameState.streak)
+	Sound.play_sfx("reward", 0.0)
+	if companion != null:
+		companion.cheer()
+	reward_collected.emit(points)
+
+
+func _tick_reward_gate() -> void:
+	if not is_instance_valid(_reward_gate) or not _reward_pending:
+		return
+	if car.global_position.z < _reward_gate.position.z + 0.5:
+		_reward_gate.collect()
 
 
 func _spawn_finish() -> void:
@@ -303,6 +401,7 @@ func _recycle(row: QuestionRow) -> void:
 		lowest = car.global_position.z - ROW_SPACING
 	var color := Content.madd_color(String(GameState.current_level.get("madd", "alif")))
 	row.position.z = lowest - ROW_SPACING
+	row.visible = true
 	row.setup(GameState.questions[_next_assign], color, _next_assign)
 	_next_assign += 1
 

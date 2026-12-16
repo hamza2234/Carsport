@@ -66,8 +66,8 @@ func _populate() -> void:
 		var info := UiTheme.vbox(4)
 		info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		info.add_child(UiTheme.label(String(car.get("name", "")), 30, UiTheme.COL_TEXT if unlocked else Color(1, 1, 1, 0.45), "bold", HORIZONTAL_ALIGNMENT_RIGHT))
-		var need := int(car.get("unlock_stars", 0))
-		var sub := "مفتوحة" if unlocked else "تحتاج %d نجمة" % need
+		var need := int(car.get("unlock_level", 0))
+		var sub := "مفتوحة" if unlocked else "أكمل المرحلة %d" % need
 		if selected:
 			sub = "مُختارة الآن"
 		info.add_child(UiTheme.label(sub, 21, UiTheme.COL_MUTED, "regular", HORIZONTAL_ALIGNMENT_RIGHT))

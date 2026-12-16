@@ -87,8 +87,9 @@ static func road() -> StandardMaterial3D:
 	return _cached("road", func() -> StandardMaterial3D:
 		return _std({
 			"albedo_texture": tex("road"),
+			"albedo_color": Color(1.28, 1.28, 1.32),
 			"uv1_scale": Vector3(1.0, 3.4, 1.0),
-			"roughness": 0.85,
+			"roughness": 0.78,
 			"metallic": 0.0,
 			"texture_filter": BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC,
 		})) as StandardMaterial3D
@@ -99,6 +100,7 @@ static func ground(kind: String) -> StandardMaterial3D:
 		var t := tex(kind)
 		return _std({
 			"albedo_texture": t,
+			"albedo_color": Color(1.25, 1.25, 1.25),
 			"uv1_scale": Vector3(18.0, 18.0, 1.0),
 			"roughness": 1.0,
 		})) as StandardMaterial3D
@@ -122,7 +124,7 @@ static func building(albedo: Color, emission: bool = false) -> StandardMaterial3
 	return _cached("building:%s:%s" % [albedo.to_html(), str(emission)], func() -> StandardMaterial3D:
 		var m := _std({
 			"albedo_color": albedo,
-			"albedo_texture": tex("facade"),
+			"albedo_texture": tex("facade" if emission else "facade_day"),
 			"uv1_triplanar": true,
 			"uv1_scale": Vector3(1.1, 1.1, 1.1),
 			"roughness": 0.8,
@@ -139,6 +141,15 @@ static func building(albedo: Color, emission: bool = false) -> StandardMaterial3
 static func flat(color: Color, roughness: float = 0.8, metallic: float = 0.0) -> StandardMaterial3D:
 	return _cached("flat:%s:%.2f:%.2f" % [color.to_html(), roughness, metallic], func() -> StandardMaterial3D:
 		return _std({"albedo_color": color, "roughness": roughness, "metallic": metallic})) as StandardMaterial3D
+
+
+static func water() -> StandardMaterial3D:
+	return _cached("water", func() -> StandardMaterial3D:
+		return _std({
+			"albedo_color": Color(0.09, 0.44, 0.62, 1.0),
+			"roughness": 0.12,
+			"metallic": 0.55,
+		})) as StandardMaterial3D
 
 
 static func energy_panel(color: Color) -> StandardMaterial3D:

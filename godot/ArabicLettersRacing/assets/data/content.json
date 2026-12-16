@@ -1,49 +1,317 @@
 {
   "meta": {
-    "version": 1,
+    "version": 2,
     "title": "سباق الحروف العربية",
     "author": "Arabic Letters Racing"
   },
   "letters": [
     {
+      "char": "ا",
+      "name": "ألف",
+      "audio": "letter_1575",
+      "forms": {
+        "isolated": "ا",
+        "initial": "اـ",
+        "medial": "ـاـ",
+        "final": "ـا"
+      }
+    },
+    {
       "char": "ب",
-      "name": "باء"
+      "name": "باء",
+      "audio": "letter_1576",
+      "forms": {
+        "isolated": "ب",
+        "initial": "بـ",
+        "medial": "ـبـ",
+        "final": "ـب"
+      }
     },
     {
       "char": "ت",
-      "name": "تاء"
+      "name": "تاء",
+      "audio": "letter_1578",
+      "forms": {
+        "isolated": "ت",
+        "initial": "تـ",
+        "medial": "ـتـ",
+        "final": "ـت"
+      }
     },
     {
       "char": "ث",
-      "name": "ثاء"
+      "name": "ثاء",
+      "audio": "letter_1579",
+      "forms": {
+        "isolated": "ث",
+        "initial": "ثـ",
+        "medial": "ـثـ",
+        "final": "ـث"
+      }
     },
     {
       "char": "ج",
-      "name": "جيم"
+      "name": "جيم",
+      "audio": "letter_1580",
+      "forms": {
+        "isolated": "ج",
+        "initial": "جـ",
+        "medial": "ـجـ",
+        "final": "ـج"
+      }
     },
     {
       "char": "ح",
-      "name": "حاء"
+      "name": "حاء",
+      "audio": "letter_1581",
+      "forms": {
+        "isolated": "ح",
+        "initial": "حـ",
+        "medial": "ـحـ",
+        "final": "ـح"
+      }
     },
     {
       "char": "خ",
-      "name": "خاء"
+      "name": "خاء",
+      "audio": "letter_1582",
+      "forms": {
+        "isolated": "خ",
+        "initial": "خـ",
+        "medial": "ـخـ",
+        "final": "ـخ"
+      }
     },
     {
       "char": "د",
-      "name": "دال"
+      "name": "دال",
+      "audio": "letter_1583",
+      "forms": {
+        "isolated": "د",
+        "initial": "دـ",
+        "medial": "ـدـ",
+        "final": "ـد"
+      }
+    },
+    {
+      "char": "ذ",
+      "name": "ذال",
+      "audio": "letter_1584",
+      "forms": {
+        "isolated": "ذ",
+        "initial": "ذـ",
+        "medial": "ـذـ",
+        "final": "ـذ"
+      }
     },
     {
       "char": "ر",
-      "name": "راء"
+      "name": "راء",
+      "audio": "letter_1585",
+      "forms": {
+        "isolated": "ر",
+        "initial": "رـ",
+        "medial": "ـرـ",
+        "final": "ـر"
+      }
+    },
+    {
+      "char": "ز",
+      "name": "زاي",
+      "audio": "letter_1586",
+      "forms": {
+        "isolated": "ز",
+        "initial": "زـ",
+        "medial": "ـزـ",
+        "final": "ـز"
+      }
     },
     {
       "char": "س",
-      "name": "سين"
+      "name": "سين",
+      "audio": "letter_1587",
+      "forms": {
+        "isolated": "س",
+        "initial": "سـ",
+        "medial": "ـسـ",
+        "final": "ـس"
+      }
+    },
+    {
+      "char": "ش",
+      "name": "شين",
+      "audio": "letter_1588",
+      "forms": {
+        "isolated": "ش",
+        "initial": "شـ",
+        "medial": "ـشـ",
+        "final": "ـش"
+      }
+    },
+    {
+      "char": "ص",
+      "name": "صاد",
+      "audio": "letter_1589",
+      "forms": {
+        "isolated": "ص",
+        "initial": "صـ",
+        "medial": "ـصـ",
+        "final": "ـص"
+      }
+    },
+    {
+      "char": "ض",
+      "name": "ضاد",
+      "audio": "letter_1590",
+      "forms": {
+        "isolated": "ض",
+        "initial": "ضـ",
+        "medial": "ـضـ",
+        "final": "ـض"
+      }
+    },
+    {
+      "char": "ط",
+      "name": "طاء",
+      "audio": "letter_1591",
+      "forms": {
+        "isolated": "ط",
+        "initial": "طـ",
+        "medial": "ـطـ",
+        "final": "ـط"
+      }
+    },
+    {
+      "char": "ظ",
+      "name": "ظاء",
+      "audio": "letter_1592",
+      "forms": {
+        "isolated": "ظ",
+        "initial": "ظـ",
+        "medial": "ـظـ",
+        "final": "ـظ"
+      }
+    },
+    {
+      "char": "ع",
+      "name": "عين",
+      "audio": "letter_1593",
+      "forms": {
+        "isolated": "ع",
+        "initial": "عـ",
+        "medial": "ـعـ",
+        "final": "ـع"
+      }
+    },
+    {
+      "char": "غ",
+      "name": "غين",
+      "audio": "letter_1594",
+      "forms": {
+        "isolated": "غ",
+        "initial": "غـ",
+        "medial": "ـغـ",
+        "final": "ـغ"
+      }
+    },
+    {
+      "char": "ف",
+      "name": "فاء",
+      "audio": "letter_1601",
+      "forms": {
+        "isolated": "ف",
+        "initial": "فـ",
+        "medial": "ـفـ",
+        "final": "ـف"
+      }
+    },
+    {
+      "char": "ق",
+      "name": "قاف",
+      "audio": "letter_1602",
+      "forms": {
+        "isolated": "ق",
+        "initial": "قـ",
+        "medial": "ـقـ",
+        "final": "ـق"
+      }
+    },
+    {
+      "char": "ك",
+      "name": "كاف",
+      "audio": "letter_1603",
+      "forms": {
+        "isolated": "ك",
+        "initial": "كـ",
+        "medial": "ـكـ",
+        "final": "ـك"
+      }
+    },
+    {
+      "char": "ل",
+      "name": "لام",
+      "audio": "letter_1604",
+      "forms": {
+        "isolated": "ل",
+        "initial": "لـ",
+        "medial": "ـلـ",
+        "final": "ـل"
+      }
     },
     {
       "char": "م",
-      "name": "ميم"
+      "name": "ميم",
+      "audio": "letter_1605",
+      "forms": {
+        "isolated": "م",
+        "initial": "مـ",
+        "medial": "ـمـ",
+        "final": "ـم"
+      }
+    },
+    {
+      "char": "ن",
+      "name": "نون",
+      "audio": "letter_1606",
+      "forms": {
+        "isolated": "ن",
+        "initial": "نـ",
+        "medial": "ـنـ",
+        "final": "ـن"
+      }
+    },
+    {
+      "char": "ه",
+      "name": "هاء",
+      "audio": "letter_1607",
+      "forms": {
+        "isolated": "ه",
+        "initial": "هـ",
+        "medial": "ـهـ",
+        "final": "ـه"
+      }
+    },
+    {
+      "char": "و",
+      "name": "واو",
+      "audio": "letter_1608",
+      "forms": {
+        "isolated": "و",
+        "initial": "وـ",
+        "medial": "ـوـ",
+        "final": "ـو"
+      }
+    },
+    {
+      "char": "ي",
+      "name": "ياء",
+      "audio": "letter_1610",
+      "forms": {
+        "isolated": "ي",
+        "initial": "يـ",
+        "medial": "ـيـ",
+        "final": "ـي"
+      }
     }
   ],
   "madds": [
@@ -133,12 +401,28 @@
       "audio": "syl_alif_1583"
     },
     {
+      "id": "alif_ذ",
+      "text": "ذَا",
+      "letter": "ذ",
+      "letter_name": "ذال",
+      "madd": "alif",
+      "audio": "syl_alif_1584"
+    },
+    {
       "id": "alif_ر",
       "text": "رَا",
       "letter": "ر",
       "letter_name": "راء",
       "madd": "alif",
       "audio": "syl_alif_1585"
+    },
+    {
+      "id": "alif_ز",
+      "text": "زَا",
+      "letter": "ز",
+      "letter_name": "زاي",
+      "madd": "alif",
+      "audio": "syl_alif_1586"
     },
     {
       "id": "alif_س",
@@ -149,12 +433,140 @@
       "audio": "syl_alif_1587"
     },
     {
+      "id": "alif_ش",
+      "text": "شَا",
+      "letter": "ش",
+      "letter_name": "شين",
+      "madd": "alif",
+      "audio": "syl_alif_1588"
+    },
+    {
+      "id": "alif_ص",
+      "text": "صَا",
+      "letter": "ص",
+      "letter_name": "صاد",
+      "madd": "alif",
+      "audio": "syl_alif_1589"
+    },
+    {
+      "id": "alif_ض",
+      "text": "ضَا",
+      "letter": "ض",
+      "letter_name": "ضاد",
+      "madd": "alif",
+      "audio": "syl_alif_1590"
+    },
+    {
+      "id": "alif_ط",
+      "text": "طَا",
+      "letter": "ط",
+      "letter_name": "طاء",
+      "madd": "alif",
+      "audio": "syl_alif_1591"
+    },
+    {
+      "id": "alif_ظ",
+      "text": "ظَا",
+      "letter": "ظ",
+      "letter_name": "ظاء",
+      "madd": "alif",
+      "audio": "syl_alif_1592"
+    },
+    {
+      "id": "alif_ع",
+      "text": "عَا",
+      "letter": "ع",
+      "letter_name": "عين",
+      "madd": "alif",
+      "audio": "syl_alif_1593"
+    },
+    {
+      "id": "alif_غ",
+      "text": "غَا",
+      "letter": "غ",
+      "letter_name": "غين",
+      "madd": "alif",
+      "audio": "syl_alif_1594"
+    },
+    {
+      "id": "alif_ف",
+      "text": "فَا",
+      "letter": "ف",
+      "letter_name": "فاء",
+      "madd": "alif",
+      "audio": "syl_alif_1601"
+    },
+    {
+      "id": "alif_ق",
+      "text": "قَا",
+      "letter": "ق",
+      "letter_name": "قاف",
+      "madd": "alif",
+      "audio": "syl_alif_1602"
+    },
+    {
+      "id": "alif_ك",
+      "text": "كَا",
+      "letter": "ك",
+      "letter_name": "كاف",
+      "madd": "alif",
+      "audio": "syl_alif_1603"
+    },
+    {
+      "id": "alif_ل",
+      "text": "لَا",
+      "letter": "ل",
+      "letter_name": "لام",
+      "madd": "alif",
+      "audio": "syl_alif_1604"
+    },
+    {
       "id": "alif_م",
       "text": "مَا",
       "letter": "م",
       "letter_name": "ميم",
       "madd": "alif",
       "audio": "syl_alif_1605"
+    },
+    {
+      "id": "alif_ن",
+      "text": "نَا",
+      "letter": "ن",
+      "letter_name": "نون",
+      "madd": "alif",
+      "audio": "syl_alif_1606"
+    },
+    {
+      "id": "alif_ه",
+      "text": "هَا",
+      "letter": "ه",
+      "letter_name": "هاء",
+      "madd": "alif",
+      "audio": "syl_alif_1607"
+    },
+    {
+      "id": "alif_و",
+      "text": "وَا",
+      "letter": "و",
+      "letter_name": "واو",
+      "madd": "alif",
+      "audio": "syl_alif_1608"
+    },
+    {
+      "id": "alif_ي",
+      "text": "يَا",
+      "letter": "ي",
+      "letter_name": "ياء",
+      "madd": "alif",
+      "audio": "syl_alif_1610"
+    },
+    {
+      "id": "waw_ا",
+      "text": "اُو",
+      "letter": "ا",
+      "letter_name": "ألف",
+      "madd": "waw",
+      "audio": "syl_waw_1575"
     },
     {
       "id": "waw_ب",
@@ -213,12 +625,28 @@
       "audio": "syl_waw_1583"
     },
     {
+      "id": "waw_ذ",
+      "text": "ذُو",
+      "letter": "ذ",
+      "letter_name": "ذال",
+      "madd": "waw",
+      "audio": "syl_waw_1584"
+    },
+    {
       "id": "waw_ر",
       "text": "رُو",
       "letter": "ر",
       "letter_name": "راء",
       "madd": "waw",
       "audio": "syl_waw_1585"
+    },
+    {
+      "id": "waw_ز",
+      "text": "زُو",
+      "letter": "ز",
+      "letter_name": "زاي",
+      "madd": "waw",
+      "audio": "syl_waw_1586"
     },
     {
       "id": "waw_س",
@@ -229,12 +657,132 @@
       "audio": "syl_waw_1587"
     },
     {
+      "id": "waw_ش",
+      "text": "شُو",
+      "letter": "ش",
+      "letter_name": "شين",
+      "madd": "waw",
+      "audio": "syl_waw_1588"
+    },
+    {
+      "id": "waw_ص",
+      "text": "صُو",
+      "letter": "ص",
+      "letter_name": "صاد",
+      "madd": "waw",
+      "audio": "syl_waw_1589"
+    },
+    {
+      "id": "waw_ض",
+      "text": "ضُو",
+      "letter": "ض",
+      "letter_name": "ضاد",
+      "madd": "waw",
+      "audio": "syl_waw_1590"
+    },
+    {
+      "id": "waw_ط",
+      "text": "طُو",
+      "letter": "ط",
+      "letter_name": "طاء",
+      "madd": "waw",
+      "audio": "syl_waw_1591"
+    },
+    {
+      "id": "waw_ظ",
+      "text": "ظُو",
+      "letter": "ظ",
+      "letter_name": "ظاء",
+      "madd": "waw",
+      "audio": "syl_waw_1592"
+    },
+    {
+      "id": "waw_ع",
+      "text": "عُو",
+      "letter": "ع",
+      "letter_name": "عين",
+      "madd": "waw",
+      "audio": "syl_waw_1593"
+    },
+    {
+      "id": "waw_غ",
+      "text": "غُو",
+      "letter": "غ",
+      "letter_name": "غين",
+      "madd": "waw",
+      "audio": "syl_waw_1594"
+    },
+    {
+      "id": "waw_ف",
+      "text": "فُو",
+      "letter": "ف",
+      "letter_name": "فاء",
+      "madd": "waw",
+      "audio": "syl_waw_1601"
+    },
+    {
+      "id": "waw_ق",
+      "text": "قُو",
+      "letter": "ق",
+      "letter_name": "قاف",
+      "madd": "waw",
+      "audio": "syl_waw_1602"
+    },
+    {
+      "id": "waw_ك",
+      "text": "كُو",
+      "letter": "ك",
+      "letter_name": "كاف",
+      "madd": "waw",
+      "audio": "syl_waw_1603"
+    },
+    {
+      "id": "waw_ل",
+      "text": "لُو",
+      "letter": "ل",
+      "letter_name": "لام",
+      "madd": "waw",
+      "audio": "syl_waw_1604"
+    },
+    {
       "id": "waw_م",
       "text": "مُو",
       "letter": "م",
       "letter_name": "ميم",
       "madd": "waw",
       "audio": "syl_waw_1605"
+    },
+    {
+      "id": "waw_ن",
+      "text": "نُو",
+      "letter": "ن",
+      "letter_name": "نون",
+      "madd": "waw",
+      "audio": "syl_waw_1606"
+    },
+    {
+      "id": "waw_ه",
+      "text": "هُو",
+      "letter": "ه",
+      "letter_name": "هاء",
+      "madd": "waw",
+      "audio": "syl_waw_1607"
+    },
+    {
+      "id": "waw_ي",
+      "text": "يُو",
+      "letter": "ي",
+      "letter_name": "ياء",
+      "madd": "waw",
+      "audio": "syl_waw_1610"
+    },
+    {
+      "id": "ya_ا",
+      "text": "اِي",
+      "letter": "ا",
+      "letter_name": "ألف",
+      "madd": "ya",
+      "audio": "syl_ya_1575"
     },
     {
       "id": "ya_ب",
@@ -293,12 +841,28 @@
       "audio": "syl_ya_1583"
     },
     {
+      "id": "ya_ذ",
+      "text": "ذِي",
+      "letter": "ذ",
+      "letter_name": "ذال",
+      "madd": "ya",
+      "audio": "syl_ya_1584"
+    },
+    {
       "id": "ya_ر",
       "text": "رِي",
       "letter": "ر",
       "letter_name": "راء",
       "madd": "ya",
       "audio": "syl_ya_1585"
+    },
+    {
+      "id": "ya_ز",
+      "text": "زِي",
+      "letter": "ز",
+      "letter_name": "زاي",
+      "madd": "ya",
+      "audio": "syl_ya_1586"
     },
     {
       "id": "ya_س",
@@ -309,12 +873,124 @@
       "audio": "syl_ya_1587"
     },
     {
+      "id": "ya_ش",
+      "text": "شِي",
+      "letter": "ش",
+      "letter_name": "شين",
+      "madd": "ya",
+      "audio": "syl_ya_1588"
+    },
+    {
+      "id": "ya_ص",
+      "text": "صِي",
+      "letter": "ص",
+      "letter_name": "صاد",
+      "madd": "ya",
+      "audio": "syl_ya_1589"
+    },
+    {
+      "id": "ya_ض",
+      "text": "ضِي",
+      "letter": "ض",
+      "letter_name": "ضاد",
+      "madd": "ya",
+      "audio": "syl_ya_1590"
+    },
+    {
+      "id": "ya_ط",
+      "text": "طِي",
+      "letter": "ط",
+      "letter_name": "طاء",
+      "madd": "ya",
+      "audio": "syl_ya_1591"
+    },
+    {
+      "id": "ya_ظ",
+      "text": "ظِي",
+      "letter": "ظ",
+      "letter_name": "ظاء",
+      "madd": "ya",
+      "audio": "syl_ya_1592"
+    },
+    {
+      "id": "ya_ع",
+      "text": "عِي",
+      "letter": "ع",
+      "letter_name": "عين",
+      "madd": "ya",
+      "audio": "syl_ya_1593"
+    },
+    {
+      "id": "ya_غ",
+      "text": "غِي",
+      "letter": "غ",
+      "letter_name": "غين",
+      "madd": "ya",
+      "audio": "syl_ya_1594"
+    },
+    {
+      "id": "ya_ف",
+      "text": "فِي",
+      "letter": "ف",
+      "letter_name": "فاء",
+      "madd": "ya",
+      "audio": "syl_ya_1601"
+    },
+    {
+      "id": "ya_ق",
+      "text": "قِي",
+      "letter": "ق",
+      "letter_name": "قاف",
+      "madd": "ya",
+      "audio": "syl_ya_1602"
+    },
+    {
+      "id": "ya_ك",
+      "text": "كِي",
+      "letter": "ك",
+      "letter_name": "كاف",
+      "madd": "ya",
+      "audio": "syl_ya_1603"
+    },
+    {
+      "id": "ya_ل",
+      "text": "لِي",
+      "letter": "ل",
+      "letter_name": "لام",
+      "madd": "ya",
+      "audio": "syl_ya_1604"
+    },
+    {
       "id": "ya_م",
       "text": "مِي",
       "letter": "م",
       "letter_name": "ميم",
       "madd": "ya",
       "audio": "syl_ya_1605"
+    },
+    {
+      "id": "ya_ن",
+      "text": "نِي",
+      "letter": "ن",
+      "letter_name": "نون",
+      "madd": "ya",
+      "audio": "syl_ya_1606"
+    },
+    {
+      "id": "ya_ه",
+      "text": "هِي",
+      "letter": "ه",
+      "letter_name": "هاء",
+      "madd": "ya",
+      "audio": "syl_ya_1607"
+    },
+    {
+      "id": "ya_و",
+      "text": "وِي",
+      "letter": "و",
+      "letter_name": "واو",
+      "madd": "ya",
+      "audio": "syl_ya_1608"
     }
   ],
   "words": [
@@ -323,210 +999,270 @@
       "text": "بَاب",
       "hint": "الباب",
       "madd": "alif",
-      "audio": "word_bab"
+      "audio": "word_bab",
+      "lead": "بَا",
+      "rest": "ب"
     },
     {
       "id": "tut",
       "text": "تُوت",
       "hint": "التوت",
       "madd": "waw",
-      "audio": "word_tut"
+      "audio": "word_tut",
+      "lead": "تُو",
+      "rest": "ت"
     },
     {
       "id": "fil",
       "text": "فِيل",
       "hint": "الفيل",
       "madd": "ya",
-      "audio": "word_fil"
+      "audio": "word_fil",
+      "lead": "فِي",
+      "rest": "ل"
     },
     {
       "id": "nur",
       "text": "نُور",
       "hint": "النور",
       "madd": "waw",
-      "audio": "word_nur"
+      "audio": "word_nur",
+      "lead": "نُو",
+      "rest": "ر"
     },
     {
       "id": "maa",
       "text": "مَاء",
       "hint": "الماء",
       "madd": "alif",
-      "audio": "word_maa"
+      "audio": "word_maa",
+      "lead": "مَا",
+      "rest": "ء"
     },
     {
       "id": "yad",
       "text": "يَد",
       "hint": "اليد",
       "madd": "alif",
-      "audio": "word_yad"
+      "audio": "word_yad",
+      "lead": "",
+      "rest": "يَد"
     },
     {
       "id": "bayt",
       "text": "بَيْت",
       "hint": "البيت",
       "madd": "ya",
-      "audio": "word_bayt"
+      "audio": "word_bayt",
+      "lead": "",
+      "rest": "بَيْت"
     },
     {
       "id": "qalam",
       "text": "قَلَم",
       "hint": "القلم",
       "madd": "alif",
-      "audio": "word_qalam"
+      "audio": "word_qalam",
+      "lead": "",
+      "rest": "قَلَم"
     },
     {
       "id": "shams",
       "text": "شَمْس",
       "hint": "الشمس",
       "madd": "alif",
-      "audio": "word_shams"
+      "audio": "word_shams",
+      "lead": "",
+      "rest": "شَمْس"
     },
     {
       "id": "qamar",
       "text": "قَمَر",
       "hint": "القمر",
       "madd": "alif",
-      "audio": "word_qamar"
+      "audio": "word_qamar",
+      "lead": "",
+      "rest": "قَمَر"
     },
     {
       "id": "walad",
       "text": "وَلَد",
       "hint": "الولد",
       "madd": "alif",
-      "audio": "word_walad"
+      "audio": "word_walad",
+      "lead": "",
+      "rest": "وَلَد"
     },
     {
       "id": "samak",
       "text": "سَمَك",
       "hint": "السمك",
       "madd": "alif",
-      "audio": "word_samak"
+      "audio": "word_samak",
+      "lead": "",
+      "rest": "سَمَك"
     },
     {
       "id": "hut",
       "text": "حُوت",
       "hint": "الحوت",
       "madd": "waw",
-      "audio": "word_hut"
+      "audio": "word_hut",
+      "lead": "حُو",
+      "rest": "ت"
     },
     {
       "id": "dik",
       "text": "دِيك",
       "hint": "الديك",
       "madd": "ya",
-      "audio": "word_dik"
+      "audio": "word_dik",
+      "lead": "دِي",
+      "rest": "ك"
     },
     {
       "id": "rich",
       "text": "رِيش",
       "hint": "الريش",
       "madd": "ya",
-      "audio": "word_rich"
+      "audio": "word_rich",
+      "lead": "رِي",
+      "rest": "ش"
     },
     {
       "id": "ful",
       "text": "فُول",
       "hint": "الفول",
       "madd": "waw",
-      "audio": "word_ful"
+      "audio": "word_ful",
+      "lead": "فُو",
+      "rest": "ل"
     },
     {
       "id": "tin",
       "text": "تِين",
       "hint": "التين",
       "madd": "ya",
-      "audio": "word_tin"
+      "audio": "word_tin",
+      "lead": "تِي",
+      "rest": "ن"
     },
     {
       "id": "zayt",
       "text": "زَيْت",
       "hint": "الزيت",
       "madd": "ya",
-      "audio": "word_zayt"
+      "audio": "word_zayt",
+      "lead": "",
+      "rest": "زَيْت"
     },
     {
       "id": "kitab",
       "text": "كِتَاب",
       "hint": "الكتاب",
       "madd": "alif",
-      "audio": "word_kitab"
+      "audio": "word_kitab",
+      "lead": "",
+      "rest": "كِتَاب"
     },
     {
       "id": "usfur",
       "text": "عُصْفُور",
       "hint": "العصفور",
       "madd": "waw",
-      "audio": "word_usfur"
+      "audio": "word_usfur",
+      "lead": "",
+      "rest": "عُصْفُور"
     },
     {
       "id": "jamal",
       "text": "جَمَل",
       "hint": "الجمل",
       "madd": "alif",
-      "audio": "word_jamal"
+      "audio": "word_jamal",
+      "lead": "",
+      "rest": "جَمَل"
     },
     {
       "id": "khubz",
       "text": "خُبْز",
       "hint": "الخبز",
       "madd": "waw",
-      "audio": "word_khubz"
+      "audio": "word_khubz",
+      "lead": "",
+      "rest": "خُبْز"
     },
     {
       "id": "suq",
       "text": "سُوق",
       "hint": "السوق",
       "madd": "waw",
-      "audio": "word_suq"
+      "audio": "word_suq",
+      "lead": "سُو",
+      "rest": "ق"
     },
     {
       "id": "dubb",
       "text": "دُبّ",
       "hint": "الدب",
       "madd": "waw",
-      "audio": "word_dubb"
+      "audio": "word_dubb",
+      "lead": "",
+      "rest": "دُبّ"
     },
     {
       "id": "rumman",
       "text": "رُمَّان",
       "hint": "الرمان",
       "madd": "waw",
-      "audio": "word_rumman"
+      "audio": "word_rumman",
+      "lead": "",
+      "rest": "رُمَّان"
     },
     {
       "id": "mawz",
       "text": "مَوْز",
       "hint": "الموز",
       "madd": "alif",
-      "audio": "word_mawz"
+      "audio": "word_mawz",
+      "lead": "",
+      "rest": "مَوْز"
     },
     {
       "id": "batta",
       "text": "بَطَّة",
       "hint": "البطة",
       "madd": "alif",
-      "audio": "word_batta"
+      "audio": "word_batta",
+      "lead": "",
+      "rest": "بَطَّة"
     },
     {
       "id": "halib",
       "text": "حَلِيب",
       "hint": "الحليب",
       "madd": "ya",
-      "audio": "word_halib"
+      "audio": "word_halib",
+      "lead": "",
+      "rest": "حَلِيب"
     },
     {
       "id": "arnab",
       "text": "أَرْنَب",
       "hint": "الأرنب",
       "madd": "alif",
-      "audio": "word_arnab"
+      "audio": "word_arnab",
+      "lead": "",
+      "rest": "أَرْنَب"
     },
     {
       "id": "shajar",
       "text": "شَجَر",
       "hint": "الشجر",
       "madd": "alif",
-      "audio": "word_shajar"
+      "audio": "word_shajar",
+      "lead": "",
+      "rest": "شَجَر"
     }
   ],
   "levels": [
@@ -535,60 +1271,307 @@
       "title": "المد بالألف",
       "subtitle": "بَا تَا ثَا",
       "madd": "alif",
+      "mode": "listen",
       "environment": "city",
+      "music": "city",
       "questions": 8,
-      "base_speed": 13.0,
-      "speed_step": 0.7,
+      "base_speed": 12.0,
+      "speed_step": 0.6,
       "difficulty": 1,
-      "prompt_audio": "ui_prompt_alif"
+      "letters": [
+        "ب",
+        "ت",
+        "ث",
+        "ج",
+        "ح",
+        "خ",
+        "د",
+        "ر",
+        "س",
+        "م",
+        "ن",
+        "ل"
+      ]
     },
     {
       "id": 2,
       "title": "المد بالواو",
       "subtitle": "بُو تُو ثُو",
       "madd": "waw",
+      "mode": "listen",
       "environment": "desert",
+      "music": "desert",
       "questions": 8,
-      "base_speed": 15.0,
-      "speed_step": 0.8,
-      "difficulty": 2,
-      "prompt_audio": "ui_prompt_waw"
+      "base_speed": 13.0,
+      "speed_step": 0.7,
+      "difficulty": 1,
+      "letters": [
+        "ب",
+        "ت",
+        "ث",
+        "ج",
+        "ح",
+        "خ",
+        "د",
+        "ر",
+        "س",
+        "م",
+        "ن",
+        "ل"
+      ]
     },
     {
       "id": 3,
       "title": "المد بالياء",
       "subtitle": "بِي تِي ثِي",
       "madd": "ya",
+      "mode": "listen",
       "environment": "forest",
+      "music": "forest",
       "questions": 8,
-      "base_speed": 17.0,
-      "speed_step": 0.9,
-      "difficulty": 3,
-      "prompt_audio": "ui_prompt_ya"
+      "base_speed": 14.0,
+      "speed_step": 0.7,
+      "difficulty": 2,
+      "letters": [
+        "ب",
+        "ت",
+        "ث",
+        "ج",
+        "ح",
+        "خ",
+        "د",
+        "ر",
+        "س",
+        "م",
+        "ن",
+        "ل"
+      ]
     },
     {
       "id": 4,
-      "title": "التمييز بين المدود",
+      "title": "تحدي المدود",
       "subtitle": "ألف • واو • ياء",
       "madd": "mixed",
-      "environment": "highway",
+      "mode": "madd",
+      "environment": "island",
+      "music": "island",
       "questions": 10,
-      "base_speed": 19.0,
-      "speed_step": 1.0,
-      "difficulty": 4,
-      "prompt_audio": "ui_prompt_mixed"
+      "base_speed": 15.0,
+      "speed_step": 0.8,
+      "difficulty": 2,
+      "letters": [
+        "ب",
+        "ت",
+        "ث",
+        "ج",
+        "ح",
+        "خ",
+        "د",
+        "ر",
+        "س",
+        "م",
+        "ن",
+        "ل"
+      ]
     },
     {
       "id": 5,
-      "title": "الكلمات والمقاطع",
-      "subtitle": "كلمات عربية",
+      "title": "الكلمة والصورة",
+      "subtitle": "اسمع واختر الكلمة",
       "madd": "words",
+      "mode": "words",
       "environment": "city_night",
+      "music": "city",
       "questions": 10,
-      "base_speed": 21.0,
+      "base_speed": 16.0,
+      "speed_step": 0.8,
+      "difficulty": 3
+    },
+    {
+      "id": 6,
+      "title": "صيد الحروف",
+      "subtitle": "اسمع الحرف واختره",
+      "madd": "letters",
+      "mode": "hunt",
+      "environment": "mountains",
+      "music": "snow",
+      "questions": 10,
+      "base_speed": 16.0,
+      "speed_step": 0.8,
+      "difficulty": 3
+    },
+    {
+      "id": 7,
+      "title": "كل الحروف مع الواو",
+      "subtitle": "٢٨ حرفاً",
+      "madd": "waw",
+      "mode": "listen",
+      "environment": "snow",
+      "music": "snow",
+      "questions": 10,
+      "base_speed": 18.0,
+      "speed_step": 0.9,
+      "difficulty": 4
+    },
+    {
+      "id": 8,
+      "title": "أكمل الكلمة",
+      "subtitle": "المقطع الناقص",
+      "madd": "complete",
+      "mode": "complete",
+      "environment": "island",
+      "music": "island",
+      "questions": 10,
+      "base_speed": 17.0,
+      "speed_step": 0.9,
+      "difficulty": 4
+    },
+    {
+      "id": 9,
+      "title": "كل الحروف مع الياء",
+      "subtitle": "٢٨ حرفاً",
+      "madd": "ya",
+      "mode": "listen",
+      "environment": "highway",
+      "music": "city",
+      "questions": 10,
+      "base_speed": 19.0,
       "speed_step": 1.0,
-      "difficulty": 5,
-      "prompt_audio": "ui_prompt_words"
+      "difficulty": 4
+    },
+    {
+      "id": 10,
+      "title": "تحدي الكلمات",
+      "subtitle": "قراءة الكلمات",
+      "madd": "words",
+      "mode": "words",
+      "environment": "forest",
+      "music": "forest",
+      "questions": 12,
+      "base_speed": 20.0,
+      "speed_step": 1.0,
+      "difficulty": 5
+    },
+    {
+      "id": 11,
+      "title": "كل الحروف مختلطة",
+      "subtitle": "ألف وواو وياء",
+      "madd": "mixed",
+      "mode": "madd",
+      "environment": "mountains",
+      "music": "snow",
+      "questions": 12,
+      "base_speed": 21.0,
+      "speed_step": 1.1,
+      "difficulty": 5
+    },
+    {
+      "id": 12,
+      "title": "أكمل الكلمة المتقدم",
+      "subtitle": "مقاطع وكلمات",
+      "madd": "complete",
+      "mode": "complete",
+      "environment": "desert",
+      "music": "desert",
+      "questions": 12,
+      "base_speed": 22.0,
+      "speed_step": 1.1,
+      "difficulty": 5
+    },
+    {
+      "id": 13,
+      "title": "سرعة البرق",
+      "subtitle": "تحدي السرعة",
+      "madd": "mixed",
+      "mode": "madd",
+      "environment": "highway",
+      "music": "city",
+      "questions": 14,
+      "base_speed": 24.0,
+      "speed_step": 1.3,
+      "difficulty": 5
+    },
+    {
+      "id": 14,
+      "title": "بطل الحروف",
+      "subtitle": "المرحلة الأخيرة",
+      "madd": "words",
+      "mode": "words",
+      "environment": "city_night",
+      "music": "city",
+      "questions": 14,
+      "base_speed": 26.0,
+      "speed_step": 1.4,
+      "difficulty": 5
+    }
+  ],
+  "modes": [
+    {
+      "id": "listen",
+      "title": "اسمع واختر",
+      "subtitle": "يسمع المقطع ويختار الحاجز الصحيح",
+      "icon": "speaker"
+    },
+    {
+      "id": "madd",
+      "title": "تحدي المدود",
+      "subtitle": "يميز بين بَا وبُو وبِي",
+      "icon": "target"
+    },
+    {
+      "id": "words",
+      "title": "الكلمة والصورة",
+      "subtitle": "يسمع كلمة ويختار الكلمة الصحيحة",
+      "icon": "star"
+    },
+    {
+      "id": "hunt",
+      "title": "صيد الحروف",
+      "subtitle": "يسمع اسم الحرف ويجمع الحرف",
+      "icon": "trophy"
+    },
+    {
+      "id": "complete",
+      "title": "أكمل الكلمة",
+      "subtitle": "يختار المقطع الناقص في الكلمة",
+      "icon": "badge"
+    }
+  ],
+  "worlds": [
+    {
+      "id": "city",
+      "title": "المدينة",
+      "environment": "city",
+      "music": "city",
+      "sky": "#4F86D6"
+    },
+    {
+      "id": "forest",
+      "title": "الغابة",
+      "environment": "forest",
+      "music": "forest",
+      "sky": "#3F8A5C"
+    },
+    {
+      "id": "desert",
+      "title": "الصحراء",
+      "environment": "desert",
+      "music": "desert",
+      "sky": "#E0B978"
+    },
+    {
+      "id": "island",
+      "title": "الجزيرة",
+      "environment": "island",
+      "music": "island",
+      "sky": "#39A6C8"
+    },
+    {
+      "id": "mountains",
+      "title": "جبال ثلجية",
+      "environment": "mountains",
+      "music": "snow",
+      "sky": "#9FB8D8"
     }
   ],
   "cars": [
@@ -597,88 +1580,653 @@
       "name": "الصقر",
       "color": "#E53935",
       "accent": "#FFD54F",
-      "unlock_stars": 0
+      "unlock_level": 0
     },
     {
       "id": "sahara",
       "name": "الصحراء",
       "color": "#FB8C00",
       "accent": "#FFFFFF",
-      "unlock_stars": 6
+      "unlock_level": 3
     },
     {
       "id": "ocean",
       "name": "المحيط",
       "color": "#1E88E5",
       "accent": "#00E5FF",
-      "unlock_stars": 12
+      "unlock_level": 5
     },
     {
       "id": "forest",
       "name": "الغابة",
       "color": "#2E7D32",
       "accent": "#C6FF00",
-      "unlock_stars": 20
+      "unlock_level": 7
     },
     {
       "id": "royal",
       "name": "الملكي",
       "color": "#6A1B9A",
       "accent": "#FFD700",
-      "unlock_stars": 30
+      "unlock_level": 10
+    },
+    {
+      "id": "snow",
+      "name": "الجليد",
+      "color": "#E3F2FD",
+      "accent": "#0288D1",
+      "unlock_level": 12
     }
   ],
   "names": [
-    "محمد",
-    "أحمد",
-    "علي",
-    "عمر",
-    "يوسف",
-    "خالد",
-    "سلمان",
-    "عبدالله",
-    "فيصل",
-    "نواف",
-    "راشد",
-    "سعيد",
-    "طارق",
-    "كريم",
-    "آدم",
-    "زيد",
-    "حمزة",
-    "مصطفى",
-    "إبراهيم",
-    "ماجد",
-    "سارة",
-    "فاطمة",
-    "مريم",
-    "نورة",
-    "ليلى",
-    "هند",
-    "ريم",
-    "جنى",
-    "لمى",
-    "دانة",
-    "شهد",
-    "أمل",
-    "هدى",
-    "سلمى",
-    "رنا",
-    "ياسمين",
-    "ملك",
-    "رقية",
-    "أسيل",
-    "جود",
-    "لين",
-    "تالا",
-    "إيمان",
-    "عائشة",
-    "خديجة",
-    "بتول",
-    "ميار",
-    "رغد",
-    "هيا",
-    "نايا"
+    {
+      "name": "محمد",
+      "gender": "boy"
+    },
+    {
+      "name": "أحمد",
+      "gender": "boy"
+    },
+    {
+      "name": "علي",
+      "gender": "boy"
+    },
+    {
+      "name": "عمر",
+      "gender": "boy"
+    },
+    {
+      "name": "يوسف",
+      "gender": "boy"
+    },
+    {
+      "name": "خالد",
+      "gender": "boy"
+    },
+    {
+      "name": "سلمان",
+      "gender": "boy"
+    },
+    {
+      "name": "عبدالله",
+      "gender": "boy"
+    },
+    {
+      "name": "فيصل",
+      "gender": "boy"
+    },
+    {
+      "name": "نواف",
+      "gender": "boy"
+    },
+    {
+      "name": "راشد",
+      "gender": "boy"
+    },
+    {
+      "name": "سعيد",
+      "gender": "boy"
+    },
+    {
+      "name": "طارق",
+      "gender": "boy"
+    },
+    {
+      "name": "كريم",
+      "gender": "boy"
+    },
+    {
+      "name": "آدم",
+      "gender": "boy"
+    },
+    {
+      "name": "زيد",
+      "gender": "boy"
+    },
+    {
+      "name": "حمزة",
+      "gender": "boy"
+    },
+    {
+      "name": "مصطفى",
+      "gender": "boy"
+    },
+    {
+      "name": "إبراهيم",
+      "gender": "boy"
+    },
+    {
+      "name": "ماجد",
+      "gender": "boy"
+    },
+    {
+      "name": "عبدالرحمن",
+      "gender": "boy"
+    },
+    {
+      "name": "عبدالعزيز",
+      "gender": "boy"
+    },
+    {
+      "name": "بدر",
+      "gender": "boy"
+    },
+    {
+      "name": "تركي",
+      "gender": "boy"
+    },
+    {
+      "name": "فهد",
+      "gender": "boy"
+    },
+    {
+      "name": "مازن",
+      "gender": "boy"
+    },
+    {
+      "name": "معاذ",
+      "gender": "boy"
+    },
+    {
+      "name": "أنس",
+      "gender": "boy"
+    },
+    {
+      "name": "بلال",
+      "gender": "boy"
+    },
+    {
+      "name": "جمال",
+      "gender": "boy"
+    },
+    {
+      "name": "حسن",
+      "gender": "boy"
+    },
+    {
+      "name": "حسين",
+      "gender": "boy"
+    },
+    {
+      "name": "حمد",
+      "gender": "boy"
+    },
+    {
+      "name": "حاتم",
+      "gender": "boy"
+    },
+    {
+      "name": "رائد",
+      "gender": "boy"
+    },
+    {
+      "name": "سامي",
+      "gender": "boy"
+    },
+    {
+      "name": "سيف",
+      "gender": "boy"
+    },
+    {
+      "name": "شادي",
+      "gender": "boy"
+    },
+    {
+      "name": "صالح",
+      "gender": "boy"
+    },
+    {
+      "name": "صلاح",
+      "gender": "boy"
+    },
+    {
+      "name": "طلال",
+      "gender": "boy"
+    },
+    {
+      "name": "عادل",
+      "gender": "boy"
+    },
+    {
+      "name": "عبدالكريم",
+      "gender": "boy"
+    },
+    {
+      "name": "عصام",
+      "gender": "boy"
+    },
+    {
+      "name": "عثمان",
+      "gender": "boy"
+    },
+    {
+      "name": "فارس",
+      "gender": "boy"
+    },
+    {
+      "name": "قاسم",
+      "gender": "boy"
+    },
+    {
+      "name": "مالك",
+      "gender": "boy"
+    },
+    {
+      "name": "محسن",
+      "gender": "boy"
+    },
+    {
+      "name": "مشعل",
+      "gender": "boy"
+    },
+    {
+      "name": "منصور",
+      "gender": "boy"
+    },
+    {
+      "name": "موسى",
+      "gender": "boy"
+    },
+    {
+      "name": "نادر",
+      "gender": "boy"
+    },
+    {
+      "name": "نبيل",
+      "gender": "boy"
+    },
+    {
+      "name": "ناصر",
+      "gender": "boy"
+    },
+    {
+      "name": "هشام",
+      "gender": "boy"
+    },
+    {
+      "name": "وليد",
+      "gender": "boy"
+    },
+    {
+      "name": "ياسر",
+      "gender": "boy"
+    },
+    {
+      "name": "يحيى",
+      "gender": "boy"
+    },
+    {
+      "name": "أمين",
+      "gender": "boy"
+    },
+    {
+      "name": "أيمن",
+      "gender": "boy"
+    },
+    {
+      "name": "باسل",
+      "gender": "boy"
+    },
+    {
+      "name": "جابر",
+      "gender": "boy"
+    },
+    {
+      "name": "زياد",
+      "gender": "boy"
+    },
+    {
+      "name": "سامر",
+      "gender": "boy"
+    },
+    {
+      "name": "سهيل",
+      "gender": "boy"
+    },
+    {
+      "name": "شريف",
+      "gender": "boy"
+    },
+    {
+      "name": "صابر",
+      "gender": "boy"
+    },
+    {
+      "name": "عمار",
+      "gender": "boy"
+    },
+    {
+      "name": "غسان",
+      "gender": "boy"
+    },
+    {
+      "name": "فادي",
+      "gender": "boy"
+    },
+    {
+      "name": "كمال",
+      "gender": "boy"
+    },
+    {
+      "name": "لؤي",
+      "gender": "boy"
+    },
+    {
+      "name": "مروان",
+      "gender": "boy"
+    },
+    {
+      "name": "نزار",
+      "gender": "boy"
+    },
+    {
+      "name": "وسام",
+      "gender": "boy"
+    },
+    {
+      "name": "سارة",
+      "gender": "girl"
+    },
+    {
+      "name": "فاطمة",
+      "gender": "girl"
+    },
+    {
+      "name": "مريم",
+      "gender": "girl"
+    },
+    {
+      "name": "نورة",
+      "gender": "girl"
+    },
+    {
+      "name": "ليلى",
+      "gender": "girl"
+    },
+    {
+      "name": "هند",
+      "gender": "girl"
+    },
+    {
+      "name": "ريم",
+      "gender": "girl"
+    },
+    {
+      "name": "جنى",
+      "gender": "girl"
+    },
+    {
+      "name": "لمى",
+      "gender": "girl"
+    },
+    {
+      "name": "دانة",
+      "gender": "girl"
+    },
+    {
+      "name": "شهد",
+      "gender": "girl"
+    },
+    {
+      "name": "أمل",
+      "gender": "girl"
+    },
+    {
+      "name": "هدى",
+      "gender": "girl"
+    },
+    {
+      "name": "سلمى",
+      "gender": "girl"
+    },
+    {
+      "name": "رنا",
+      "gender": "girl"
+    },
+    {
+      "name": "ياسمين",
+      "gender": "girl"
+    },
+    {
+      "name": "ملك",
+      "gender": "girl"
+    },
+    {
+      "name": "رقية",
+      "gender": "girl"
+    },
+    {
+      "name": "أسيل",
+      "gender": "girl"
+    },
+    {
+      "name": "جود",
+      "gender": "girl"
+    },
+    {
+      "name": "لين",
+      "gender": "girl"
+    },
+    {
+      "name": "تالا",
+      "gender": "girl"
+    },
+    {
+      "name": "إيمان",
+      "gender": "girl"
+    },
+    {
+      "name": "عائشة",
+      "gender": "girl"
+    },
+    {
+      "name": "خديجة",
+      "gender": "girl"
+    },
+    {
+      "name": "بتول",
+      "gender": "girl"
+    },
+    {
+      "name": "ميار",
+      "gender": "girl"
+    },
+    {
+      "name": "رغد",
+      "gender": "girl"
+    },
+    {
+      "name": "هيا",
+      "gender": "girl"
+    },
+    {
+      "name": "نايا",
+      "gender": "girl"
+    },
+    {
+      "name": "أروى",
+      "gender": "girl"
+    },
+    {
+      "name": "إسراء",
+      "gender": "girl"
+    },
+    {
+      "name": "أميرة",
+      "gender": "girl"
+    },
+    {
+      "name": "أنوار",
+      "gender": "girl"
+    },
+    {
+      "name": "آلاء",
+      "gender": "girl"
+    },
+    {
+      "name": "بشرى",
+      "gender": "girl"
+    },
+    {
+      "name": "تسنيم",
+      "gender": "girl"
+    },
+    {
+      "name": "جميلة",
+      "gender": "girl"
+    },
+    {
+      "name": "حنان",
+      "gender": "girl"
+    },
+    {
+      "name": "خلود",
+      "gender": "girl"
+    },
+    {
+      "name": "دعاء",
+      "gender": "girl"
+    },
+    {
+      "name": "دلال",
+      "gender": "girl"
+    },
+    {
+      "name": "رحاب",
+      "gender": "girl"
+    },
+    {
+      "name": "رفيف",
+      "gender": "girl"
+    },
+    {
+      "name": "روان",
+      "gender": "girl"
+    },
+    {
+      "name": "زينب",
+      "gender": "girl"
+    },
+    {
+      "name": "سمر",
+      "gender": "girl"
+    },
+    {
+      "name": "سناء",
+      "gender": "girl"
+    },
+    {
+      "name": "شذى",
+      "gender": "girl"
+    },
+    {
+      "name": "صفية",
+      "gender": "girl"
+    },
+    {
+      "name": "عبير",
+      "gender": "girl"
+    },
+    {
+      "name": "علياء",
+      "gender": "girl"
+    },
+    {
+      "name": "غادة",
+      "gender": "girl"
+    },
+    {
+      "name": "فرح",
+      "gender": "girl"
+    },
+    {
+      "name": "لطيفة",
+      "gender": "girl"
+    },
+    {
+      "name": "مروة",
+      "gender": "girl"
+    },
+    {
+      "name": "منى",
+      "gender": "girl"
+    },
+    {
+      "name": "مها",
+      "gender": "girl"
+    },
+    {
+      "name": "نجود",
+      "gender": "girl"
+    },
+    {
+      "name": "نسرين",
+      "gender": "girl"
+    },
+    {
+      "name": "نهى",
+      "gender": "girl"
+    },
+    {
+      "name": "هبة",
+      "gender": "girl"
+    },
+    {
+      "name": "وفاء",
+      "gender": "girl"
+    },
+    {
+      "name": "وداد",
+      "gender": "girl"
+    },
+    {
+      "name": "يسرى",
+      "gender": "girl"
+    },
+    {
+      "name": "أفنان",
+      "gender": "girl"
+    },
+    {
+      "name": "جمانة",
+      "gender": "girl"
+    },
+    {
+      "name": "حصة",
+      "gender": "girl"
+    },
+    {
+      "name": "عالية",
+      "gender": "girl"
+    },
+    {
+      "name": "غالية",
+      "gender": "girl"
+    },
+    {
+      "name": "لولوة",
+      "gender": "girl"
+    },
+    {
+      "name": "مشاعل",
+      "gender": "girl"
+    },
+    {
+      "name": "منال",
+      "gender": "girl"
+    },
+    {
+      "name": "نادية",
+      "gender": "girl"
+    },
+    {
+      "name": "نوف",
+      "gender": "girl"
+    },
+    {
+      "name": "هيفاء",
+      "gender": "girl"
+    }
   ],
   "ui_audio": [
     {
@@ -760,6 +2308,82 @@
     {
       "id": "ui_game_over",
       "text": "انتهت المحاولات"
+    },
+    {
+      "id": "praise_hero_m",
+      "text": "أحسنت يا بطل"
+    },
+    {
+      "id": "praise_hero_f",
+      "text": "أحسنت يا بطلة"
+    },
+    {
+      "id": "ui_listen_hint",
+      "text": "استمع جيداً ثم اختر"
+    },
+    {
+      "id": "ui_letters",
+      "text": "تعلّم الحروف"
+    },
+    {
+      "id": "ui_or",
+      "text": "أو"
+    },
+    {
+      "id": "cast_welcome",
+      "text": "أهلاً بك يا بطل! هل أنت مستعد؟"
+    },
+    {
+      "id": "cast_ready",
+      "text": "استعد!"
+    },
+    {
+      "id": "cast_find_alif",
+      "text": "ابحث عن المد بالألف!"
+    },
+    {
+      "id": "cast_find_waw",
+      "text": "ابحث عن المد بالواو!"
+    },
+    {
+      "id": "cast_find_ya",
+      "text": "ابحث عن المد بالياء!"
+    },
+    {
+      "id": "cast_find_mixed",
+      "text": "انتبه، المدود مختلطة!"
+    },
+    {
+      "id": "cast_find_words",
+      "text": "اسمع الكلمة واختر الصحيح!"
+    },
+    {
+      "id": "cast_find_letters",
+      "text": "اسمع الحرف واختره!"
+    },
+    {
+      "id": "cast_stars5",
+      "text": "ممتاز! لقد جمعت خمس نجوم!"
+    },
+    {
+      "id": "cast_try_again",
+      "text": "حاول مرة أخرى، أنت تستطيع التعلم!"
+    },
+    {
+      "id": "cast_reward",
+      "text": "طريق المكافآت! اجمع النجوم"
+    },
+    {
+      "id": "cast_perfect",
+      "text": "أنت بطل الحروف!"
+    },
+    {
+      "id": "cast_companion",
+      "text": "أنا صديقك في السباق، هيا بنا!"
+    },
+    {
+      "id": "cast_level_start",
+      "text": "هيا بنا نتعلم ونلعب!"
     }
   ],
   "ui_texts": {
@@ -795,6 +2419,17 @@
     "selected": "مُختارة",
     "best": "الأفضل",
     "back": "رجوع",
-    "sensitivity": "حساسية السحب"
+    "sensitivity": "حساسية السحب",
+    "learn": "تعلّم الحروف",
+    "boy": "ولد",
+    "girl": "بنت",
+    "photo": "أضف صورتك",
+    "change_photo": "غيّر الصورة",
+    "restart_level": "أعد المرحلة",
+    "mistake": "أخطأت! أعد المرحلة من البداية",
+    "who_are_you": "من أنت؟",
+    "forms": "أشكال الحرف",
+    "letters_title": "الحروف والمدود",
+    "tap_letter": "اضغط على الحرف لتسمع صوته"
   }
 }

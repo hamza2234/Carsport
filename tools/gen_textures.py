@@ -101,6 +101,15 @@ def make_textures():
     concrete = colorize(0.8 * periodic_noise(size, 1.0, 6), (86, 88, 94), (134, 136, 142))
     save(Image.fromarray(concrete), "concrete.png")
 
+    # packed snow with faint blue shadows
+    snow = colorize(0.5 * periodic_noise(size, 1.1, 11) + 0.5 * periodic_noise(size, 0.25, 12),
+                    (206, 218, 232), (250, 252, 255))
+    save(Image.fromarray(snow), "snow.png")
+
+    # dry desert rock
+    rock = colorize(0.7 * periodic_noise(size, 1.3, 13), (96, 78, 62), (168, 140, 108))
+    save(Image.fromarray(rock), "rock.png")
+
     # building facade with lit windows
     fw, fh = 256, 256
     facade = Image.new("RGB", (fw, fh), (44, 50, 62))
@@ -122,6 +131,17 @@ def make_textures():
             if lit:
                 d.rectangle([gx + 6, gy + 8, gx + 26, gy + 26], fill=(255, 220, 140))
     save(emit, "facade_emit.png")
+
+    # daylight facade: pale stone wall with cool glass windows
+    day = Image.new("RGB", (fw, fh), (214, 216, 220))
+    d = ImageDraw.Draw(day)
+    rng = np.random.default_rng(23)
+    for gy in range(0, fh, 32):
+        for gx in range(0, fw, 32):
+            tint = rng.integers(-14, 15)
+            glass = (104 + tint, 138 + tint, 172 + tint) if rng.random() > 0.35 else (150, 162, 176)
+            d.rectangle([gx + 6, gy + 8, gx + 26, gy + 26], fill=glass)
+    save(day, "facade_day.png")
 
 
 # --------------------------------------------------------------------------- icons
@@ -224,6 +244,20 @@ def make_icons():
     d.polygon([(128, 40), (238, 104), (238, 168), (128, 216), (18, 168), (18, 104)],
               outline=(255, 255, 255, 255), width=12)
     img.save(os.path.join(ICONS, "badge.png"))
+
+    # ---- avatar placeholder + photo camera
+    img = blank()
+    d = ImageDraw.Draw(img)
+    d.ellipse([88, 30, 168, 110], fill=(255, 255, 255, 255))
+    d.pieslice([40, 118, 216, 262], start=180, end=360, fill=(255, 255, 255, 255))
+    img.save(os.path.join(ICONS, "user.png"))
+
+    img = blank()
+    d = ImageDraw.Draw(img)
+    d.rounded_rectangle([26, 78, 230, 200], radius=26, outline=(255, 255, 255, 255), width=14)
+    d.rounded_rectangle([92, 52, 164, 82], radius=12, outline=(255, 255, 255, 255), width=12)
+    d.ellipse([96, 100, 160, 164], outline=(255, 255, 255, 255), width=14)
+    img.save(os.path.join(ICONS, "camera.png"))
 
     # ---- app icon
     def icon_base(size=512, margin_road=True):

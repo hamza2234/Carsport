@@ -13,6 +13,8 @@ var music_volume: float = 0.55
 var sfx_volume: float = 0.85
 var voice_volume: float = 1.0
 var drag_sensitivity: float = 1.0
+var gender: String = "boy"
+const AVATAR_PATH := "user://avatar.png"
 
 signal profile_changed
 
@@ -55,7 +57,8 @@ func record_level(level_id: int, earned_stars: int, score: int) -> void:
 		best_score[key] = score
 	for c in Content.cars:
 		var cid := String(c.get("id", ""))
-		if not unlocked_cars.has(cid) and total_stars() >= int(c.get("unlock_stars", 0)):
+		var need := int(c.get("unlock_level", 0))
+		if not unlocked_cars.has(cid) and need > 0 and stars_for(need) > 0:
 			unlocked_cars.append(cid)
 	save_profile()
 	profile_changed.emit()
@@ -69,6 +72,38 @@ func set_player_name(value: String) -> void:
 	player_name = value.strip_edges()
 	save_profile()
 	profile_changed.emit()
+
+
+func set_gender(value: String) -> void:
+	gender = "girl" if value == "girl" else "boy"
+	save_profile()
+	profile_changed.emit()
+
+
+func has_avatar() -> bool:
+	return FileAccess.file_exists(AVATAR_PATH)
+
+
+func save_avatar(source_path: String) -> bool:
+	var img := Image.new()
+	if img.load(source_path) != OK:
+		return false
+	var side := mini(img.get_width(), img.get_height())
+	img = img.get_region(Rect2i((img.get_width() - side) / 2, (img.get_height() - side) / 2, side, side))
+	img.resize(256, 256, Image.INTERPOLATE_LANCZOS)
+	if img.save_png(AVATAR_PATH) != OK:
+		return false
+	profile_changed.emit()
+	return true
+
+
+func avatar_texture() -> Texture2D:
+	if not has_avatar():
+		return null
+	var img := Image.new()
+	if img.load(AVATAR_PATH) != OK:
+		return null
+	return ImageTexture.create_from_image(img)
 
 
 func set_volumes(music: float, sfx: float, voice: float) -> void:
@@ -99,6 +134,7 @@ func save_profile() -> void:
 		"sfx_volume": sfx_volume,
 		"voice_volume": voice_volume,
 		"drag_sensitivity": drag_sensitivity,
+"gender": gender,
 	}
 	var f := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
 	if f == null:
@@ -127,3 +163,4 @@ func load_profile() -> void:
 	sfx_volume = float(parsed.get("sfx_volume", 0.85))
 	voice_volume = float(parsed.get("voice_volume", 1.0))
 	drag_sensitivity = float(parsed.get("drag_sensitivity", 1.0))
+	gender = String(parsed.get("gender", "boy"))

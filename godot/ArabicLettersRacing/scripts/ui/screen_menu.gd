@@ -9,6 +9,10 @@ signal settings_pressed
 var _name_edit: LineEdit
 var _stars_label: Label
 var _title: Label
+var _avatar: TextureRect
+var _boy_btn: Button
+var _girl_btn: Button
+var _photo_dialog: FileDialog
 
 
 func _ready() -> void:
@@ -78,6 +82,7 @@ func _build() -> void:
 	_name_edit.text_direction = Control.TEXT_DIRECTION_RTL
 	name_v.add_child(_name_edit)
 	name_v.add_child(_build_name_chips())
+	name_v.add_child(_build_profile_row())
 	name_panel.add_child(name_v)
 	bottom.add_child(name_panel)
 
@@ -106,6 +111,58 @@ func _build() -> void:
 	bottom.add_child(UiTheme.label("اسحب يميناً أو يساراً لتغيير المسار", 20, UiTheme.COL_MUTED, "regular", HORIZONTAL_ALIGNMENT_CENTER))
 
 
+func _build_profile_row() -> Control:
+	var row := UiTheme.hbox(12)
+	row.alignment = BoxContainer.ALIGNMENT_CENTER
+
+	var ring := UiTheme.panel(UiTheme.COL_PANEL_SOFT, 999, Color(1, 1, 1, 0.16))
+	ring.custom_minimum_size = Vector2(72, 72)
+	ring.clip_children = CanvasItem.CLIP_CHILDREN_ONLY
+	_avatar = TextureRect.new()
+	_avatar.custom_minimum_size = Vector2(72, 72)
+	_avatar.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_avatar.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	ring.add_child(_avatar)
+	row.add_child(ring)
+
+	_boy_btn = UiTheme.button("ولد", 24, false, 62)
+	_boy_btn.pressed.connect(_set_gender.bind("boy"))
+	row.add_child(_boy_btn)
+	_girl_btn = UiTheme.button("بنت", 24, false, 62)
+	_girl_btn.pressed.connect(_set_gender.bind("girl"))
+	row.add_child(_girl_btn)
+
+	var photo := UiTheme.button("صورتي", 24, false, 62)
+	photo.pressed.connect(_open_photo_picker)
+	row.add_child(photo)
+	return row
+
+
+func _open_photo_picker() -> void:
+	if _photo_dialog == null:
+		_photo_dialog = FileDialog.new()
+		_photo_dialog.access = FileDialog.ACCESS_FILESYSTEM
+		_photo_dialog.file_mode = FileDialog.FileMode.FILE_MODE_OPEN_FILE
+		_photo_dialog.add_filter("*.png,*.jpg,*.jpeg,*.webp", "صور")
+		_photo_dialog.use_native_dialog = true
+		_photo_dialog.title = "اختر صورتك"
+		_photo_dialog.file_selected.connect(_on_photo_selected)
+		add_child(_photo_dialog)
+	_photo_dialog.popup_centered_ratio(0.9)
+
+
+func _on_photo_selected(path: String) -> void:
+	if SaveGame.save_avatar(path):
+		Sound.play_voice("ui_excellent")
+		refresh()
+
+
+func _set_gender(value: String) -> void:
+	SaveGame.set_gender(value)
+	Sound.play_sfx("click")
+	refresh()
+
+
 func _build_name_chips() -> Control:
 	var scroll := ScrollContainer.new()
 	scroll.custom_minimum_size = Vector2(0, 66)
@@ -114,8 +171,9 @@ func _build_name_chips() -> Control:
 	var row := UiTheme.hbox(10)
 	row.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	for n in Content.names:
-		var chip := UiTheme.button(String(n), 22, false, 58)
-		chip.pressed.connect(_pick_name.bind(String(n)))
+		var name_text := String((n as Dictionary).get("name", ""))
+		var chip := UiTheme.button(name_text, 22, false, 58)
+		chip.pressed.connect(_pick_name.bind(name_text))
 		row.add_child(chip)
 	scroll.add_child(row)
 	return scroll
@@ -124,7 +182,9 @@ func _build_name_chips() -> Control:
 func _pick_name(value: String) -> void:
 	_name_edit.text = value
 	SaveGame.set_player_name(value)
-	Sound.play_voice("praise_%s" % value)
+	SaveGame.set_gender(Content.name_gender(value))
+	if Content.has_name_voice(value):
+		Sound.play_voice("praise_%s" % value)
 
 
 func _on_name_submitted(_text: String) -> void:
@@ -145,6 +205,15 @@ func refresh() -> void:
 	_stars_label.text = str(SaveGame.total_stars())
 	if _name_edit != null and _name_edit.text != SaveGame.player_name and not _name_edit.has_focus():
 		_name_edit.text = SaveGame.player_name
+	if _avatar != null:
+		_avatar.texture = SaveGame.avatar_texture()
+		if _avatar.texture == null:
+			_avatar.texture = UiTheme.icon_texture("user", 44, UiTheme.COL_MUTED).texture
+	var is_girl: bool = SaveGame.gender == "girl"
+	if _boy_btn != null:
+		_boy_btn.add_theme_stylebox_override("normal", UiTheme.stylebox(UiTheme.COL_BLUE if not is_girl else UiTheme.COL_PANEL_SOFT, 18, Color(1, 1, 1, 0.14), 2))
+	if _girl_btn != null:
+		_girl_btn.add_theme_stylebox_override("normal", UiTheme.stylebox(Color(0.85, 0.35, 0.62) if is_girl else UiTheme.COL_PANEL_SOFT, 18, Color(1, 1, 1, 0.14), 2))
 
 
 func focus_name() -> void:
