@@ -1,0 +1,800 @@
+{
+  "meta": {
+    "version": 1,
+    "title": "سباق الحروف العربية",
+    "author": "Arabic Letters Racing"
+  },
+  "letters": [
+    {
+      "char": "ب",
+      "name": "باء"
+    },
+    {
+      "char": "ت",
+      "name": "تاء"
+    },
+    {
+      "char": "ث",
+      "name": "ثاء"
+    },
+    {
+      "char": "ج",
+      "name": "جيم"
+    },
+    {
+      "char": "ح",
+      "name": "حاء"
+    },
+    {
+      "char": "خ",
+      "name": "خاء"
+    },
+    {
+      "char": "د",
+      "name": "دال"
+    },
+    {
+      "char": "ر",
+      "name": "راء"
+    },
+    {
+      "char": "س",
+      "name": "سين"
+    },
+    {
+      "char": "م",
+      "name": "ميم"
+    }
+  ],
+  "madds": [
+    {
+      "id": "alif",
+      "name": "المد بالألف",
+      "mark": "ا",
+      "vowel": "َ",
+      "vowel_name": "الفتحة",
+      "color": "#4FC3F7",
+      "hint": "المد بالألف: فتحة ثم ألف ( ـَا )"
+    },
+    {
+      "id": "waw",
+      "name": "المد بالواو",
+      "mark": "و",
+      "vowel": "ُ",
+      "vowel_name": "الضمة",
+      "color": "#FFB74D",
+      "hint": "المد بالواو: ضمة ثم واو ( ـُو )"
+    },
+    {
+      "id": "ya",
+      "name": "المد بالياء",
+      "mark": "ي",
+      "vowel": "ِ",
+      "vowel_name": "الكسرة",
+      "color": "#BA68C8",
+      "hint": "المد بالياء: كسرة ثم ياء ( ـِي )"
+    }
+  ],
+  "syllables": [
+    {
+      "id": "alif_ب",
+      "text": "بَا",
+      "letter": "ب",
+      "letter_name": "باء",
+      "madd": "alif",
+      "audio": "syl_alif_1576"
+    },
+    {
+      "id": "alif_ت",
+      "text": "تَا",
+      "letter": "ت",
+      "letter_name": "تاء",
+      "madd": "alif",
+      "audio": "syl_alif_1578"
+    },
+    {
+      "id": "alif_ث",
+      "text": "ثَا",
+      "letter": "ث",
+      "letter_name": "ثاء",
+      "madd": "alif",
+      "audio": "syl_alif_1579"
+    },
+    {
+      "id": "alif_ج",
+      "text": "جَا",
+      "letter": "ج",
+      "letter_name": "جيم",
+      "madd": "alif",
+      "audio": "syl_alif_1580"
+    },
+    {
+      "id": "alif_ح",
+      "text": "حَا",
+      "letter": "ح",
+      "letter_name": "حاء",
+      "madd": "alif",
+      "audio": "syl_alif_1581"
+    },
+    {
+      "id": "alif_خ",
+      "text": "خَا",
+      "letter": "خ",
+      "letter_name": "خاء",
+      "madd": "alif",
+      "audio": "syl_alif_1582"
+    },
+    {
+      "id": "alif_د",
+      "text": "دَا",
+      "letter": "د",
+      "letter_name": "دال",
+      "madd": "alif",
+      "audio": "syl_alif_1583"
+    },
+    {
+      "id": "alif_ر",
+      "text": "رَا",
+      "letter": "ر",
+      "letter_name": "راء",
+      "madd": "alif",
+      "audio": "syl_alif_1585"
+    },
+    {
+      "id": "alif_س",
+      "text": "سَا",
+      "letter": "س",
+      "letter_name": "سين",
+      "madd": "alif",
+      "audio": "syl_alif_1587"
+    },
+    {
+      "id": "alif_م",
+      "text": "مَا",
+      "letter": "م",
+      "letter_name": "ميم",
+      "madd": "alif",
+      "audio": "syl_alif_1605"
+    },
+    {
+      "id": "waw_ب",
+      "text": "بُو",
+      "letter": "ب",
+      "letter_name": "باء",
+      "madd": "waw",
+      "audio": "syl_waw_1576"
+    },
+    {
+      "id": "waw_ت",
+      "text": "تُو",
+      "letter": "ت",
+      "letter_name": "تاء",
+      "madd": "waw",
+      "audio": "syl_waw_1578"
+    },
+    {
+      "id": "waw_ث",
+      "text": "ثُو",
+      "letter": "ث",
+      "letter_name": "ثاء",
+      "madd": "waw",
+      "audio": "syl_waw_1579"
+    },
+    {
+      "id": "waw_ج",
+      "text": "جُو",
+      "letter": "ج",
+      "letter_name": "جيم",
+      "madd": "waw",
+      "audio": "syl_waw_1580"
+    },
+    {
+      "id": "waw_ح",
+      "text": "حُو",
+      "letter": "ح",
+      "letter_name": "حاء",
+      "madd": "waw",
+      "audio": "syl_waw_1581"
+    },
+    {
+      "id": "waw_خ",
+      "text": "خُو",
+      "letter": "خ",
+      "letter_name": "خاء",
+      "madd": "waw",
+      "audio": "syl_waw_1582"
+    },
+    {
+      "id": "waw_د",
+      "text": "دُو",
+      "letter": "د",
+      "letter_name": "دال",
+      "madd": "waw",
+      "audio": "syl_waw_1583"
+    },
+    {
+      "id": "waw_ر",
+      "text": "رُو",
+      "letter": "ر",
+      "letter_name": "راء",
+      "madd": "waw",
+      "audio": "syl_waw_1585"
+    },
+    {
+      "id": "waw_س",
+      "text": "سُو",
+      "letter": "س",
+      "letter_name": "سين",
+      "madd": "waw",
+      "audio": "syl_waw_1587"
+    },
+    {
+      "id": "waw_م",
+      "text": "مُو",
+      "letter": "م",
+      "letter_name": "ميم",
+      "madd": "waw",
+      "audio": "syl_waw_1605"
+    },
+    {
+      "id": "ya_ب",
+      "text": "بِي",
+      "letter": "ب",
+      "letter_name": "باء",
+      "madd": "ya",
+      "audio": "syl_ya_1576"
+    },
+    {
+      "id": "ya_ت",
+      "text": "تِي",
+      "letter": "ت",
+      "letter_name": "تاء",
+      "madd": "ya",
+      "audio": "syl_ya_1578"
+    },
+    {
+      "id": "ya_ث",
+      "text": "ثِي",
+      "letter": "ث",
+      "letter_name": "ثاء",
+      "madd": "ya",
+      "audio": "syl_ya_1579"
+    },
+    {
+      "id": "ya_ج",
+      "text": "جِي",
+      "letter": "ج",
+      "letter_name": "جيم",
+      "madd": "ya",
+      "audio": "syl_ya_1580"
+    },
+    {
+      "id": "ya_ح",
+      "text": "حِي",
+      "letter": "ح",
+      "letter_name": "حاء",
+      "madd": "ya",
+      "audio": "syl_ya_1581"
+    },
+    {
+      "id": "ya_خ",
+      "text": "خِي",
+      "letter": "خ",
+      "letter_name": "خاء",
+      "madd": "ya",
+      "audio": "syl_ya_1582"
+    },
+    {
+      "id": "ya_د",
+      "text": "دِي",
+      "letter": "د",
+      "letter_name": "دال",
+      "madd": "ya",
+      "audio": "syl_ya_1583"
+    },
+    {
+      "id": "ya_ر",
+      "text": "رِي",
+      "letter": "ر",
+      "letter_name": "راء",
+      "madd": "ya",
+      "audio": "syl_ya_1585"
+    },
+    {
+      "id": "ya_س",
+      "text": "سِي",
+      "letter": "س",
+      "letter_name": "سين",
+      "madd": "ya",
+      "audio": "syl_ya_1587"
+    },
+    {
+      "id": "ya_م",
+      "text": "مِي",
+      "letter": "م",
+      "letter_name": "ميم",
+      "madd": "ya",
+      "audio": "syl_ya_1605"
+    }
+  ],
+  "words": [
+    {
+      "id": "bab",
+      "text": "بَاب",
+      "hint": "الباب",
+      "madd": "alif",
+      "audio": "word_bab"
+    },
+    {
+      "id": "tut",
+      "text": "تُوت",
+      "hint": "التوت",
+      "madd": "waw",
+      "audio": "word_tut"
+    },
+    {
+      "id": "fil",
+      "text": "فِيل",
+      "hint": "الفيل",
+      "madd": "ya",
+      "audio": "word_fil"
+    },
+    {
+      "id": "nur",
+      "text": "نُور",
+      "hint": "النور",
+      "madd": "waw",
+      "audio": "word_nur"
+    },
+    {
+      "id": "maa",
+      "text": "مَاء",
+      "hint": "الماء",
+      "madd": "alif",
+      "audio": "word_maa"
+    },
+    {
+      "id": "yad",
+      "text": "يَد",
+      "hint": "اليد",
+      "madd": "alif",
+      "audio": "word_yad"
+    },
+    {
+      "id": "bayt",
+      "text": "بَيْت",
+      "hint": "البيت",
+      "madd": "ya",
+      "audio": "word_bayt"
+    },
+    {
+      "id": "qalam",
+      "text": "قَلَم",
+      "hint": "القلم",
+      "madd": "alif",
+      "audio": "word_qalam"
+    },
+    {
+      "id": "shams",
+      "text": "شَمْس",
+      "hint": "الشمس",
+      "madd": "alif",
+      "audio": "word_shams"
+    },
+    {
+      "id": "qamar",
+      "text": "قَمَر",
+      "hint": "القمر",
+      "madd": "alif",
+      "audio": "word_qamar"
+    },
+    {
+      "id": "walad",
+      "text": "وَلَد",
+      "hint": "الولد",
+      "madd": "alif",
+      "audio": "word_walad"
+    },
+    {
+      "id": "samak",
+      "text": "سَمَك",
+      "hint": "السمك",
+      "madd": "alif",
+      "audio": "word_samak"
+    },
+    {
+      "id": "hut",
+      "text": "حُوت",
+      "hint": "الحوت",
+      "madd": "waw",
+      "audio": "word_hut"
+    },
+    {
+      "id": "dik",
+      "text": "دِيك",
+      "hint": "الديك",
+      "madd": "ya",
+      "audio": "word_dik"
+    },
+    {
+      "id": "rich",
+      "text": "رِيش",
+      "hint": "الريش",
+      "madd": "ya",
+      "audio": "word_rich"
+    },
+    {
+      "id": "ful",
+      "text": "فُول",
+      "hint": "الفول",
+      "madd": "waw",
+      "audio": "word_ful"
+    },
+    {
+      "id": "tin",
+      "text": "تِين",
+      "hint": "التين",
+      "madd": "ya",
+      "audio": "word_tin"
+    },
+    {
+      "id": "zayt",
+      "text": "زَيْت",
+      "hint": "الزيت",
+      "madd": "ya",
+      "audio": "word_zayt"
+    },
+    {
+      "id": "kitab",
+      "text": "كِتَاب",
+      "hint": "الكتاب",
+      "madd": "alif",
+      "audio": "word_kitab"
+    },
+    {
+      "id": "usfur",
+      "text": "عُصْفُور",
+      "hint": "العصفور",
+      "madd": "waw",
+      "audio": "word_usfur"
+    },
+    {
+      "id": "jamal",
+      "text": "جَمَل",
+      "hint": "الجمل",
+      "madd": "alif",
+      "audio": "word_jamal"
+    },
+    {
+      "id": "khubz",
+      "text": "خُبْز",
+      "hint": "الخبز",
+      "madd": "waw",
+      "audio": "word_khubz"
+    },
+    {
+      "id": "suq",
+      "text": "سُوق",
+      "hint": "السوق",
+      "madd": "waw",
+      "audio": "word_suq"
+    },
+    {
+      "id": "dubb",
+      "text": "دُبّ",
+      "hint": "الدب",
+      "madd": "waw",
+      "audio": "word_dubb"
+    },
+    {
+      "id": "rumman",
+      "text": "رُمَّان",
+      "hint": "الرمان",
+      "madd": "waw",
+      "audio": "word_rumman"
+    },
+    {
+      "id": "mawz",
+      "text": "مَوْز",
+      "hint": "الموز",
+      "madd": "alif",
+      "audio": "word_mawz"
+    },
+    {
+      "id": "batta",
+      "text": "بَطَّة",
+      "hint": "البطة",
+      "madd": "alif",
+      "audio": "word_batta"
+    },
+    {
+      "id": "halib",
+      "text": "حَلِيب",
+      "hint": "الحليب",
+      "madd": "ya",
+      "audio": "word_halib"
+    },
+    {
+      "id": "arnab",
+      "text": "أَرْنَب",
+      "hint": "الأرنب",
+      "madd": "alif",
+      "audio": "word_arnab"
+    },
+    {
+      "id": "shajar",
+      "text": "شَجَر",
+      "hint": "الشجر",
+      "madd": "alif",
+      "audio": "word_shajar"
+    }
+  ],
+  "levels": [
+    {
+      "id": 1,
+      "title": "المد بالألف",
+      "subtitle": "بَا تَا ثَا",
+      "madd": "alif",
+      "environment": "city",
+      "questions": 8,
+      "base_speed": 13.0,
+      "speed_step": 0.7,
+      "difficulty": 1,
+      "prompt_audio": "ui_prompt_alif"
+    },
+    {
+      "id": 2,
+      "title": "المد بالواو",
+      "subtitle": "بُو تُو ثُو",
+      "madd": "waw",
+      "environment": "desert",
+      "questions": 8,
+      "base_speed": 15.0,
+      "speed_step": 0.8,
+      "difficulty": 2,
+      "prompt_audio": "ui_prompt_waw"
+    },
+    {
+      "id": 3,
+      "title": "المد بالياء",
+      "subtitle": "بِي تِي ثِي",
+      "madd": "ya",
+      "environment": "forest",
+      "questions": 8,
+      "base_speed": 17.0,
+      "speed_step": 0.9,
+      "difficulty": 3,
+      "prompt_audio": "ui_prompt_ya"
+    },
+    {
+      "id": 4,
+      "title": "التمييز بين المدود",
+      "subtitle": "ألف • واو • ياء",
+      "madd": "mixed",
+      "environment": "highway",
+      "questions": 10,
+      "base_speed": 19.0,
+      "speed_step": 1.0,
+      "difficulty": 4,
+      "prompt_audio": "ui_prompt_mixed"
+    },
+    {
+      "id": 5,
+      "title": "الكلمات والمقاطع",
+      "subtitle": "كلمات عربية",
+      "madd": "words",
+      "environment": "city_night",
+      "questions": 10,
+      "base_speed": 21.0,
+      "speed_step": 1.0,
+      "difficulty": 5,
+      "prompt_audio": "ui_prompt_words"
+    }
+  ],
+  "cars": [
+    {
+      "id": "falcon",
+      "name": "الصقر",
+      "color": "#E53935",
+      "accent": "#FFD54F",
+      "unlock_stars": 0
+    },
+    {
+      "id": "sahara",
+      "name": "الصحراء",
+      "color": "#FB8C00",
+      "accent": "#FFFFFF",
+      "unlock_stars": 6
+    },
+    {
+      "id": "ocean",
+      "name": "المحيط",
+      "color": "#1E88E5",
+      "accent": "#00E5FF",
+      "unlock_stars": 12
+    },
+    {
+      "id": "forest",
+      "name": "الغابة",
+      "color": "#2E7D32",
+      "accent": "#C6FF00",
+      "unlock_stars": 20
+    },
+    {
+      "id": "royal",
+      "name": "الملكي",
+      "color": "#6A1B9A",
+      "accent": "#FFD700",
+      "unlock_stars": 30
+    }
+  ],
+  "names": [
+    "محمد",
+    "أحمد",
+    "علي",
+    "عمر",
+    "يوسف",
+    "خالد",
+    "سلمان",
+    "عبدالله",
+    "فيصل",
+    "نواف",
+    "راشد",
+    "سعيد",
+    "طارق",
+    "كريم",
+    "آدم",
+    "زيد",
+    "حمزة",
+    "مصطفى",
+    "إبراهيم",
+    "ماجد",
+    "سارة",
+    "فاطمة",
+    "مريم",
+    "نورة",
+    "ليلى",
+    "هند",
+    "ريم",
+    "جنى",
+    "لمى",
+    "دانة",
+    "شهد",
+    "أمل",
+    "هدى",
+    "سلمى",
+    "رنا",
+    "ياسمين",
+    "ملك",
+    "رقية",
+    "أسيل",
+    "جود",
+    "لين",
+    "تالا",
+    "إيمان",
+    "عائشة",
+    "خديجة",
+    "بتول",
+    "ميار",
+    "رغد",
+    "هيا",
+    "نايا"
+  ],
+  "ui_audio": [
+    {
+      "id": "ui_welcome",
+      "text": "أهلاً بك في سباق الحروف العربية"
+    },
+    {
+      "id": "ui_enter_name",
+      "text": "اكتب اسمك ثم اضغط ابدأ"
+    },
+    {
+      "id": "ui_prompt_alif",
+      "text": "اختر المقطع الذي فيه مد بالألف"
+    },
+    {
+      "id": "ui_prompt_waw",
+      "text": "اختر المقطع الذي فيه مد بالواو"
+    },
+    {
+      "id": "ui_prompt_ya",
+      "text": "اختر المقطع الذي فيه مد بالياء"
+    },
+    {
+      "id": "ui_prompt_mixed",
+      "text": "اختر المقطع الصحيح"
+    },
+    {
+      "id": "ui_prompt_words",
+      "text": "اختر الكلمة الصحيحة"
+    },
+    {
+      "id": "ui_correct",
+      "text": "أحسنت"
+    },
+    {
+      "id": "ui_correct_hero",
+      "text": "أحسنت يا بطل"
+    },
+    {
+      "id": "ui_excellent",
+      "text": "ممتاز"
+    },
+    {
+      "id": "ui_amazing",
+      "text": "رائع جداً"
+    },
+    {
+      "id": "ui_wrong",
+      "text": "الإجابة الصحيحة هي"
+    },
+    {
+      "id": "ui_try_again",
+      "text": "حاول مرة أخرى"
+    },
+    {
+      "id": "ui_go",
+      "text": "انطلق"
+    },
+    {
+      "id": "ui_level_done",
+      "text": "أنهيت المرحلة"
+    },
+    {
+      "id": "ui_three_stars",
+      "text": "ممتاز، حصلت على ثلاث نجوم"
+    },
+    {
+      "id": "ui_new_car",
+      "text": "مبروك، فتحت سيارة جديدة"
+    },
+    {
+      "id": "ui_final_answer",
+      "text": "الإجابة الصحيحة"
+    },
+    {
+      "id": "ui_listen",
+      "text": "استمع للسؤال"
+    },
+    {
+      "id": "ui_game_over",
+      "text": "انتهت المحاولات"
+    }
+  ],
+  "ui_texts": {
+    "app_title": "سباق الحروف العربية",
+    "start": "ابدأ اللعب",
+    "levels": "المراحل",
+    "settings": "الإعدادات",
+    "name_placeholder": "اكتب اسمك",
+    "play": "العب",
+    "pause": "إيقاف مؤقت",
+    "resume": "متابعة",
+    "restart": "إعادة",
+    "menu": "القائمة",
+    "score": "النقاط",
+    "stars": "النجوم",
+    "question": "السؤال",
+    "listen": "استمع",
+    "correct": "إجابة صحيحة",
+    "wrong": "إجابة خاطئة",
+    "music": "الموسيقى",
+    "sfx": "المؤثرات",
+    "voice": "الصوت",
+    "language": "العربية",
+    "next": "التالي",
+    "retry": "حاول مرة أخرى",
+    "level_locked": "أكمل المرحلة السابقة",
+    "level_done": "أحسنت! أنهيت المرحلة",
+    "you_got": "حصلت على",
+    "of": "من",
+    "garage": "السيارات",
+    "car_locked": "أكمل مراحل أكثر لفتح هذه السيارة",
+    "select": "اختيار",
+    "selected": "مُختارة",
+    "best": "الأفضل",
+    "back": "رجوع",
+    "sensitivity": "حساسية السحب"
+  }
+}

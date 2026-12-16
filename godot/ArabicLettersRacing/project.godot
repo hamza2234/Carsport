@@ -1,0 +1,49 @@
+; Arabic Letters Racing — Godot 4.4 project
+; Engine configuration file.
+
+config_version=5
+
+[application]
+
+config/name="سباق الحروف العربية"
+config/description="لعبة سباق تعليمية ثلاثية الأبعاد لتعليم الأطفال الحروف العربية والمدود الثلاثة"
+config/version="1.0.0"
+run/main_scene="res://scenes/main.tscn"
+config/features=PackedStringArray("4.4", "GL Compatibility")
+boot_splash/image="res://assets/icons/splash.png"
+boot_splash/bg_color=Color(0.039, 0.07, 0.157, 1)
+boot_splash/fullsize=false
+boot_splash/use_filter=true
+config/icon="res://assets/icons/app_icon.png"
+
+[autoload]
+
+Content="*res://scripts/autoload/content.gd"
+SaveGame="*res://scripts/autoload/save_game.gd"
+Sound="*res://scripts/autoload/sound.gd"
+GameState="*res://scripts/autoload/game_state.gd"
+
+[display]
+
+window/size/viewport_width=720
+window/size/viewport_height=1280
+window/size/window_width_override=720
+window/size/window_height_override=1280
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+window/handheld/orientation=1
+
+[physics]
+
+3d/default_gravity=20.0
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+textures/vram_compression/import_etc2_astc=true
+anti_aliasing/quality/msaa_3d=1
+anti_aliasing/quality/screen_space_aa=1
+environment/defaults/default_clear_color=Color(0.05, 0.08, 0.16, 1)
+lights_and_shadows/directional_shadow/size=2048
+lights_and_shadows/directional_shadow/soft_shadow_filter_quality=2

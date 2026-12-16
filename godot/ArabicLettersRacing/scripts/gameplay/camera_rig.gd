@@ -1,0 +1,71 @@
+class_name CameraRig
+extends Camera3D
+## Chase camera with smoothing, speed FOV kick, lane roll and crash shake.
+
+var target: Node3D
+var chase_offset := Vector3(0, 4.15, 9.4)
+var look_offset := Vector3(0, 1.15, -13.0)
+var base_fov := 62.0
+var shake := 0.0
+var speed_ratio := 0.0
+var attract := false
+var _attract_angle := 0.0
+var _current := Vector3.ZERO
+
+
+func _ready() -> void:
+	fov = base_fov
+	near = 0.15
+	far = 600.0
+	current = true
+
+
+func snap() -> void:
+	if target == null:
+		return
+	_current = _desired_position()
+	position = _current
+	look_at(_look_target(), Vector3.UP)
+
+
+func _desired_position() -> Vector3:
+	var t := target.global_position
+	return Vector3(t.x * 0.55, chase_offset.y, t.z + chase_offset.z)
+
+
+func _look_target() -> Vector3:
+	var t := target.global_position
+	return Vector3(t.x * 0.75, look_offset.y, t.z + look_offset.z)
+
+
+func add_shake(amount: float) -> void:
+	shake = maxf(shake, amount)
+
+
+func _process(delta: float) -> void:
+	if target == null:
+		return
+	if attract:
+		_attract_angle += delta * 0.35
+		var t := target.global_position
+		var radius := 8.4
+		var pos := Vector3(t.x + sin(_attract_angle) * radius, 2.1 + sin(_attract_angle * 0.7) * 0.35, t.z + cos(_attract_angle) * radius)
+		position = position.lerp(pos, 1.0 - exp(-delta * 4.0))
+		look_at(Vector3(t.x, 1.35, t.z), Vector3.UP)
+		return
+
+	var smooth := 1.0 - exp(-delta * 7.0)
+	_current = position.lerp(_desired_position(), smooth)
+	position = _current
+	look_at(_look_target(), Vector3.UP)
+
+	var car := target as CarController
+	if car != null:
+		speed_ratio = clampf(car.current_speed / 26.0, 0.0, 1.6)
+		rotate_object_local(Vector3.FORWARD, -car._steer * 0.045)
+	fov = lerpf(fov, base_fov + speed_ratio * 6.0, 1.0 - exp(-delta * 4.0))
+
+	if shake > 0.001:
+		shake = maxf(0.0, shake - delta * 2.4)
+		var jitter := Vector3(randf_range(-1, 1), randf_range(-1, 1), 0.0) * shake * 0.35
+		position += jitter

@@ -1,0 +1,20 @@
+# Godot / build output
+godot/ArabicLettersRacing/.godot/
+godot/ArabicLettersRacing/build/
+godot/ArabicLettersRacing/android/
+*.apk
+*.aab
+*.idsig
+
+# Python
+__pycache__/
+*.pyc
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Dev screenshots (regenerate with tests/dev_harness.tscn)
+godot/ArabicLettersRacing/shots/

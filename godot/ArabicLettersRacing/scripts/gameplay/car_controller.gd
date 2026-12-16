@@ -1,0 +1,173 @@
+class_name CarController
+extends CharacterBody3D
+## Physics driven car: constant forward motion, lane steering by swipe, real collisions.
+
+signal hit_gate(gate: Node)
+signal lane_changed(lane: int)
+
+const LANE_WIDTH := 3.0
+const WHEEL_RADIUS := 0.37
+const MAX_LATERAL := 11.0
+
+var lane := 1
+var target_speed := 0.0
+var current_speed := 0.0
+var acceleration := 9.0
+var stopped := false
+
+var visual: Node3D
+var wheels: Array = []
+var _steer := 0.0
+var _wheel_angle := 0.0
+var _dust: CPUParticles3D
+var _body_pivot: Node3D
+
+
+func _ready() -> void:
+	collision_layer = 1
+	collision_mask = 2
+	floor_snap_length = 0.0
+	motion_mode = CharacterBody3D.MOTION_MODE_FLOATING
+
+	var shape := CollisionShape3D.new()
+	var box := BoxShape3D.new()
+	box.size = Vector3(1.86, 1.05, 4.3)
+	shape.shape = box
+	shape.position = Vector3(0, 0.60, 0)
+	add_child(shape)
+
+	_body_pivot = Node3D.new()
+	_body_pivot.name = "Pivot"
+	add_child(_body_pivot)
+	_build_visual(Content.car_by_id(SaveGame.selected_car))
+
+
+func _build_visual(car_def: Dictionary) -> void:
+	for child in _body_pivot.get_children():
+		child.queue_free()
+		_body_pivot.remove_child(child)
+	var color := Color(String(car_def.get("color", "#E53935")))
+	var accent := Color(String(car_def.get("accent", "#FFD54F")))
+	var built := CarBuilder.build(color, accent)
+	visual = built["root"]
+	wheels = built["wheels"]
+	_body_pivot.add_child(visual)
+
+
+func set_car(car_id: String) -> void:
+	SaveGame.selected_car = car_id
+	SaveGame.save_profile()
+	_build_visual(Content.car_by_id(car_id))
+
+
+func _add_dust() -> void:
+	_dust = CPUParticles3D.new()
+	_dust.emitting = false
+	_dust.amount = 18
+	_dust.lifetime = 0.7
+	_dust.position = Vector3(0, 0.15, 2.1)
+	_dust.direction = Vector3(0, 0.4, 1.0)
+	_dust.spread = 25.0
+	_dust.gravity = Vector3(0, -1.4, 0)
+	_dust.initial_velocity_min = 1.5
+	_dust.initial_velocity_max = 4.0
+	_dust.scale_amount_min = 0.10
+	_dust.scale_amount_max = 0.28
+	_dust.color = Color(0.85, 0.83, 0.8, 0.18)
+	var mesh := QuadMesh.new()
+	mesh.size = Vector2(0.22, 0.22)
+	var mat := StandardMaterial3D.new()
+	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	mat.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
+	mat.albedo_color = Color(0.9, 0.88, 0.85, 0.5)
+	mat.albedo_texture = Mats.tex("concrete")
+	mesh.material = mat
+	_dust.mesh = mesh
+	add_child(_dust)
+
+
+func lane_center_x(lane_index: int) -> float:
+	return (float(lane_index) - 1.0) * LANE_WIDTH
+
+
+func request_lane(dir: int) -> void:
+	if stopped:
+		return
+	var next := clampi(lane + dir, 0, 2)
+	if next == lane:
+		return
+	lane = next
+	lane_changed.emit(lane)
+	Sound.play_sfx("whoosh", -6.0, 0.9 + float(lane) * 0.06)
+
+
+func reset_to_start() -> void:
+	lane = 1
+	global_position = Vector3(0, 0, 0)
+	velocity = Vector3.ZERO
+	current_speed = 0.0
+	target_speed = 0.0
+	stopped = false
+	_steer = 0.0
+	if _body_pivot != null:
+		_body_pivot.rotation = Vector3.ZERO
+
+
+func stop_car() -> void:
+	stopped = true
+	target_speed = 0.0
+	current_speed = 0.0
+	velocity = Vector3.ZERO
+	if _dust != null:
+		_dust.emitting = false
+
+
+func resume_car(speed: float) -> void:
+	stopped = false
+	target_speed = speed
+
+
+func _physics_process(delta: float) -> void:
+	if stopped:
+		velocity = Vector3.ZERO
+		return
+
+	current_speed = move_toward(current_speed, target_speed, acceleration * delta)
+	var desired_x := lane_center_x(lane)
+	var dx := desired_x - global_position.x
+	var lateral := clampf(dx * 7.0, -MAX_LATERAL, MAX_LATERAL)
+	_steer = lerpf(_steer, lateral / MAX_LATERAL, 1.0 - exp(-delta * 10.0))
+
+	velocity.x = lateral
+	velocity.y = 0.0
+	velocity.z = -current_speed
+	move_and_slide()
+
+	global_position.x = clampf(global_position.x, -4.3, 4.3)
+	global_position.y = 0.0
+
+	for i in get_slide_collision_count():
+		var col := get_slide_collision(i)
+		var collider := col.get_collider()
+		if collider != null and collider.has_method("on_car_hit"):
+			collider.call("on_car_hit", self)
+			hit_gate.emit(collider.get_parent())
+
+	_wheel_angle -= current_speed * delta / WHEEL_RADIUS
+	for w in wheels:
+		var wheel: Node3D = w
+		wheel.rotation.x = _wheel_angle
+		if bool(wheel.get_meta("front", false)):
+			wheel.rotation.y = -_steer * 0.32
+
+	if _body_pivot != null:
+		var tilt := -_steer * 0.10
+		_body_pivot.rotation.z = lerpf(_body_pivot.rotation.z, tilt, 1.0 - exp(-delta * 8.0))
+		var bob := sin(_wheel_angle * 0.5) * 0.006 * clampf(current_speed / 10.0, 0.0, 1.6)
+		_body_pivot.position.y = bob
+		_body_pivot.rotation.x = lerpf(_body_pivot.rotation.x, clampf((target_speed - current_speed) * 0.006, -0.05, 0.05), 1.0 - exp(-delta * 5.0))
+
+	if _dust != null:
+		_dust.emitting = current_speed > 4.0
+		_dust.initial_velocity_max = 2.0 + current_speed * 0.25

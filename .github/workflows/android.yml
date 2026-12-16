@@ -1,0 +1,92 @@
+name: Build Android APK
+
+on:
+  push:
+    branches: ["**"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    container:
+      image: barichello/godot-ci:4.4.1
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Toolchain info
+        run: |
+          godot --version
+          echo "ANDROID_HOME=${ANDROID_HOME:-unset}"
+          ls -d /opt/android-sdk /usr/lib/android-sdk /root/android-sdk 2>/dev/null || true
+          ls ~/.local/share/godot/export_templates || true
+
+      - name: Configure export environment
+        run: |
+          set -e
+          SDK="${ANDROID_HOME:-/opt/android-sdk}"
+          if [ ! -d "$SDK/platforms" ]; then
+            for candidate in /opt/android-sdk /usr/lib/android-sdk /root/android-sdk /usr/local/android-sdk; do
+              if [ -d "$candidate/platforms" ]; then SDK="$candidate"; break; fi
+            done
+          fi
+          echo "Using Android SDK: $SDK"
+          JAVA="$(dirname "$(dirname "$(readlink -f "$(which javac)")")")"
+          echo "Using JDK: $JAVA"
+
+          KEYSTORE="$PWD/debug.keystore"
+          if [ ! -f "$KEYSTORE" ]; then
+            keytool -genkeypair -v -keystore "$KEYSTORE" -storepass android -keypass android \
+              -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 10000 \
+              -dname "CN=Android Debug,O=Android,C=US"
+          fi
+
+          mkdir -p ~/.config/godot
+          cat > ~/.config/godot/editor_settings-4.4.tres <<EOF
+          [gd_resource type="EditorSettings" format=3]
+
+          [resource]
+          export/android/android_sdk_path = "$SDK"
+          export/android/java_sdk_path = "$JAVA"
+          export/android/debug_keystore = "$KEYSTORE"
+          export/android/debug_keystore_user = "androiddebugkey"
+          export/android/debug_keystore_pass = "android"
+          EOF
+          cat ~/.config/godot/editor_settings-4.4.tres
+
+      - name: Import project
+        run: |
+          cd godot/ArabicLettersRacing
+          godot --headless --editor --quit-after 120 || true
+
+      - name: Export APK
+        run: |
+          cd godot/ArabicLettersRacing
+          mkdir -p build/android
+          godot --headless --export-debug "Android" build/android/ArabicLettersRacing.apk
+          ls -lh build/android
+
+      - name: Verify APK
+        run: |
+          cd godot/ArabicLettersRacing
+          AAPT="$(ls -d ${ANDROID_HOME:-/opt/android-sdk}/build-tools/*/aapt2 2>/dev/null | tail -1)"
+          if [ -n "$AAPT" ]; then "$AAPT" dump badging build/android/ArabicLettersRacing.apk | head -5; fi
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ArabicLettersRacing-apk
+          path: godot/ArabicLettersRacing/build/android/ArabicLettersRacing.apk
+          if-no-files-found: error
+
+      - name: Publish APK release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: apk-latest
+          name: "Arabic Letters Racing - Android APK"
+          body: |
+            لعبة سباق الحروف العربية - نسخة قابلة للتثبيت على أندرويد.
+
+            حمّل الملف ArabicLettersRacing.apk ثم افتحه على الهاتف واسمح بالتثبيت من مصادر غير معروفة.
+          files: godot/ArabicLettersRacing/build/android/ArabicLettersRacing.apk
