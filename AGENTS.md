@@ -19,7 +19,8 @@ Repository notes for coding agents working on Arabic Letters Racing.
 # run
 godot --path godot/ArabicLettersRacing
 
-# headless visual regression: writes 13 screenshots to shots/
+# headless visual regression: writes 26 screenshots to shots/ and asserts the
+# question sets (3 options, exactly 1 correct) plus the memory-mode reveal
 xvfb-run -a godot --path godot/ArabicLettersRacing --rendering-driver opengl3 \
   --audio-driver Dummy res://tests/dev_harness.tscn
 
@@ -45,3 +46,9 @@ plus a debug keystore configured in the editor settings (`~/.config/godot/editor
 - The HUD mirrors the three gates as 2D cards so options stay readable at distance — keep the
   two in sync when changing lane order (lane 0 = left).
 - UI is Arabic RTL: set `text_direction` explicitly for numeric or mixed strings.
+- Question modes live in `QuestionBuilder.build()` (`hunt`, `listen`, `madd`, `words`,
+  `complete`, `train`, `memory`). `memory` sets `hidden: true`, which makes `Gate`/`HUD` show
+  `؟` until `race_manager` emits `options_revealed` 18 m before the gates — the reveal must
+  stay after the prompt so the HUD already holds the option texts.
+- Levels/worlds/modes all come from `tools/gen_content.py`; never hand-edit
+  `content.json`, regenerate it and mirror it into the Godot project.

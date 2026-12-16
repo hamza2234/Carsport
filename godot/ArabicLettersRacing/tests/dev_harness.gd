@@ -95,6 +95,23 @@ func _ready() -> void:
 					correct += 1
 			assert(opts.size() == 3 and correct == 1)
 	print("QUESTIONS_OK ", GameState.questions.size())
+	# memory mode must keep every label hidden until the row is close, then reveal it
+	main.start_level(16)
+	await get_tree().create_timer(3.6).timeout
+	var mem_row: QuestionRow = null
+	for r in main.race.rows:
+		var rr: QuestionRow = r
+		if rr.state == 0 and (mem_row == null or rr.position.z > mem_row.position.z):
+			mem_row = rr
+	assert(mem_row != null and mem_row.hidden)
+	main.car.global_position.z = mem_row.position.z + 26.0
+	await get_tree().create_timer(0.8).timeout
+	await _shot("15_memory_hidden")
+	main.car.global_position.z = mem_row.position.z + 14.0
+	await get_tree().create_timer(0.9).timeout
+	assert(mem_row.revealed)
+	await _shot("16_memory_revealed")
+	print("MEMORY_OK")
 
 	print("HARNESS_DONE")
 	get_tree().quit()

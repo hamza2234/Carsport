@@ -146,12 +146,13 @@ func _process(delta: float) -> void:
 			if dist > RECYCLE_BEHIND:
 				_recycle(r)
 			continue
-		if r.hidden and not r.revealed and dist >= -REVEAL_DISTANCE:
-			r.reveal()
-			options_revealed.emit()
 		if not r.prompted and dist >= -PROMPT_DISTANCE:
 			r.prompted = true
 			_play_prompt(r)
+		# Hidden labels come back only once the prompt is up, so the HUD has the options.
+		if r.hidden and not r.revealed and dist >= -REVEAL_DISTANCE:
+			r.reveal()
+			options_revealed.emit()
 		# A prompted row that the car reached (or slipped past) is judged once.
 		if r.prompted and dist >= -0.9:
 			_resolve(r, car_lane)

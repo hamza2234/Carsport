@@ -24,6 +24,7 @@ var _option_marks: Array[Label] = []
 var _option_audio: Array[String] = ["", "", ""]
 var _option_texts: Array[String] = ["", "", ""]
 var _options_hidden := false
+var _reveal_pending := false
 var _hint_timer := 0.0
 var _hint_shown := false
 var _current_target := ""
@@ -218,6 +219,7 @@ func set_score(score: int, streak: int) -> void:
 
 func reveal_options() -> void:
 	if not _options_hidden:
+		_reveal_pending = true
 		return
 	_options_hidden = false
 	for i in _option_labels.size():
@@ -250,6 +252,9 @@ func _show_options(question: Dictionary) -> void:
 		card.modulate = Color(1, 1, 1, 1 if text != "" else 0)
 		if _options_hidden and text != "":
 			_option_labels[i].text = "؟"
+	if _reveal_pending and _options_hidden:
+		_reveal_pending = false
+		reveal_options()
 
 
 func _on_card_input(event: InputEvent, index: int) -> void:
