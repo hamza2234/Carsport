@@ -67,3 +67,17 @@ plus a debug keystore configured in the editor settings (`~/.config/godot/editor
   `tools/gen_content.py` (9 m/s → 24 m/s, crawl 0.42 → 0.64). `ROW_SPACING` is 200 m.
 - `traffic.gd` must never place a car within `GATE_CLEARANCE` of a question row and dodges
   the player at `DODGE_DISTANCE`, otherwise cars hide the letters or get driven through.
+- Visuals use the CC0 Kenney GLB kits in `assets/models/{cars,city,nature,race}`; access
+  them only through `ModelKit` (`spawn`, `recolor`, `tune_materials`) so scaling and the
+  matte/foliage material overrides stay in one place. Do not re-introduce box-built cars.
+- `ModelKit.tune_materials()` kills the `metallic = 1` Kenney exports on untextured
+  materials; `ModelKit.recolor(node, "leaf"|"wood", color)` gives foliage a natural green.
+- Gate panels need their dark backing plate (`gate.gd`): the additive energy panel alone
+  washes the Arabic letters out against the bright sky.
+- `PROMPT_DISTANCE` is 28 m so the child hears the question while the three barriers are
+  already large on screen; `THINK_CRAWL` 0.62 plus the holdable "بانزين" pedal lets them
+  decide fast instead of waiting.
+- First run shows `screen_profile` (name + boy/girl, saved in `SaveGame`); praise speaks
+  "أحسنتَ يا <name>" through the device TTS (`sound.gd`), falling back to the clips.
+- `tests/world_gallery.tscn` renders every environment plus a gate close-up in one run —
+  use it instead of the long `dev_harness` when only visuals changed.
