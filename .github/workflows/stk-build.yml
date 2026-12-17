@@ -29,7 +29,7 @@ jobs:
         run: ./stk/apply_to_stk.sh stk-src
 
       - name: Configure
-        run: cmake -S stk-src -B stk-build -DCMAKE_BUILD_TYPE=Release -DBUILD_RECORDER=OFF -DNO_SHADERC=ON
+        run: cmake -S stk-src -B stk-build -DCMAKE_BUILD_TYPE=Release -DBUILD_RECORDER=OFF -DNO_SHADERC=ON -DCHECK_ASSETS=off
 
       - name: Build
         run: cmake --build stk-build -j"$(nproc)"
