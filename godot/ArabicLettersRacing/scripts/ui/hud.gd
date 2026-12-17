@@ -151,19 +151,20 @@ func _build() -> void:
 	_feedback.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
 	_feedback.offset_left = -330
 	_feedback.offset_right = 330
-	_feedback.offset_top = -520
-	_feedback.offset_bottom = -180
+	_feedback.offset_top = -430
+	_feedback.offset_bottom = -40
 	_feedback.visible = false
 	add_child(_feedback)
 
-	var fv := UiTheme.vbox(14)
-	_feedback_title = UiTheme.label("", 40, UiTheme.COL_GREEN, "heavy", HORIZONTAL_ALIGNMENT_CENTER)
+	var fv := UiTheme.vbox(10)
+	fv.alignment = BoxContainer.ALIGNMENT_CENTER
+	_feedback_title = UiTheme.label("", 34, UiTheme.COL_GREEN, "heavy", HORIZONTAL_ALIGNMENT_CENTER)
 	fv.add_child(_feedback_title)
-	_feedback_text = UiTheme.label("", 64, UiTheme.COL_ACCENT, "heavy", HORIZONTAL_ALIGNMENT_CENTER)
+	_feedback_text = UiTheme.label("", 58, UiTheme.COL_ACCENT, "heavy", HORIZONTAL_ALIGNMENT_CENTER)
 	fv.add_child(_feedback_text)
 	_feedback_hint = UiTheme.label("", 24, UiTheme.COL_TEXT, "regular", HORIZONTAL_ALIGNMENT_CENTER)
 	_feedback_hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_feedback_hint.custom_minimum_size = Vector2(0, 64)
+	_feedback_hint.custom_minimum_size = Vector2(0, 52)
 	fv.add_child(_feedback_hint)
 	_feedback_button = UiTheme.button("متابعة", 28, true, 66)
 	_feedback_button.pressed.connect(func() -> void:
@@ -356,6 +357,7 @@ func show_correct(gained: int, name_hint: String) -> void:
 	_feedback_text.add_theme_color_override("font_color", UiTheme.COL_ACCENT)
 	_feedback_hint.text = "إجابة صحيحة"
 	_feedback_button.visible = false
+	_feedback.offset_bottom = -330
 	_feedback.add_theme_stylebox_override("panel", UiTheme.stylebox(UiTheme.COL_PANEL, 32, UiTheme.COL_GREEN, 3, 12))
 	_feedback.modulate = Color(1, 1, 1, 0)
 	var tw := create_tween()
@@ -376,6 +378,7 @@ func show_wrong(question: Dictionary, _chosen: String) -> void:
 	_feedback_hint.text = "%s\nاستمع ثم جرّب نفس السؤال من جديد" % String(question.get("explain", ""))
 	_feedback_button.text = "حاول مرة أخرى"
 	_feedback_button.visible = true
+	_feedback.offset_bottom = -40
 	_feedback.add_theme_stylebox_override("panel", UiTheme.stylebox(UiTheme.COL_PANEL, 32, UiTheme.COL_RED, 3, 12))
 	_auto_hide_timer = -1.0
 
@@ -392,6 +395,7 @@ func show_tutorial() -> void:
 	_feedback_hint.text = "اسمع المقطع من السماعة، ثم اسحب إصبعك يميناً أو يساراً لتقود السيارة وادخل الطريق الذي يحمل نفس المقطع."
 	_feedback_button.text = "فهمت، هيا بنا"
 	_feedback_button.visible = true
+	_feedback.offset_bottom = -40
 	_feedback.add_theme_stylebox_override("panel", UiTheme.stylebox(UiTheme.COL_PANEL, 32, UiTheme.COL_ACCENT, 3, 12))
 	_auto_hide_timer = -1.0
 

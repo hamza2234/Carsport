@@ -46,6 +46,9 @@ func _ready() -> void:
 		main.camera.snap()
 		await get_tree().create_timer(1.0).timeout
 		await _shot("g_gates")
+	main.ui.hud.show_correct(109, "بطل")
+	await get_tree().create_timer(0.6).timeout
+	await _shot("g_feedback")
 	print("GALLERY_DONE")
 	get_tree().quit()
 
