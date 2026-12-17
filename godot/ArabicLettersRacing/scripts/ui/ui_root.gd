@@ -5,6 +5,7 @@ extends CanvasLayer
 signal play_pressed(level_id: int)
 signal pause_pressed
 signal continue_pressed
+signal tutorial_closed
 signal listen_pressed
 signal retry_pressed
 signal next_pressed
@@ -62,6 +63,7 @@ func _ready() -> void:
 	settings.back_pressed.connect(func() -> void: show_only("menu"))
 	hud.pause_pressed.connect(func() -> void: pause_pressed.emit())
 	hud.continue_pressed.connect(func() -> void: continue_pressed.emit())
+	hud.tutorial_closed.connect(func() -> void: tutorial_closed.emit())
 	hud.listen_pressed.connect(func() -> void: listen_pressed.emit())
 	result.retry_pressed.connect(func() -> void: retry_pressed.emit())
 	result.next_pressed.connect(func() -> void: next_pressed.emit())

@@ -121,10 +121,10 @@ func _clear_rows() -> void:
 func _process(delta: float) -> void:
 	if not active:
 		return
+	if paused:
+		return
 	if _countdown > 0.0:
 		_tick_countdown(delta)
-		return
-	if paused:
 		return
 
 	_tick_thinking(delta)

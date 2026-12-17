@@ -77,6 +77,7 @@ func _connect_ui() -> void:
 	ui.pause_pressed.connect(_on_pause_pressed)
 	ui.resume_pressed.connect(_on_resume_pressed)
 	ui.continue_pressed.connect(_on_continue_pressed)
+	ui.tutorial_closed.connect(_on_tutorial_closed)
 	ui.listen_pressed.connect(_on_listen_pressed)
 	ui.retry_pressed.connect(_on_retry_pressed)
 	ui.next_pressed.connect(_on_next_pressed)
@@ -130,6 +131,7 @@ func start_level(level_id: int) -> void:
 		SaveGame.seen_tutorial = true
 		SaveGame.save_profile()
 		ui.hud.show_tutorial()
+		race.paused = true
 	ui.hud.set_question(0, GameState.questions.size(), {})
 	Sound.duck_music(false)
 
@@ -164,6 +166,11 @@ func _on_resume_pressed() -> void:
 
 func _on_continue_pressed() -> void:
 	race.resume_after_feedback()
+
+
+func _on_tutorial_closed() -> void:
+	if in_race:
+		race.paused = false
 
 
 func _on_listen_pressed() -> void:

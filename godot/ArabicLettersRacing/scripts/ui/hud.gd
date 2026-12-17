@@ -3,6 +3,7 @@ extends Control
 
 signal pause_pressed
 signal continue_pressed
+signal tutorial_closed
 signal listen_pressed
 
 var _hearts: Array[TextureRect] = []
@@ -25,6 +26,7 @@ var _option_audio: Array[String] = ["", "", ""]
 var _option_texts: Array[String] = ["", "", ""]
 var _options_hidden := false
 var _audio_only := false
+var _tutorial_open := false
 var _strip: Control
 var _reveal_pending := false
 var _hint_timer := 0.0
@@ -165,7 +167,11 @@ func _build() -> void:
 	_feedback_button.pressed.connect(func() -> void:
 		Sound.play_sfx("click")
 		_hide_feedback()
-		continue_pressed.emit())
+		if _tutorial_open:
+			_tutorial_open = false
+			tutorial_closed.emit()
+		else:
+			continue_pressed.emit())
 	fv.add_child(_feedback_button)
 	_feedback.add_child(fv)
 
@@ -198,6 +204,7 @@ func refresh_profile() -> void:
 
 
 func reset() -> void:
+	_tutorial_open = false
 	refresh_profile()
 	set_hearts(3)
 	set_score(0, 0)
@@ -355,8 +362,9 @@ func show_tutorial() -> void:
 	_feedback.modulate = Color(1, 1, 1, 1)
 	_feedback_title.text = "كيف تلعب؟"
 	_feedback_title.add_theme_color_override("font_color", UiTheme.COL_ACCENT)
-	_feedback_text.text = "🎧"
-	_feedback_text.text_direction = Control.TEXT_DIRECTION_LTR
+	_feedback_text.text = "استمع جيداً"
+	_feedback_text.text_direction = Control.TEXT_DIRECTION_RTL
+	_tutorial_open = true
 	_feedback_hint.text = "اسمع المقطع من السماعة، ثم اسحب إصبعك يميناً أو يساراً لتقود السيارة وادخل الطريق الذي يحمل نفس المقطع."
 	_feedback_button.text = "فهمت، هيا بنا"
 	_feedback_button.visible = true

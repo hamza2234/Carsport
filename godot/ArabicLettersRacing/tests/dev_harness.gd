@@ -41,7 +41,13 @@ func _ready() -> void:
 
 	# start level 1
 	main.start_level(1)
-	await get_tree().create_timer(1.0).timeout
+	await get_tree().create_timer(0.8).timeout
+	if main.race.paused:
+		# first run: the "how to play" card holds the race until it is dismissed
+		await _shot("05_tutorial")
+		main.ui.hud.hide_feedback_panel()
+		main._on_tutorial_closed()
+		await get_tree().create_timer(0.4).timeout
 	await _shot("05_countdown")
 	await get_tree().create_timer(3.2).timeout
 	await _shot("06_race_start")
