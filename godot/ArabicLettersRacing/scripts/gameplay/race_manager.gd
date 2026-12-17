@@ -9,6 +9,7 @@ signal countdown_tick(step: int)
 signal level_restarted
 signal reward_collected(points: int)
 signal options_revealed
+signal crashed
 
 const ROW_SPACING := 200.0
 const ROW_COUNT := 4
@@ -50,6 +51,7 @@ func setup(car_ref: CarController, cam: CameraRig, world_ref: WorldBuilder) -> v
 	camera = cam
 	world = world_ref
 	car.hit_gate.connect(_on_car_hit_gate)
+	car.hit_traffic.connect(_on_car_hit_traffic)
 	companion = Companion.new()
 	companion.name = "Companion"
 	add_child(companion)
@@ -178,8 +180,9 @@ func _tick_countdown(delta: float) -> void:
 		Sound.play_voice("ui_go")
 		Sound.play_sfx("whoosh", 2.0, 1.2)
 		car.stopped = false
+		car.speed_scale = 1.0
 		car.target_speed = GameState.level_speed_for(0)
-		car.current_speed = 2.0
+		car.current_speed = maxf(car.current_speed, 2.0)
 
 
 func _car_lane() -> int:
@@ -218,6 +221,10 @@ func _play_prompt(row: QuestionRow) -> void:
 
 func _tick_thinking(delta: float) -> void:
 	if _think_timer <= 0.0:
+		# A restart or a crash can leave the throttle at zero while no prompt is
+		# active; never let that survive into free driving.
+		if car.speed_scale == 0.0:
+			car.speed_scale = _crawl
 		return
 	# Hold the car while the question is still being spoken, then crawl.
 	if Sound.is_voice_playing():
@@ -254,6 +261,23 @@ func _resolve(row: QuestionRow, car_lane: int) -> void:
 		_after_answer()
 	else:
 		_handle_wrong(row, gate)
+
+
+func _on_car_hit_traffic(_body: Node) -> void:
+	if not active or paused:
+		return
+	paused = true
+	awaiting_continue = true
+	_last_wrong_row = null
+	car.stop_car()
+	car.speed_scale = 1.0
+	camera.add_shake(0.85)
+	Sound.play_sfx("crash", 3.0)
+	if companion != null:
+		companion.sad()
+	GameState.register_wrong("")
+	Sound.play_voice_queue(["ui_wrong", "cast_wrong_retry"])
+	crashed.emit()
 
 
 func _on_car_hit_gate(gate_node: Node) -> void:
@@ -308,11 +332,12 @@ func resume_after_feedback() -> void:
 	paused = false
 	var row := _last_wrong_row
 	_last_wrong_row = null
-	if GameState.out_of_hearts() or not is_instance_valid(row):
+	if GameState.out_of_hearts():
 		_complete_race()
 		return
-	# Give the same question another go instead of restarting the whole level.
-	_retry_row(row)
+	# A traffic crash has no row to rebuild: resume the run on the open road.
+	if is_instance_valid(row):
+		_retry_row(row)
 	car.speed_scale = 1.0
 	car.resume_car(GameState.level_speed_for(GameState.question_index))
 

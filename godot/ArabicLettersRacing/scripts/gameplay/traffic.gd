@@ -4,16 +4,18 @@ extends Node3D
 ## the player. They cruise slower than the player so they get overtaken, and they
 ## pull aside when the player closes in, so the road feels alive without crashes.
 
-const COUNT := 12
-const SPAWN_AHEAD := 150.0
-const SPAWN_BEHIND := 34.0
+const COUNT := 20
+const SPAWN_AHEAD := 380.0
+const SPAWN_BEHIND := 40.0
 const DODGE_DISTANCE := 22.0
 const GATE_CLEARANCE := 26.0
-const DESPAWN_BEHIND := 34.0
+const DESPAWN_BEHIND := 45.0
 const LANE_WIDTH := 3.0
 ## Open source vehicles: CarConcept (Khronos, CC BY 4.0), Cesium ground vehicle
 ## and milk truck (Apache 2.0). Painted per instance so the road stays varied.
 const MODELS := ["carconcept", "carconcept", "carconcept", "ground-vehicle", "milk-truck"]
+
+signal player_hit(node: Node3D)
 
 var car: CarController
 var active := false
@@ -83,19 +85,28 @@ func _build_model(model_id: String) -> Node3D:
 		ModelKit.paint(model, "paint", tint)
 	var box := ModelKit.aabb_in(holder)
 	model.position.y = -box.position.y
-	var wheels: Array = []
-	for n in model.find_children("*", "Node3D", true, false):
-		var node := n as Node3D
-		var lname := String(node.name).to_lower()
-		if not lname.begins_with("wheel"):
-			continue
-		var parent := node.get_parent() as Node3D
-		if parent != null and String(parent.name).to_lower().begins_with("wheel"):
-			continue
-		node.set_meta("base_rot", node.rotation)
-		wheels.append(node)
+	var wheels := ModelKit.rig_wheels(holder, model)
+	ModelKit.ground_on_wheels(holder, wheels)
 	holder.set_meta("wheels", wheels)
+
+	var hitbox := TrafficHitbox.new()
+	hitbox.name = "Hitbox"
+	hitbox.traffic = self
+	hitbox.collision_layer = 2
+	hitbox.collision_mask = 0
+	var cs := CollisionShape3D.new()
+	var shape := BoxShape3D.new()
+	var body_box := ModelKit.aabb_in(holder)
+	shape.size = Vector3(maxf(body_box.size.x, 1.4), maxf(body_box.size.y, 1.0), maxf(body_box.size.z, 2.4))
+	cs.shape = shape
+	cs.position = body_box.get_center()
+	hitbox.add_child(cs)
+	holder.add_child(hitbox)
 	return holder
+
+
+func on_player_hit(hitbox: Node) -> void:
+	player_hit.emit(hitbox.get_parent() as Node3D)
 
 
 func _place(tc: TrafficCar, z_offset: float, base_speed: float) -> void:
@@ -145,6 +156,11 @@ func _process(delta: float) -> void:
 		if absf(node.position.x - desired) < 0.2:
 			tc.lane = tc.target_lane
 		for w in tc.wheels:
-			var wheel: Node3D = w
-			var base: Vector3 = wheel.get_meta("base_rot", Vector3.ZERO)
-			wheel.rotation = Vector3(base.x - tc.speed * delta / 0.45, base.y, base.z)
+			var rig: Dictionary = w
+			var spin := rig.get("spin") as Node3D
+			if spin == null:
+				continue
+			var radius := maxf(float(rig.get("radius", 0.45)), 0.16)
+			var angle := float(rig.get("angle", 0.0)) - tc.speed * delta / radius
+			rig["angle"] = angle
+			spin.rotation.x = angle

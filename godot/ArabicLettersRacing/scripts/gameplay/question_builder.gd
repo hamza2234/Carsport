@@ -37,6 +37,25 @@ static func _shuffled(source: Array, rng: RandomNumberGenerator) -> Array:
 	return copy
 
 
+## A level can restrict its pool to the letters of one book unit.
+static func _allowed_letters(level: Dictionary) -> Array:
+	var letters: Array = level.get("letters", [])
+	return letters
+
+
+static func _has_letter(text: String, letters: Array) -> bool:
+	var plain := ""
+	for c in text:
+		var code := c.unicode_at(0)
+		if code >= 0x064B and code <= 0x0652:
+			continue
+		plain += c
+	for l in letters:
+		if plain.contains(String(l)):
+			return true
+	return false
+
+
 static func _option_from(item: Dictionary, correct: bool) -> Dictionary:
 	return {
 		"text": String(item.get("text", "")),
@@ -68,10 +87,18 @@ static func _pick_distractors_same_letter(item: Dictionary, pool: Array, rng: Ra
 
 
 static func _build_madd(level: Dictionary, madd_id: String, content: Dictionary, count: int, rng: RandomNumberGenerator) -> Array:
+	var allowed := _allowed_letters(level)
 	var pool: Array = []
 	for s in content.get("syllables", []):
-		if String(s.get("madd", "")) == madd_id:
-			pool.append(s)
+		if String(s.get("madd", "")) != madd_id:
+			continue
+		if not allowed.is_empty() and not allowed.has(String(s.get("letter", ""))):
+			continue
+		pool.append(s)
+	if pool.is_empty():
+		for s in content.get("syllables", []):
+			if String(s.get("madd", "")) == madd_id:
+				pool.append(s)
 	if pool.is_empty():
 		return []
 	var all_syllables: Array = content.get("syllables", [])
@@ -100,6 +127,14 @@ static func _build_madd(level: Dictionary, madd_id: String, content: Dictionary,
 
 static func _build_mixed(level: Dictionary, content: Dictionary, count: int, rng: RandomNumberGenerator) -> Array:
 	var all_syllables: Array = content.get("syllables", [])
+	var allowed := _allowed_letters(level)
+	if not allowed.is_empty():
+		var filtered: Array = []
+		for s in all_syllables:
+			if allowed.has(String(s.get("letter", ""))):
+				filtered.append(s)
+		if not filtered.is_empty():
+			all_syllables = filtered
 	if all_syllables.is_empty():
 		return []
 	var chosen := _shuffled(all_syllables, rng)
@@ -130,6 +165,14 @@ static func _build_mixed(level: Dictionary, content: Dictionary, count: int, rng
 
 static func _build_words(level: Dictionary, content: Dictionary, count: int, rng: RandomNumberGenerator) -> Array:
 	var pool: Array = content.get("words", [])
+	var allowed := _allowed_letters(level)
+	if not allowed.is_empty():
+		var filtered: Array = []
+		for w in pool:
+			if _has_letter(String(w.get("text", "")), allowed):
+				filtered.append(w)
+		if filtered.size() >= 3:
+			pool = filtered
 	if pool.is_empty():
 		return []
 	var chosen := _shuffled(pool, rng)

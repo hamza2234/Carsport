@@ -199,6 +199,65 @@ static func paint(node: Node3D, name_part: String, color: Color) -> void:
 			mi.set_surface_override_material(i, _mat_cache[ck])
 
 
+## Re-parents every wheel of a downloaded car onto two pivots in car space:
+## `steer` (Y, front wheels only) and `spin` (X). Spinning the model's own node
+## rotates it around whatever local axis the exporter baked in, which makes the
+## wheels tumble like rolling stones; a pivot in car space always spins on the
+## lateral axle. Returns [{spin, steer, front, radius}].
+static func rig_wheels(body: Node3D, model: Node3D) -> Array:
+	var rigs: Array = []
+	var nodes: Array = []
+	for n in model.find_children("*", "Node3D", true, false):
+		var node := n as Node3D
+		var lname := String(node.name).to_lower()
+		if not lname.begins_with("wheel"):
+			continue
+		var parent := node.get_parent()
+		if parent is Node3D and String(parent.name).to_lower().begins_with("wheel"):
+			continue
+		nodes.append(node)
+	for n in nodes:
+		var node := n as Node3D
+		var body_xform := _relative_xform(node, body)
+		var scale := body_xform.basis.get_scale().length() / sqrt(3.0)
+		var box := aabb_in(node)
+		var radius := maxf(maxf(box.size.x, box.size.y), box.size.z) * 0.5 * scale
+		var p := body_xform.origin
+		var steer := Node3D.new()
+		steer.name = "SteerPivot"
+		steer.transform = Transform3D(Basis.IDENTITY, p)
+		body.add_child(steer)
+		var spin := Node3D.new()
+		spin.name = "SpinPivot"
+		steer.add_child(spin)
+		var local := Transform3D(Basis.IDENTITY, -p) * body_xform
+		var old_parent := node.get_parent()
+		if old_parent != null:
+			old_parent.remove_child(node)
+		spin.add_child(node)
+		node.transform = local
+		rigs.append({
+			"spin": spin,
+			"steer": steer,
+			"front": String(node.name).to_lower().contains("front"),
+			"radius": maxf(radius, 0.18),
+		})
+	return rigs
+
+
+## Drops the body so the lowest tyre, not the body skirt, touches y = 0.
+static func ground_on_wheels(body: Node3D, rigs: Array) -> void:
+	var bottom := INF
+	for r in rigs:
+		var rig: Dictionary = r
+		var steer := rig.get("steer") as Node3D
+		if steer == null:
+			continue
+		bottom = minf(bottom, steer.position.y - float(rig.get("radius", 0.35)))
+	if bottom < INF and absf(bottom) > 0.005:
+		body.position.y -= bottom
+
+
 ## Axis aligned bounds of every mesh under `root`, expressed in root space, so
 ## downloaded models of unknown scale and pivot can be dropped onto the road.
 static func aabb_in(root: Node3D) -> AABB:

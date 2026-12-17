@@ -60,10 +60,13 @@ func _process(delta: float) -> void:
 	look_at(_look_target(), Vector3.UP)
 
 	var car := target as CarController
+	var boost_k := 0.0
 	if car != null:
-		speed_ratio = clampf(car.current_speed / 26.0, 0.0, 1.6)
+		speed_ratio = clampf(car.current_speed / 30.0, 0.0, 1.9)
 		rotate_object_local(Vector3.FORWARD, -car._steer * 0.045)
-	fov = lerpf(fov, base_fov + speed_ratio * 6.0, 1.0 - exp(-delta * 4.0))
+		if car.boost and car.speed_scale > 0.0:
+			boost_k = clampf(car.current_speed / 46.0, 0.0, 1.0)
+	fov = lerpf(fov, base_fov + speed_ratio * 7.0 + boost_k * 13.0, 1.0 - exp(-delta * 5.0))
 
 	if shake > 0.001:
 		shake = maxf(0.0, shake - delta * 2.4)

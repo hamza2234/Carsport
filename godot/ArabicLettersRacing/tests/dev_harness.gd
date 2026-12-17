@@ -54,7 +54,10 @@ func _ready() -> void:
 	await get_tree().create_timer(2.4).timeout
 	await _shot("07_approaching")
 
-	# a normal drag must be able to settle the car on the middle lane
+	# a normal drag must be able to settle the car on the middle lane;
+	# ambient traffic is parked for this pure steering check
+	main.traffic.active = false
+	main.car.collision_mask = 0
 	main.car.lane = 2
 	main.car.global_position.x = main.car.lane_center_x(2)
 	for i in 26:
@@ -62,6 +65,8 @@ func _ready() -> void:
 		await get_tree().process_frame
 	main.car.release_steer()
 	await get_tree().create_timer(1.0).timeout
+	main.car.collision_mask = 2
+	main.traffic.active = true
 	print("MIDDLE x=%.2f lane=%d" % [main.car.global_position.x, main.car.lane])
 	assert(absf(main.car.global_position.x) < 0.8)
 	await _shot("07b_middle_lane")

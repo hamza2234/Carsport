@@ -206,6 +206,21 @@ static func energy_panel(color: Color) -> StandardMaterial3D:
 		})) as StandardMaterial3D
 
 
+## Bright opaque board for the question gates: saturated kid colour, a little
+## glow so it reads at distance, and no metallic sheen.
+static func board(color: Color) -> StandardMaterial3D:
+	return _cached("board:" + color.to_html(), func() -> StandardMaterial3D:
+		return _std({
+			"albedo_color": color,
+			"roughness": 0.55,
+			"metallic": 0.0,
+			"emission_enabled": true,
+			"emission": color,
+			"emission_energy_multiplier": 0.35,
+			"shading_mode": BaseMaterial3D.SHADING_MODE_UNSHADED,
+		})) as StandardMaterial3D
+
+
 static func frame(color: Color) -> StandardMaterial3D:
 	return _cached("frame:" + color.to_html(), func() -> StandardMaterial3D:
 		return _std({

@@ -266,56 +266,66 @@ WORLDS = [
     {"id": "mountains", "title": "جبال ثلجية", "environment": "mountains", "music": "snow", "sky": "#9FB8D8"},
 ]
 
-LEVELS = [
-    {"id": 1, "title": "المد بالألف", "subtitle": "بَا تَا ثَا", "madd": "alif", "mode": "listen",
-     "environment": "city", "music": "city", "questions": 12, "base_speed": 9.0, "hide_cards": True, "speed_step": 0.35,
-     "difficulty": 1, "crawl": 0.42, "letters": EARLY_LETTERS},
-    {"id": 2, "title": "المد بالواو", "subtitle": "بُو تُو ثُو", "madd": "waw", "mode": "listen",
-     "environment": "desert", "music": "desert", "questions": 12, "base_speed": 10.0, "hide_cards": True, "speed_step": 0.40,
-     "difficulty": 1, "crawl": 0.42, "letters": EARLY_LETTERS},
-    {"id": 3, "title": "المد بالياء", "subtitle": "بِي تِي ثِي", "madd": "ya", "mode": "listen",
-     "environment": "forest", "music": "forest", "questions": 12, "base_speed": 11.0, "hide_cards": True, "speed_step": 0.45,
-     "difficulty": 2, "crawl": 0.44, "letters": EARLY_LETTERS},
-    {"id": 4, "title": "تحدي المدود", "subtitle": "ألف • واو • ياء", "madd": "mixed", "mode": "madd",
-     "environment": "island", "music": "island", "questions": 14, "base_speed": 12.5, "speed_step": 0.50,
-     "difficulty": 2, "crawl": 0.50, "letters": EARLY_LETTERS},
-    {"id": 5, "title": "الكلمة والصورة", "subtitle": "اسمع واختر الكلمة", "madd": "words", "mode": "words",
-     "environment": "city_night", "music": "city", "questions": 14, "base_speed": 13.5, "speed_step": 0.55,
-     "difficulty": 3, "crawl": 0.50},
-    {"id": 6, "title": "صيد الحروف", "subtitle": "اسمع الحرف واختره", "madd": "letters", "mode": "hunt",
-     "environment": "mountains", "music": "snow", "questions": 14, "base_speed": 14.5, "speed_step": 0.60,
+# The game follows the first-grade reading book (قراءتي الجديدة 2026) unit by
+# unit: every unit gets one letter level and one word level built from the
+# letters that unit teaches.
+BOOK_UNITS = [
+    {"title": "الوحدة الأولى: أسرتي", "letters": ["ب", "م", "د", "ف"],
+     "environment": "city", "music": "city"},
+    {"title": "الوحدة الثانية: مدرستي", "letters": ["ر", "س", "ن", "ت"],
+     "environment": "forest", "music": "forest"},
+    {"title": "الوحدة الثالثة: وطني", "letters": ["و", "ي", "ق", "ل", "ط", "ع"],
+     "environment": "desert", "music": "desert"},
+    {"title": "الوحدة الرابعة: صحتي وبيئتي", "letters": ["ح", "ش", "ز", "ج", "ص"],
+     "environment": "island", "music": "island"},
+    {"title": "الوحدة الخامسة: هواياتي وألعابي", "letters": ["ا", "ض", "خ", "ث", "ك"],
+     "environment": "mountains", "music": "snow"},
+    {"title": "الوحدة السادسة: العالم من حولي", "letters": ["غ", "ه", "ذ", "ظ"],
+     "environment": "city_night", "music": "city"},
+]
+
+LEVELS = []
+for _i, _unit in enumerate(BOOK_UNITS):
+    _letters = _unit["letters"]
+    LEVELS.append({
+        "id": 2 * _i + 1,
+        "title": _unit["title"],
+        "subtitle": "حروف الوحدة: " + " ".join(_letters),
+        "madd": "mixed", "mode": "madd", "letters": _letters,
+        "environment": _unit["environment"], "music": _unit["music"],
+        "questions": 12, "base_speed": 9.0 + _i * 1.6,
+        "speed_step": 0.35 + _i * 0.05, "difficulty": 1 + _i // 2,
+        "crawl": 0.42 + _i * 0.03, "hide_cards": _i == 0,
+    })
+    LEVELS.append({
+        "id": 2 * _i + 2,
+        "title": _unit["title"] + " — كلمات",
+        "subtitle": "كلمات من دروس الوحدة",
+        "madd": "words", "mode": "words", "letters": _letters,
+        "environment": _unit["environment"], "music": _unit["music"],
+        "questions": 12, "base_speed": 10.0 + _i * 1.6,
+        "speed_step": 0.40 + _i * 0.05, "difficulty": 2 + _i // 2,
+        "crawl": 0.44 + _i * 0.03,
+    })
+
+LEVELS += [
+    {"id": 13, "title": "صيد الحروف", "subtitle": "اسمع الحرف واختره", "madd": "letters", "mode": "hunt",
+     "environment": "mountains", "music": "snow", "questions": 14, "base_speed": 17.0, "speed_step": 0.60,
      "difficulty": 3, "crawl": 0.52},
-    {"id": 7, "title": "كل الحروف مع الواو", "subtitle": "٢٨ حرفاً", "madd": "waw", "mode": "listen",
-     "environment": "snow", "music": "snow", "questions": 16, "base_speed": 15.5, "speed_step": 0.60,
-     "difficulty": 4, "crawl": 0.52},
-    {"id": 8, "title": "أكمل الكلمة", "subtitle": "المقطع الناقص", "madd": "complete", "mode": "complete",
-     "environment": "island", "music": "island", "questions": 16, "base_speed": 16.5, "speed_step": 0.65,
+    {"id": 14, "title": "أكمل الكلمة", "subtitle": "المقطع الناقص", "madd": "complete", "mode": "complete",
+     "environment": "island", "music": "island", "questions": 16, "base_speed": 18.5, "speed_step": 0.65,
      "difficulty": 4, "crawl": 0.54},
-    {"id": 9, "title": "كل الحروف مع الياء", "subtitle": "٢٨ حرفاً", "madd": "ya", "mode": "listen",
-     "environment": "highway", "music": "city", "questions": 16, "base_speed": 17.5, "speed_step": 0.70,
+    {"id": 15, "title": "قطار الحروف", "subtitle": "أول مقطع في الكلمة", "madd": "words", "mode": "train",
+     "environment": "forest", "music": "forest", "questions": 16, "base_speed": 19.5, "speed_step": 0.70,
      "difficulty": 4, "crawl": 0.54},
-    {"id": 10, "title": "تحدي الكلمات", "subtitle": "قراءة الكلمات", "madd": "words", "mode": "words",
-     "environment": "forest", "music": "forest", "questions": 16, "base_speed": 18.5, "speed_step": 0.70,
+    {"id": 16, "title": "ذاكرة الحروف", "subtitle": "تذكّر الصوت واختر", "madd": "mixed", "mode": "memory",
+     "environment": "city_night", "music": "city", "questions": 16, "base_speed": 21.0, "speed_step": 0.80,
      "difficulty": 5, "crawl": 0.58},
-    {"id": 11, "title": "كل الحروف مختلطة", "subtitle": "ألف وواو وياء", "madd": "mixed", "mode": "madd",
-     "environment": "mountains", "music": "snow", "questions": 16, "base_speed": 19.5, "speed_step": 0.75,
-     "difficulty": 5, "crawl": 0.58},
-    {"id": 12, "title": "أكمل الكلمة المتقدم", "subtitle": "مقاطع وكلمات", "madd": "complete", "mode": "complete",
-     "environment": "desert", "music": "desert", "questions": 18, "base_speed": 20.5, "speed_step": 0.80,
-     "difficulty": 5, "crawl": 0.60},
-    {"id": 13, "title": "سرعة البرق", "subtitle": "تحدي السرعة", "madd": "mixed", "mode": "madd",
-     "environment": "highway", "music": "city", "questions": 18, "base_speed": 22.0, "speed_step": 0.90,
-     "difficulty": 5, "crawl": 0.62},
-    {"id": 14, "title": "بطل الحروف", "subtitle": "المرحلة الأخيرة", "madd": "words", "mode": "words",
+    {"id": 17, "title": "بطل الحروف", "subtitle": "المرحلة الأخيرة", "madd": "words", "mode": "words",
      "environment": "city_night", "music": "city", "questions": 20, "base_speed": 24.0, "speed_step": 1.00,
      "difficulty": 5, "crawl": 0.64},
-    {"id": 15, "title": "قطار الحروف", "subtitle": "أول مقطع في الكلمة", "madd": "words", "mode": "train",
-     "environment": "forest", "music": "forest", "questions": 16, "base_speed": 17.0, "speed_step": 0.60,
-     "difficulty": 3, "crawl": 0.50},
-    {"id": 16, "title": "ذاكرة الحروف", "subtitle": "تذكّر الصوت واختر", "madd": "mixed", "mode": "memory",
-     "environment": "city_night", "music": "city", "questions": 16, "base_speed": 19.0, "speed_step": 0.70,
-     "difficulty": 4, "crawl": 0.52},
 ]
+
 
 CARS = [
     {"id": "falcon", "name": "الصقر", "color": "#E53935", "accent": "#FFD54F", "unlock_level": 0},

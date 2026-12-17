@@ -81,7 +81,6 @@ func _build() -> void:
 	_name_edit.focus_exited.connect(_on_name_submitted.bind(""))
 	_name_edit.text_direction = Control.TEXT_DIRECTION_RTL
 	name_v.add_child(_name_edit)
-	name_v.add_child(_build_name_chips())
 	name_v.add_child(_build_profile_row())
 	name_panel.add_child(name_v)
 	bottom.add_child(name_panel)
@@ -161,22 +160,6 @@ func _set_gender(value: String) -> void:
 	SaveGame.set_gender(value)
 	Sound.play_sfx("click")
 	refresh()
-
-
-func _build_name_chips() -> Control:
-	var scroll := ScrollContainer.new()
-	scroll.custom_minimum_size = Vector2(0, 66)
-	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
-	scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	var row := UiTheme.hbox(10)
-	row.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	for n in Content.names:
-		var name_text := String((n as Dictionary).get("name", ""))
-		var chip := UiTheme.button(name_text, 22, false, 58)
-		chip.pressed.connect(_pick_name.bind(name_text))
-		row.add_child(chip)
-	scroll.add_child(row)
-	return scroll
 
 
 func _pick_name(value: String) -> void:

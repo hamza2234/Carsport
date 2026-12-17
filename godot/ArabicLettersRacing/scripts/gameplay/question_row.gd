@@ -29,6 +29,12 @@ func setup(q: Dictionary, madd_color: Color, question_index: int) -> void:
 		if hidden:
 			gate.hide_label()
 		gates.append(gate)
+	var shared := 210
+	for i in gates.size():
+		var opt: Dictionary = options[i] if i < options.size() else {}
+		shared = mini(shared, (gates[i] as Gate).label_size_for(String(opt.get("text", ""))))
+	for g in gates:
+		(g as Gate).apply_label_size(shared)
 
 
 func reveal() -> void:

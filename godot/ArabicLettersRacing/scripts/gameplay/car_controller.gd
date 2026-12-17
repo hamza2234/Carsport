@@ -3,12 +3,14 @@ extends CharacterBody3D
 ## Physics driven car: constant forward motion, lane steering by swipe, real collisions.
 
 signal hit_gate(gate: Node)
+signal hit_traffic(body: Node)
 signal lane_changed(lane: int)
 
 const LANE_WIDTH := 3.0
 const WHEEL_RADIUS := 0.45
-const BOOST_MULT := 1.45
-const BOOST_ACCEL := 2.4
+const BOOST_MULT := 2.15
+const BOOST_ACCEL := 4.2
+const BOOST_TOP_SPEED := 58.0
 const MAX_LATERAL := 8.5
 const ROAD_HALF := 4.2
 const STEER_METERS_PER_PIXEL := 0.017
@@ -149,6 +151,8 @@ func reset_to_start() -> void:
 	target_speed = 0.0
 	stopped = false
 	_steer = 0.0
+	speed_scale = 1.0
+	boost = false
 	if _body_pivot != null:
 		_body_pivot.rotation = Vector3.ZERO
 
@@ -175,7 +179,7 @@ func _physics_process(delta: float) -> void:
 	var wanted := target_speed * speed_scale
 	var accel := acceleration
 	if boost and speed_scale > 0.0:
-		wanted = target_speed * BOOST_MULT
+		wanted = minf(target_speed * BOOST_MULT, BOOST_TOP_SPEED)
 		accel = acceleration * BOOST_ACCEL
 	current_speed = move_toward(current_speed, wanted, accel * delta)
 	if not _steering:
@@ -195,16 +199,26 @@ func _physics_process(delta: float) -> void:
 	for i in get_slide_collision_count():
 		var col := get_slide_collision(i)
 		var collider := col.get_collider()
-		if collider != null and collider.has_method("on_car_hit"):
-			collider.call("on_car_hit", self)
-			hit_gate.emit(collider.get_parent())
+		if collider == null or not collider.has_method("on_car_hit"):
+			continue
+		var handled = collider.call("on_car_hit", self)
+		if collider.get("gate") != null:
+			hit_gate.emit(collider.get("gate"))
+		elif handled == true:
+			hit_traffic.emit(collider)
 
-	_wheel_angle -= current_speed * delta / WHEEL_RADIUS
 	for w in wheels:
-		var wheel: Node3D = w
-		var base: Vector3 = wheel.get_meta("base_rot", Vector3.ZERO)
-		var steer := -_steer * 0.32 if bool(wheel.get_meta("front", false)) else 0.0
-		wheel.rotation = Vector3(base.x + _wheel_angle, base.y + steer, base.z)
+		var rig: Dictionary = w
+		var spin := rig.get("spin") as Node3D
+		if spin == null:
+			continue
+		var radius := maxf(float(rig.get("radius", WHEEL_RADIUS)), 0.16)
+		var angle := float(rig.get("angle", 0.0)) - current_speed * delta / radius
+		rig["angle"] = angle
+		spin.rotation.x = angle
+		var steer_pivot := rig.get("steer") as Node3D
+		if steer_pivot != null and bool(rig.get("front", false)):
+			steer_pivot.rotation.y = -_steer * 0.42
 
 	if _body_pivot != null:
 		var tilt := -_steer * 0.10
@@ -215,4 +229,5 @@ func _physics_process(delta: float) -> void:
 
 	if _dust != null:
 		_dust.emitting = current_speed > 4.0
-		_dust.initial_velocity_max = 2.0 + current_speed * 0.25
+		_dust.initial_velocity_max = 2.0 + current_speed * (0.45 if boost else 0.25)
+		_dust.amount = 30 if boost else 18

@@ -32,18 +32,8 @@ static func build(color: Color, accent: Color, car_id: String = "") -> Dictionar
 	var box := ModelKit.aabb_in(body)
 	model.position.y = -box.position.y
 
-	var wheels: Array = []
-	for n in model.find_children("*", "Node3D", true, false):
-		var node := n as Node3D
-		var lname := String(node.name).to_lower()
-		if not lname.begins_with("wheel"):
-			continue
-		var parent := node.get_parent() as Node3D
-		if parent != null and String(parent.name).to_lower().begins_with("wheel"):
-			continue
-		node.set_meta("front", lname.contains("front"))
-		node.set_meta("base_rot", node.rotation)
-		wheels.append(node)
+	var wheels := ModelKit.rig_wheels(body, model)
+	ModelKit.ground_on_wheels(body, wheels)
 
 	return {"root": root, "body": body, "wheels": wheels}
 
@@ -79,16 +69,18 @@ static func _fallback(color: Color, accent: Color) -> Dictionary:
 	tire.radial_segments = 18
 	for side in [-1.0, 1.0]:
 		for front in [-1.0, 1.0]:
-			var w := Node3D.new()
-			w.name = "Wheel"
-			w.position = Vector3(0.9 * side, 0.36, 1.35 * front)
-			root.add_child(w)
+			var steer := Node3D.new()
+			steer.name = "SteerPivot"
+			steer.position = Vector3(0.9 * side, 0.36, 1.35 * front)
+			body.add_child(steer)
+			var spin := Node3D.new()
+			spin.name = "SpinPivot"
+			steer.add_child(spin)
 			var mi := MeshInstance3D.new()
 			mi.mesh = tire
 			mi.material_override = Mats.tire()
 			mi.rotation_degrees = Vector3(0, 0, 90)
-			w.add_child(mi)
-			w.set_meta("front", front < 0.0)
-			wheels.append(w)
+			spin.add_child(mi)
+			wheels.append({"spin": spin, "steer": steer, "front": front < 0.0, "radius": 0.36})
 
 	return {"root": root, "body": body, "wheels": wheels}

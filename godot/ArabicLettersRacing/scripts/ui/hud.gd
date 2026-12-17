@@ -38,6 +38,25 @@ var _auto_hide_timer := -1.0
 var _pedal: Button
 var _target_chip: PanelContainer
 var _target_label: Label
+var _speed_fx: ColorRect
+
+const SPEED_FX_SHADER := """
+shader_type canvas_item;
+uniform float intensity : hint_range(0.0, 1.0) = 0.0;
+float hash(vec2 p) {
+	return fract(sin(dot(p, vec2(41.0, 289.0))) * 43758.5453);
+}
+void fragment() {
+	vec2 uv = UV - 0.5;
+	float r = length(uv);
+	float a = atan(uv.y, uv.x) / 6.28318 + 0.5;
+	float seg = floor(a * 96.0);
+	float rnd = hash(vec2(seg, 7.0));
+	float streak = step(0.78, fract(r * (2.0 + rnd * 2.0) + rnd));
+	float mask = smoothstep(0.20, 0.72, r);
+	COLOR = vec4(vec3(1.0), streak * mask * intensity * 0.22);
+}
+"""
 
 
 func _ready() -> void:
@@ -47,6 +66,18 @@ func _ready() -> void:
 
 
 func _build() -> void:
+	_speed_fx = ColorRect.new()
+	_speed_fx.name = "SpeedFX"
+	_speed_fx.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_speed_fx.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var fx_mat := ShaderMaterial.new()
+	var fx_shader := Shader.new()
+	fx_shader.code = SPEED_FX_SHADER
+	fx_mat.shader = fx_shader
+	_speed_fx.material = fx_mat
+	_speed_fx.visible = false
+	add_child(_speed_fx)
+
 	var top := UiTheme.hbox(12)
 	top.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
 	top.offset_left = 20
@@ -169,11 +200,12 @@ func _build() -> void:
 
 	# feedback card
 	_feedback = UiTheme.panel(UiTheme.COL_PANEL, 32, UiTheme.COL_GREEN)
-	_feedback.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
-	_feedback.offset_left = -330
-	_feedback.offset_right = 330
-	_feedback.offset_top = -430
-	_feedback.offset_bottom = -40
+	_feedback.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
+	_feedback.offset_left = 36
+	_feedback.offset_right = -36
+	_feedback.offset_top = 166
+	_feedback.offset_bottom = 166
+	_feedback.grow_vertical = Control.GROW_DIRECTION_END
 	_feedback.visible = false
 	add_child(_feedback)
 
@@ -181,7 +213,7 @@ func _build() -> void:
 	fv.alignment = BoxContainer.ALIGNMENT_CENTER
 	_feedback_title = UiTheme.label("", 34, UiTheme.COL_GREEN, "heavy", HORIZONTAL_ALIGNMENT_CENTER)
 	fv.add_child(_feedback_title)
-	_feedback_text = UiTheme.label("", 58, UiTheme.COL_ACCENT, "heavy", HORIZONTAL_ALIGNMENT_CENTER)
+	_feedback_text = UiTheme.label("", 42, UiTheme.COL_ACCENT, "heavy", HORIZONTAL_ALIGNMENT_CENTER)
 	fv.add_child(_feedback_text)
 	_feedback_hint = UiTheme.label("", 24, UiTheme.COL_TEXT, "regular", HORIZONTAL_ALIGNMENT_CENTER)
 	_feedback_hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -313,16 +345,29 @@ func _show_options(question: Dictionary) -> void:
 		var text := String((options[i] as Dictionary).get("text", "")) if i < options.size() else ""
 		_option_texts[i] = text
 		_option_labels[i].text = text
-		_option_labels[i].add_theme_color_override("font_color", UiTheme.COL_TEXT)
-		_option_marks[i].add_theme_color_override("font_color", UiTheme.COL_MUTED)
+		_option_labels[i].add_theme_color_override("font_color", Color(0.04, 0.07, 0.16))
+		_option_marks[i].add_theme_color_override("font_color", Color(0.10, 0.16, 0.30))
 		_option_audio[i] = String((options[i] as Dictionary).get("audio", "")) if i < options.size() else ""
-		card.add_theme_stylebox_override("panel", UiTheme.stylebox(UiTheme.COL_PANEL_SOFT, 26, Color(1, 1, 1, 0.10), 2, 8))
+		var kid: Color = Gate.BOARD_COLORS[i % Gate.BOARD_COLORS.size()]
+		card.add_theme_stylebox_override("panel", UiTheme.stylebox(kid, 26, Color(1, 1, 1, 0.85), 3, 8))
+		_option_labels[i].add_theme_font_size_override("font_size", _card_font_size(text))
 		card.modulate = Color(1, 1, 1, 1 if text != "" else 0)
 		if _options_hidden and text != "":
 			_option_labels[i].text = "؟"
 	if _reveal_pending and _options_hidden:
 		_reveal_pending = false
 		reveal_options()
+
+
+func _card_font_size(text: String) -> int:
+	var n := text.length()
+	if n <= 3:
+		return 46
+	if n <= 5:
+		return 38
+	if n <= 7:
+		return 32
+	return 26
 
 
 func _on_card_input(event: InputEvent, index: int) -> void:
@@ -381,7 +426,6 @@ func show_correct(gained: int, name_hint: String) -> void:
 	_feedback_text.add_theme_color_override("font_color", UiTheme.COL_ACCENT)
 	_feedback_hint.text = "إجابة صحيحة"
 	_feedback_button.visible = false
-	_feedback.offset_bottom = -330
 	_feedback.add_theme_stylebox_override("panel", UiTheme.stylebox(UiTheme.COL_PANEL, 32, UiTheme.COL_GREEN, 3, 12))
 	_feedback.modulate = Color(1, 1, 1, 0)
 	var tw := create_tween()
@@ -402,9 +446,31 @@ func show_wrong(question: Dictionary, _chosen: String) -> void:
 	_feedback_hint.text = "%s\nاستمع ثم جرّب نفس السؤال من جديد" % String(question.get("explain", ""))
 	_feedback_button.text = "حاول مرة أخرى"
 	_feedback_button.visible = true
-	_feedback.offset_bottom = -40
 	_feedback.add_theme_stylebox_override("panel", UiTheme.stylebox(UiTheme.COL_PANEL, 32, UiTheme.COL_RED, 3, 12))
 	_auto_hide_timer = -1.0
+
+
+func show_crash() -> void:
+	_feedback.visible = true
+	_feedback.modulate = Color(1, 1, 1, 1)
+	_feedback_title.text = "انتبه للطريق!"
+	_feedback_title.add_theme_color_override("font_color", UiTheme.COL_RED)
+	_feedback_text.text = "اصطدمت بسيارة"
+	_feedback_text.text_direction = Control.TEXT_DIRECTION_RTL
+	_feedback_text.add_theme_color_override("font_color", UiTheme.COL_TEXT)
+	_feedback_hint.text = "خسرت قلباً — سنكمل من هنا، حاول ألا تصطدم"
+	_feedback_button.text = "متابعة"
+	_feedback_button.visible = true
+	_feedback.add_theme_stylebox_override("panel", UiTheme.stylebox(UiTheme.COL_PANEL, 32, UiTheme.COL_RED, 3, 12))
+	_auto_hide_timer = -1.0
+
+
+func set_speed_fx(value: float) -> void:
+	if _speed_fx == null:
+		return
+	var v := clampf(value, 0.0, 1.0)
+	_speed_fx.visible = v > 0.02
+	(_speed_fx.material as ShaderMaterial).set_shader_parameter("intensity", v)
 
 
 ## First-run explainer: what the child has to do in a sound-first level.

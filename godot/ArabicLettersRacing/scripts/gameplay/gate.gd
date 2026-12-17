@@ -4,6 +4,9 @@ extends Node3D
 
 const PANEL_W := 2.72
 const PANEL_H := 2.25
+## Cheerful, high-contrast board colours (one per lane) so the three choices are
+## distinguishable from far away and look like a kids' game, not a road sign.
+const BOARD_COLORS := [Color("#17BFB0"), Color("#8B6CFF"), Color("#FF9A1F")]
 
 var is_correct := false
 var option: Dictionary = {}
@@ -26,7 +29,7 @@ func build(opt: Dictionary, lane_index: int, madd_color: Color) -> void:
 	position = Vector3((float(lane_index) - 1.0) * 3.0, 0.0, 0.0)
 
 	_frame_mat = Mats.frame(madd_color).duplicate()
-	_panel_mat = Mats.energy_panel(madd_color).duplicate()
+	_panel_mat = Mats.board(BOARD_COLORS[lane_index % BOARD_COLORS.size()]).duplicate()
 
 	var pillar_mesh := BoxMesh.new()
 	pillar_mesh.size = Vector3(0.18, 3.1, 0.22)
@@ -44,6 +47,14 @@ func build(opt: Dictionary, lane_index: int, madd_color: Color) -> void:
 	beam.material_override = _frame_mat
 	beam.position = Vector3(0, 3.02, 0)
 	add_child(beam)
+
+	var rim := MeshInstance3D.new()
+	var rim_mesh := BoxMesh.new()
+	rim_mesh.size = Vector3(PANEL_W + 0.16, PANEL_H + 0.16, 0.06)
+	rim.mesh = rim_mesh
+	rim.material_override = Mats.flat(Color(1, 1, 1, 1), 0.4)
+	rim.position = Vector3(0, 1.58, -0.03)
+	add_child(rim)
 
 	panel = MeshInstance3D.new()
 	var panel_mesh := BoxMesh.new()
@@ -72,10 +83,15 @@ func build(opt: Dictionary, lane_index: int, madd_color: Color) -> void:
 	label = Label3D.new()
 	label.text = String(opt.get("text", ""))
 	label.font = load("res://assets/fonts/Almarai-ExtraBold.ttf")
-	label.font_size = 300
+	label.text_direction = TextServer.DIRECTION_RTL
+	label.language = "ar"
 	label.pixel_size = 0.0068
-	label.outline_size = 44
+	label.outline_size = 40
 	label.outline_modulate = Color(0.03, 0.05, 0.12, 0.95)
+	label.width = 400.0
+	label.autowrap_mode = TextServer.AUTOWRAP_OFF
+	label.line_spacing = -6.0
+	_fit_label(String(opt.get("text", "")))
 	label.modulate = Color(1, 1, 1, 1)
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
@@ -124,12 +140,30 @@ func build(opt: Dictionary, lane_index: int, madd_color: Color) -> void:
 	add_child(_burst)
 
 
+func _fit_label(text: String) -> void:
+	label.font_size = label_size_for(text)
+
+
+## Shared by the row so all three boards use one size instead of each board
+## shrinking only its own long word.
+func label_size_for(text: String) -> int:
+	var size := 210
+	# Arabic shaping can be a little wider than the unshaped measurement, so
+	# leave headroom instead of letting the label wrap onto a second line.
+	while size > 84 and label.font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x * 1.2 > 320.0:
+		size -= 6
+	return size
+
+
+func apply_label_size(size: int) -> void:
+	label.font_size = size
+
+
 func _process(delta: float) -> void:
 	_time += delta
 	if _state == 0:
-		var pulse := 0.85 + 0.35 * sin(_time * 2.6)
-		_panel_mat.emission_energy_multiplier = 1.15 * pulse
-		_panel_mat.albedo_color.a = 0.24 + 0.10 * sin(_time * 2.6)
+		var pulse := 0.9 + 0.2 * sin(_time * 2.6)
+		_panel_mat.emission_energy_multiplier = 0.35 * pulse
 
 
 func hide_label() -> void:
@@ -145,6 +179,7 @@ func reveal_label() -> void:
 		return
 	_hidden = false
 	label.text = String(option.get("text", ""))
+	_fit_label(label.text)
 	label.modulate = Color(1, 1, 1, 1)
 	var tw := create_tween()
 	label.scale = Vector3(0.55, 0.55, 0.55)

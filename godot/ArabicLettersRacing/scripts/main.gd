@@ -42,6 +42,7 @@ func _ready() -> void:
 	race.countdown_tick.connect(_on_countdown_tick)
 	race.level_restarted.connect(_on_level_restarted)
 	race.reward_collected.connect(_on_reward_collected)
+	race.crashed.connect(_on_crashed)
 
 	traffic = Traffic.new()
 	traffic.name = "Traffic"
@@ -59,6 +60,20 @@ func _ready() -> void:
 	Sound.play_track("city")
 	_enter_menu()
 	_play_welcome()
+
+
+func _process(_delta: float) -> void:
+	if ui == null or car == null:
+		return
+	var intensity := 0.0
+	if in_race and car.boost and not car.stopped:
+		intensity = clampf(car.current_speed / 42.0, 0.0, 1.0)
+	ui.hud.set_speed_fx(intensity)
+
+
+func _on_crashed() -> void:
+	ui.hud.show_crash()
+	_auto_retry_after_feedback()
 
 
 func _on_reward_collected(points: int) -> void:
