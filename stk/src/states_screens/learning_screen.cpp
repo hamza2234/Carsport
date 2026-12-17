@@ -25,6 +25,8 @@
 using namespace GUIEngine;
 using irr::core::stringw;
 
+static const char* const OPTION_IDS[3] = { "opt0", "opt1", "opt2" };
+
 // ----------------------------------------------------------------------------
 LearningScreen::LearningScreen() : Screen("learning.stkgui")
 {
@@ -65,8 +67,8 @@ void LearningScreen::refresh()
     const LearningLevel& level = LearningData::g_levels[m_level];
 
     stringw header = StringUtils::utf8ToWide(level.m_title);
-    header += "  -  ";
-    header += StringUtils::utf8ToWide(_("Level %d", m_level + 1));
+    header += L"  -  ";
+    header += (_("Level %d", m_level + 1));
 
     LabelWidget* title = getWidget<LabelWidget>("title");
     if (title) title->setText(header, true);
@@ -74,7 +76,7 @@ void LearningScreen::refresh()
     LabelWidget* objective = getWidget<LabelWidget>("objective");
     if (objective)
     {
-        stringw what = StringUtils::utf8ToWide(_("What you learn: "));
+        stringw what = (_("What you learn: "));
         what += StringUtils::utf8ToWide(level.m_objective);
         objective->setText(what, true);
     }
@@ -90,10 +92,10 @@ void LearningScreen::refresh()
     LabelWidget* score = getWidget<LabelWidget>("score");
     if (score)
     {
-        stringw s = StringUtils::utf8ToWide(_("Correct: "));
+        stringw s = (_("Correct: "));
         s += StringUtils::utf8ToWide(StringUtils::toString(m_correct));
-        s += "   ";
-        s += StringUtils::utf8ToWide(_("Mistakes: "));
+        s += L"   ";
+        s += (_("Mistakes: "));
         s += StringUtils::utf8ToWide(StringUtils::toString(m_wrong));
         score->setText(s, true);
     }
@@ -121,7 +123,7 @@ void LearningScreen::show_question()
 
     for (int i = 0; i < 3; i++)
     {
-        ButtonWidget* button = getWidget<ButtonWidget>("opt" + StringUtils::toString(i));
+        ButtonWidget* button = getWidget<ButtonWidget>(OPTION_IDS[i]);
         if (button)
         {
             button->setLabel(StringUtils::utf8ToWide(q.m_options[i]));
@@ -136,7 +138,7 @@ void LearningScreen::show_question()
     m_next_in  = 0.0f;
 
     if (q.m_audio && q.m_audio[0])
-        SFXManager::get()->quickSound(q.m_audio);
+        SFXManager::get()->quickSound(std::string(q.m_audio));
 }   // show_question
 
 // ----------------------------------------------------------------------------
@@ -153,7 +155,7 @@ void LearningScreen::answer(int chosen)
     {
         m_correct++;
         if (feedback)
-            feedback->setText(StringUtils::utf8ToWide(_("Well done!")), true);
+            feedback->setText((_("Well done!")), true);
         SFXManager::get()->quickSound("learning/audio/praise_batal.ogg");
         m_next_in = 0.9f;
     }
@@ -162,7 +164,7 @@ void LearningScreen::answer(int chosen)
         m_wrong++;
         if (feedback)
         {
-            stringw wrong = StringUtils::utf8ToWide(_("Try again. The answer is: "));
+            stringw wrong = (_("Try again. The answer is: "));
             wrong += StringUtils::utf8ToWide(q.m_options[q.m_answer]);
             feedback->setText(wrong, true);
         }
@@ -179,17 +181,17 @@ void LearningScreen::answer(int chosen)
     LabelWidget* score = getWidget<LabelWidget>("score");
     if (score)
     {
-        stringw s = StringUtils::utf8ToWide(_("Correct: "));
+        stringw s = (_("Correct: "));
         s += StringUtils::utf8ToWide(StringUtils::toString(m_correct));
-        s += "   ";
-        s += StringUtils::utf8ToWide(_("Mistakes: "));
+        s += L"   ";
+        s += (_("Mistakes: "));
         s += StringUtils::utf8ToWide(StringUtils::toString(m_wrong));
         score->setText(s, true);
     }
 
     for (int i = 0; i < 3; i++)
     {
-        ButtonWidget* button = getWidget<ButtonWidget>("opt" + StringUtils::toString(i));
+        ButtonWidget* button = getWidget<ButtonWidget>(OPTION_IDS[i]);
         if (button) button->setActive(false);
     }
 }   // answer
@@ -209,9 +211,9 @@ void LearningScreen::finish_level()
     LabelWidget* question = getWidget<LabelWidget>("question");
     if (question)
     {
-        stringw done = StringUtils::utf8ToWide(_("Level finished! Stars: "));
+        stringw done = (_("Level finished! Stars: "));
         done += StringUtils::utf8ToWide(StringUtils::toString(stars));
-        done += " / 3";
+        done += L" / 3";
         question->setText(done, true);
     }
     LabelWidget* feedback = getWidget<LabelWidget>("feedback");
@@ -220,7 +222,7 @@ void LearningScreen::finish_level()
 
     for (int i = 0; i < 3; i++)
     {
-        ButtonWidget* button = getWidget<ButtonWidget>("opt" + StringUtils::toString(i));
+        ButtonWidget* button = getWidget<ButtonWidget>(OPTION_IDS[i]);
         if (button) button->setActive(false);
     }
     if (stars > 0)
