@@ -9,7 +9,9 @@ const LANE_WIDTH := 3.0
 const WHEEL_RADIUS := 0.37
 const MAX_LATERAL := 8.5
 const ROAD_HALF := 4.2
-const STEER_METERS_PER_PIXEL := 0.014
+const STEER_METERS_PER_PIXEL := 0.017
+const LANE_MAGNET := 0.9
+const STEER_DEADZONE := 0.6
 
 var lane := 1
 var target_speed := 0.0
@@ -109,11 +111,16 @@ func request_lane(dir: int) -> void:
 
 
 ## Continuous steering: the finger drag moves the car freely inside the road.
+## Near a lane centre the car is pulled in gently, so holding the middle lane is easy.
 func steer_by_pixels(dx: float) -> void:
 	if stopped:
 		return
 	_steering = true
-	_desired_x = clampf(_desired_x + dx * STEER_METERS_PER_PIXEL, -ROAD_HALF, ROAD_HALF)
+	if absf(dx) > STEER_DEADZONE:
+		_desired_x = clampf(_desired_x + dx * STEER_METERS_PER_PIXEL, -ROAD_HALF, ROAD_HALF)
+	var nearest := lane_center_x(clampi(int(round(_desired_x / LANE_WIDTH)) + 1, 0, 2))
+	if absf(_desired_x - nearest) < LANE_MAGNET:
+		_desired_x = lerpf(_desired_x, nearest, 0.28)
 	lane = clampi(int(round(_desired_x / LANE_WIDTH)) + 1, 0, 2)
 
 

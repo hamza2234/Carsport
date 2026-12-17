@@ -10,7 +10,7 @@ signal level_restarted
 signal reward_collected(points: int)
 signal options_revealed
 
-const ROW_SPACING := 170.0
+const ROW_SPACING := 200.0
 const ROW_COUNT := 4
 const FIRST_ROW_Z := -110.0
 const PROMPT_DISTANCE := 58.0
@@ -38,6 +38,7 @@ var _last_wrong_row: QuestionRow
 var _finish_pending := false
 var _hint_elapsed := 0.0
 var _think_timer := 0.0
+var _crawl := THINK_CRAWL
 var companion: Companion
 var _reward_gate: RewardGate
 var _reward_pending := false
@@ -73,6 +74,7 @@ func start_level(level: Dictionary) -> void:
 	_last_wrong_row = null
 	_hint_elapsed = 0.0
 	_think_timer = 0.0
+	_crawl = float(level.get("crawl", THINK_CRAWL))
 	_reward_pending = false
 	if is_instance_valid(_reward_gate):
 		_reward_gate.queue_free()
@@ -223,7 +225,7 @@ func _tick_thinking(delta: float) -> void:
 		return
 	_think_timer -= delta
 	if _think_timer <= 0.0:
-		car.speed_scale = THINK_CRAWL
+		car.speed_scale = _crawl
 
 
 func replay_question() -> void:

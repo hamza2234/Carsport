@@ -296,13 +296,8 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _accumulate_drag(dx: float) -> void:
-	_drag_accum += dx
+	# Pure continuous steering: no lane jumps, so the car can stop on the middle lane.
 	car.steer_by_pixels(dx * clampf(SaveGame.drag_sensitivity, 0.25, 3.0))
-	# A fast flick still counts as one whole lane, so tapping stays easy for kids.
-	var threshold := 120.0 / clampf(SaveGame.drag_sensitivity, 0.25, 3.0)
-	if absf(_drag_accum) >= threshold:
-		car.request_lane(1 if _drag_accum > 0.0 else -1)
-		_drag_accum = 0.0
 
 
 func _notification(what: int) -> void:

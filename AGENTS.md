@@ -61,4 +61,9 @@ plus a debug keystore configured in the editor settings (`~/.config/godot/editor
 - `level.hide_cards` hides the HUD option strip (levels 1-3 are sound-first); the letters
   then live only on the 3D gates. `hud.set_cards_visible()` owns that state.
 - Steering is continuous: `car.steer_by_pixels()` from a drag, `car.release_steer()` snaps
-  to the nearest lane. Do not reintroduce hard lane teleports.
+  to the nearest lane. Do not reintroduce hard lane teleports or drag-to-lane jumps: the
+  child must be able to hold the middle lane (`LANE_MAGNET` pulls the car into the centre).
+- Difficulty is data driven: `base_speed`, `speed_step` and `crawl` per level in
+  `tools/gen_content.py` (9 m/s → 24 m/s, crawl 0.42 → 0.64). `ROW_SPACING` is 200 m.
+- `traffic.gd` must never place a car within `GATE_CLEARANCE` of a question row and dodges
+  the player at `DODGE_DISTANCE`, otherwise cars hide the letters or get driven through.

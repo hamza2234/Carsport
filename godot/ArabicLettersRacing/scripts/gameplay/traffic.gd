@@ -4,8 +4,10 @@ extends Node3D
 ## They never collide with the player - they simply move aside when the player
 ## is close, so the road feels alive without adding unfair crashes.
 
-const COUNT := 12
-const SPAWN_AHEAD := 170.0
+const COUNT := 14
+const SPAWN_AHEAD := 52.0
+const DODGE_DISTANCE := 30.0
+const GATE_CLEARANCE := 26.0
 const DESPAWN_BEHIND := 30.0
 const LANE_WIDTH := 3.0
 const COLORS := [Color(0.85, 0.2, 0.2), Color(0.2, 0.4, 0.8), Color(0.9, 0.75, 0.2),
@@ -38,7 +40,7 @@ func start(base_speed: float) -> void:
 	if _cars.is_empty():
 		_build_pool()
 	for i in _cars.size():
-		_place(_cars[i], -SPAWN_AHEAD - float(i) * 34.0, base_speed)
+		_place(_cars[i], -SPAWN_AHEAD - float(i) * 20.0, base_speed)
 
 
 func stop() -> void:
@@ -66,7 +68,22 @@ func _place(tc: TrafficCar, z_offset: float, base_speed: float) -> void:
 	tc.target_lane = tc.lane
 	tc.speed = base_speed * _rng.randf_range(0.45, 0.78)
 	tc.node.visible = true
-	tc.node.position = Vector3(_lane_x(tc.lane), 0.0, (car.global_position.z if car != null else 0.0) + z_offset)
+	var z := (car.global_position.z if car != null else 0.0) + z_offset
+	# Never park a car on top of a question gate, otherwise it hides the letters.
+	if _near_gate(z):
+		z -= GATE_CLEARANCE
+	tc.node.position = Vector3(_lane_x(tc.lane), 0.0, z)
+
+
+func _near_gate(z: float) -> bool:
+	var race := get_parent().get_node_or_null("RaceManager")
+	if race == null:
+		return false
+	for r in race.get("rows"):
+		var row: Node3D = r
+		if absf(row.position.z - z) < GATE_CLEARANCE:
+			return true
+	return false
 
 
 func _lane_x(lane: int) -> float:
@@ -84,8 +101,8 @@ func _process(delta: float) -> void:
 		if gap > DESPAWN_BEHIND:
 			_place(tc, -SPAWN_AHEAD - _rng.randf_range(0.0, 40.0), car.target_speed)
 			continue
-		# move aside only when the player is right behind, so the lanes feel busy
-		if absf(gap) < 13.0 and tc.lane == car.lane:
+		# swerve aside early enough that the player never drives through a car
+		if absf(gap) < DODGE_DISTANCE and tc.lane == car.lane:
 			tc.target_lane = 0 if tc.lane == 1 else (2 if tc.lane == 0 else 1)
 		var desired := _lane_x(tc.target_lane)
 		node.position.x = lerpf(node.position.x, desired, 1.0 - exp(-delta * 2.2))

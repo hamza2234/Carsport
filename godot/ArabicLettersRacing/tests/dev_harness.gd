@@ -54,6 +54,18 @@ func _ready() -> void:
 	await get_tree().create_timer(2.4).timeout
 	await _shot("07_approaching")
 
+	# a normal drag must be able to settle the car on the middle lane
+	main.car.lane = 2
+	main.car.global_position.x = main.car.lane_center_x(2)
+	for i in 26:
+		main.car.steer_by_pixels(-7.0)
+		await get_tree().process_frame
+	main.car.release_steer()
+	await get_tree().create_timer(1.0).timeout
+	print("MIDDLE x=%.2f lane=%d" % [main.car.global_position.x, main.car.lane])
+	assert(absf(main.car.global_position.x) < 0.8)
+	await _shot("07b_middle_lane")
+
 	# steer into the correct gate of the nearest pending row, then a wrong one
 	await _steer_to_answer(true)
 	await get_tree().create_timer(1.1).timeout
