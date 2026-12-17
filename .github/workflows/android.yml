@@ -74,18 +74,42 @@ jobs:
           cd godot/ArabicLettersRacing
           godot --headless --import || godot --headless --editor --quit || true
 
-      - name: Export APK
+      - name: Export APK (release build, stable signing key)
         run: |
+          set -e
           cd godot/ArabicLettersRacing
           mkdir -p build/android
-          godot --headless --export-debug "Android" build/android/ArabicLettersRacing.apk
+          KEYSTORE="$GITHUB_WORKSPACE/android/release.keystore"
+          test -f "$KEYSTORE"
+          # Same key for every build (so updates install over the old app) and a
+          # version code that always increases (Android rejects equal/lower codes).
+          sed -i "s|^keystore/release=.*|keystore/release=\"$KEYSTORE\"|" export_presets.cfg
+          sed -i "s|^version/code=.*|version/code=$((GITHUB_RUN_NUMBER + 1))|" export_presets.cfg
+          sed -i "s|^version/name=.*|version/name=\"1.0.$GITHUB_RUN_NUMBER\"|" export_presets.cfg
+          grep -E "^(keystore/release=|version/code=|version/name=)" export_presets.cfg
+          godot --headless --export-release "Android" build/android/ArabicLettersRacing.apk
           ls -lh build/android
 
-      - name: Verify APK
+      - name: Sign, align and verify APK
         run: |
+          set -e
           cd godot/ArabicLettersRacing
-          AAPT2="$(ls -d $ANDROID_HOME/build-tools/*/aapt2 | tail -1)"
-          "$AAPT2" dump badging build/android/ArabicLettersRacing.apk | head -8
+          BT="$(ls -d $ANDROID_HOME/build-tools/*/ | tail -1)"
+          APK=build/android/ArabicLettersRacing.apk
+          test -f "$APK"
+          "${BT}zipalign" -p -f 4 "$APK" build/android/aligned.apk
+          "${BT}apksigner" sign \
+            --ks "$GITHUB_WORKSPACE/android/release.keystore" \
+            --ks-pass pass:arabicletters --key-pass pass:arabicletters \
+            --ks-key-alias arabicletters \
+            --v1-signing-enabled true --v2-signing-enabled true --v3-signing-enabled true \
+            --out build/android/signed.apk build/android/aligned.apk
+          "${BT}apksigner" verify --verbose --print-certs build/android/signed.apk
+          "${BT}zipalign" -c -p 4 build/android/signed.apk
+          mv build/android/signed.apk "$APK"
+          rm -f build/android/aligned.apk
+          "${BT}aapt2" dump badging "$APK" | head -8
+          "${BT}aapt2" dump badging "$APK" | grep -E "package:|sdkVersion|targetSdkVersion|native-code"
 
       - uses: actions/upload-artifact@v4
         with:
@@ -102,4 +126,9 @@ jobs:
             لعبة سباق الحروف العربية - نسخة قابلة للتثبيت على أندرويد.
 
             حمّل الملف ArabicLettersRacing.apk ثم افتحه على الهاتف واسمح بالتثبيت من مصادر غير معروفة.
+
+            ملاحظة مهمة: إذا ظهرت رسالة «الحزمة غير صالحة» أو «لم يتم تثبيت التطبيق»،
+            فاحذف النسخة القديمة من الجهاز أولاً (النسخ القديمة كانت موقّعة بمفتاح مختلف)
+            ثم ثبّت النسخة الجديدة. جميع النسخ القادمة تستخدم نفس مفتاح التوقيع،
+            لذلك ستُثبَّت فوق بعضها بدون حذف.
           files: godot/ArabicLettersRacing/build/android/ArabicLettersRacing.apk
