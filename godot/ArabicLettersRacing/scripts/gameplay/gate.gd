@@ -53,12 +53,28 @@ func build(opt: Dictionary, lane_index: int, madd_color: Color) -> void:
 	panel.position = Vector3(0, 1.58, 0)
 	add_child(panel)
 
+	# Dark backing plate: the additive energy panel alone washes out the letters
+	# against a bright sky, and the Arabic glyphs must stay readable at speed.
+	var back_mat := StandardMaterial3D.new()
+	back_mat.albedo_color = Color(0.04, 0.06, 0.14, 0.88)
+	back_mat.roughness = 0.95
+	back_mat.metallic = 0.0
+	back_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	back_mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+	var back := MeshInstance3D.new()
+	var back_mesh := BoxMesh.new()
+	back_mesh.size = Vector3(PANEL_W, PANEL_H, 0.08)
+	back.mesh = back_mesh
+	back.material_override = back_mat
+	back.position = Vector3(0, 1.58, -0.07)
+	add_child(back)
+
 	label = Label3D.new()
 	label.text = String(opt.get("text", ""))
 	label.font = load("res://assets/fonts/Almarai-ExtraBold.ttf")
-	label.font_size = 260
-	label.pixel_size = 0.0070
-	label.outline_size = 34
+	label.font_size = 300
+	label.pixel_size = 0.0068
+	label.outline_size = 44
 	label.outline_modulate = Color(0.03, 0.05, 0.12, 0.95)
 	label.modulate = Color(1, 1, 1, 1)
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER

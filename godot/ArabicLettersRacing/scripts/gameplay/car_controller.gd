@@ -6,7 +6,9 @@ signal hit_gate(gate: Node)
 signal lane_changed(lane: int)
 
 const LANE_WIDTH := 3.0
-const WHEEL_RADIUS := 0.37
+const WHEEL_RADIUS := 0.45
+const BOOST_MULT := 1.45
+const BOOST_ACCEL := 2.4
 const MAX_LATERAL := 8.5
 const ROAD_HALF := 4.2
 const STEER_METERS_PER_PIXEL := 0.017
@@ -19,6 +21,7 @@ var current_speed := 0.0
 var speed_scale := 1.0
 var acceleration := 9.0
 var stopped := false
+var boost := false
 
 var visual: Node3D
 var wheels: Array = []
@@ -55,7 +58,7 @@ func _build_visual(car_def: Dictionary) -> void:
 		_body_pivot.remove_child(child)
 	var color := Color(String(car_def.get("color", "#E53935")))
 	var accent := Color(String(car_def.get("accent", "#FFD54F")))
-	var built := CarBuilder.build(color, accent)
+	var built := CarBuilder.build(color, accent, String(car_def.get("id", "")))
 	visual = built["root"]
 	wheels = built["wheels"]
 	_body_pivot.add_child(visual)
@@ -169,7 +172,12 @@ func _physics_process(delta: float) -> void:
 		velocity = Vector3.ZERO
 		return
 
-	current_speed = move_toward(current_speed, target_speed * speed_scale, acceleration * delta)
+	var wanted := target_speed * speed_scale
+	var accel := acceleration
+	if boost and speed_scale > 0.0:
+		wanted = target_speed * BOOST_MULT
+		accel = acceleration * BOOST_ACCEL
+	current_speed = move_toward(current_speed, wanted, accel * delta)
 	if not _steering:
 		_desired_x = lane_center_x(lane)
 	var dx := _desired_x - global_position.x
@@ -194,9 +202,9 @@ func _physics_process(delta: float) -> void:
 	_wheel_angle -= current_speed * delta / WHEEL_RADIUS
 	for w in wheels:
 		var wheel: Node3D = w
-		wheel.rotation.x = _wheel_angle
-		if bool(wheel.get_meta("front", false)):
-			wheel.rotation.y = -_steer * 0.32
+		var base: Vector3 = wheel.get_meta("base_rot", Vector3.ZERO)
+		var steer := -_steer * 0.32 if bool(wheel.get_meta("front", false)) else 0.0
+		wheel.rotation = Vector3(base.x + _wheel_angle, base.y + steer, base.z)
 
 	if _body_pivot != null:
 		var tilt := -_steer * 0.10

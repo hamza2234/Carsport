@@ -16,6 +16,11 @@ boot_splash/fullsize=false
 boot_splash/use_filter=true
 config/icon="res://assets/icons/app_icon.png"
 
+[audio]
+
+general/text_to_speech=true
+
+
 [autoload]
 
 Content="*res://scripts/autoload/content.gd"

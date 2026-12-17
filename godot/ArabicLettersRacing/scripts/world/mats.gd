@@ -155,7 +155,7 @@ static func water() -> StandardMaterial3D:
 static func energy_panel(color: Color) -> StandardMaterial3D:
 	return _cached("panel:" + color.to_html(), func() -> StandardMaterial3D:
 		return _std({
-			"albedo_color": Color(color.r, color.g, color.b, 0.28),
+			"albedo_color": Color(color.r, color.g, color.b, 0.16),
 			"emission_enabled": true,
 			"emission": color,
 			"emission_energy_multiplier": 1.4,

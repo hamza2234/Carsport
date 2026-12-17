@@ -12,11 +12,13 @@ signal next_pressed
 signal menu_pressed
 signal resume_pressed
 signal car_selected(car_id: String)
+signal boost_changed(active: bool)
 
 var menu: Control
 var levels: Control
 var garage: Control
 var settings: Control
+var profile: Control
 var hud: Control
 var result: Control
 var pause_overlay: Control
@@ -39,12 +41,13 @@ func _ready() -> void:
 	levels = _instantiate("res://scripts/ui/screen_levels.gd")
 	garage = _instantiate("res://scripts/ui/screen_garage.gd")
 	settings = _instantiate("res://scripts/ui/screen_settings.gd")
+	profile = _instantiate("res://scripts/ui/screen_profile.gd")
 	hud = _instantiate("res://scripts/ui/hud.gd")
 	result = _instantiate("res://scripts/ui/overlay_result.gd")
 	pause_overlay = _instantiate("res://scripts/ui/overlay_pause.gd")
 
 	_screens = {"menu": menu, "levels": levels, "garage": garage, "settings": settings,
-		"race": hud, "result": result, "pause": pause_overlay}
+		"profile": profile, "race": hud, "result": result, "pause": pause_overlay}
 
 	_fade = ColorRect.new()
 	_fade.color = Color(0.02, 0.03, 0.08, 0.0)
@@ -65,6 +68,8 @@ func _ready() -> void:
 	hud.continue_pressed.connect(func() -> void: continue_pressed.emit())
 	hud.tutorial_closed.connect(func() -> void: tutorial_closed.emit())
 	hud.listen_pressed.connect(func() -> void: listen_pressed.emit())
+	hud.boost_changed.connect(func(active: bool) -> void: boost_changed.emit(active))
+	profile.done.connect(func() -> void: show_only("menu"))
 	result.retry_pressed.connect(func() -> void: retry_pressed.emit())
 	result.next_pressed.connect(func() -> void: next_pressed.emit())
 	result.menu_pressed.connect(func() -> void: menu_pressed.emit())
@@ -72,7 +77,7 @@ func _ready() -> void:
 	pause_overlay.restart_pressed.connect(func() -> void: retry_pressed.emit())
 	pause_overlay.menu_pressed.connect(func() -> void: menu_pressed.emit())
 
-	show_only("menu")
+	show_only("profile" if SaveGame.player_name.strip_edges() == "" else "menu")
 
 
 func _instantiate(path: String) -> Control:

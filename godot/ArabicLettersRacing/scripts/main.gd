@@ -83,6 +83,12 @@ func _connect_ui() -> void:
 	ui.next_pressed.connect(_on_next_pressed)
 	ui.menu_pressed.connect(_on_menu_pressed)
 	ui.car_selected.connect(_on_car_selected)
+	ui.boost_changed.connect(_on_boost_changed)
+
+
+func _on_boost_changed(active: bool) -> void:
+	if car != null:
+		car.boost = active
 
 
 # ------------------------------------------------------------------ screens

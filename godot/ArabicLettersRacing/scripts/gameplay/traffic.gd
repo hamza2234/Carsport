@@ -1,17 +1,17 @@
 class_name Traffic
 extends Node3D
-## Ambient traffic: cars that drive in the same lanes and get overtaken.
-## They never collide with the player - they simply move aside when the player
-## is close, so the road feels alive without adding unfair crashes.
+## Ambient traffic: CC0 Kenney cars spread over every lane, ahead of and behind
+## the player. They cruise slower than the player so they get overtaken, and they
+## pull aside when the player closes in, so the road feels alive without crashes.
 
-const COUNT := 14
-const SPAWN_AHEAD := 52.0
-const DODGE_DISTANCE := 30.0
+const COUNT := 18
+const SPAWN_AHEAD := 150.0
+const SPAWN_BEHIND := 34.0
+const DODGE_DISTANCE := 22.0
 const GATE_CLEARANCE := 26.0
-const DESPAWN_BEHIND := 30.0
+const DESPAWN_BEHIND := 34.0
 const LANE_WIDTH := 3.0
-const COLORS := [Color(0.85, 0.2, 0.2), Color(0.2, 0.4, 0.8), Color(0.9, 0.75, 0.2),
-Color(0.25, 0.6, 0.35), Color(0.85, 0.85, 0.88), Color(0.35, 0.3, 0.35)]
+const MODELS := ["sedan", "hatchback-sports", "suv", "taxi", "van", "truck", "delivery", "suv-luxury", "sedan-sports"]
 
 var car: CarController
 var active := false
@@ -40,7 +40,10 @@ func start(base_speed: float) -> void:
 	if _cars.is_empty():
 		_build_pool()
 	for i in _cars.size():
-		_place(_cars[i], -SPAWN_AHEAD - float(i) * 20.0, base_speed)
+		# Spread the whole field along the road: a third behind, the rest ahead.
+		var t := float(i) / float(maxi(_cars.size() - 1, 1))
+		var z_off := lerpf(SPAWN_BEHIND, -SPAWN_AHEAD, t) + _rng.randf_range(-6.0, 6.0)
+		_place(_cars[i], z_off, base_speed)
 
 
 func stop() -> void:
@@ -51,25 +54,45 @@ func stop() -> void:
 
 func _build_pool() -> void:
 	for i in COUNT:
-		var color: Color = COLORS[i % COLORS.size()]
-		var built := CarBuilder.build(color, Color(0.9, 0.9, 0.9))
-		var root: Node3D = built["root"]
+		var model_id: String = MODELS[i % MODELS.size()]
+		var root: Node3D = _build_model(model_id)
+		if root == null:
+			root = CarBuilder.build(Color.WHITE, Color.WHITE, "")["root"]
 		root.name = "Traffic%d" % i
 		add_child(root)
 		var tc := TrafficCar.new()
 		tc.node = root
-		tc.wheels = built["wheels"]
+		tc.wheels = root.get_meta("wheels", [])
 		tc.node.visible = false
 		_cars.append(tc)
+
+
+func _build_model(model_id: String) -> Node3D:
+	var packed := ModelKit.scene("cars", model_id)
+	if packed == null:
+		return null
+	var holder := Node3D.new()
+	var model: Node3D = packed.instantiate()
+	ModelKit.tune_materials(model)
+	model.scale = Vector3.ONE * 1.55
+	model.rotation_degrees.y = 180.0
+	holder.add_child(model)
+	var wheels: Array = []
+	for n in model.find_children("*", "Node3D", true, false):
+		var node := n as Node3D
+		if node.name.to_lower().begins_with("wheel"):
+			node.set_meta("base_rot", node.rotation)
+			wheels.append(node)
+	holder.set_meta("wheels", wheels)
+	return holder
 
 
 func _place(tc: TrafficCar, z_offset: float, base_speed: float) -> void:
 	tc.lane = _rng.randi_range(0, 2)
 	tc.target_lane = tc.lane
-	tc.speed = base_speed * _rng.randf_range(0.45, 0.78)
+	tc.speed = base_speed * _rng.randf_range(0.42, 0.78)
 	tc.node.visible = true
 	var z := (car.global_position.z if car != null else 0.0) + z_offset
-	# Never park a car on top of a question gate, otherwise it hides the letters.
 	if _near_gate(z):
 		z -= GATE_CLEARANCE
 	tc.node.position = Vector3(_lane_x(tc.lane), 0.0, z)
@@ -101,13 +124,16 @@ func _process(delta: float) -> void:
 		if gap > DESPAWN_BEHIND:
 			_place(tc, -SPAWN_AHEAD - _rng.randf_range(0.0, 40.0), car.target_speed)
 			continue
-		# swerve aside early enough that the player never drives through a car
+		# Pull aside so the player can overtake cleanly instead of driving through.
 		if absf(gap) < DODGE_DISTANCE and tc.lane == car.lane:
 			tc.target_lane = 0 if tc.lane == 1 else (2 if tc.lane == 0 else 1)
+		elif absf(gap) > DODGE_DISTANCE * 2.2:
+			tc.target_lane = _rng.randi_range(0, 2) if _rng.randf() < 0.004 else tc.target_lane
 		var desired := _lane_x(tc.target_lane)
 		node.position.x = lerpf(node.position.x, desired, 1.0 - exp(-delta * 2.2))
 		if absf(node.position.x - desired) < 0.2:
 			tc.lane = tc.target_lane
 		for w in tc.wheels:
 			var wheel: Node3D = w
-			wheel.rotation.x -= tc.speed * delta / 0.34
+			var base: Vector3 = wheel.get_meta("base_rot", Vector3.ZERO)
+			wheel.rotation = Vector3(base.x - tc.speed * delta / 0.45, base.y, base.z)

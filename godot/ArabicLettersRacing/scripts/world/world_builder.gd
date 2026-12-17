@@ -7,6 +7,11 @@ const CHUNK_COUNT := 9
 const LANE_WIDTH := 3.0
 const ROAD_WIDTH := 9.2
 
+const CITY_BUILDINGS := ["building-a", "building-b", "building-c", "building-d", "building-e",
+	"building-f", "building-g", "building-h", "building-i", "building-j", "building-k", "building-l",
+	"building-m", "building-n", "building-skyscraper-a", "building-skyscraper-b",
+	"building-skyscraper-c", "building-skyscraper-d", "building-skyscraper-e"]
+
 const ENVIRONMENTS := {
 "city": {
 "sky_top": Color(0.11, 0.33, 0.66),
@@ -480,26 +485,14 @@ func _side_x(min_off: float, max_off: float) -> float:
 
 
 func _add_buildings(holder: Node3D, count: int) -> void:
-	var mesh := BoxMesh.new()
-	mesh.size = Vector3(1, 1, 1)
-	var transforms: Array = []
-	var colors: Array = []
-	var palette: Array = env_config.get("building_colors", [Color(0.6, 0.6, 0.65)])
 	for i in count:
-		var h := _rng.randf_range(10.0, 46.0)
-		var w := _rng.randf_range(7.0, 15.0)
-		var d := _rng.randf_range(7.0, 15.0)
-		var x := _side_x(16.0, 62.0)
+		var id: String = CITY_BUILDINGS[_rng.randi_range(0, CITY_BUILDINGS.size() - 1)]
+		var x := _side_x(26.0, 84.0)
 		var z := -_rng.randf_range(0.0, CHUNK_LEN)
-		var basis := Basis().scaled(Vector3(w, h, d))
-		transforms.append(Transform3D(basis, Vector3(x, h * 0.5 - 0.4, z)))
-		colors.append(palette[_rng.randi_range(0, palette.size() - 1)])
-	var mat := Mats.building(Color.WHITE, bool(env_config.get("emissive_buildings", false)))
-	var mmi := _multimesh(holder, mesh, mat, transforms, colors)
-	# Tall blocks would otherwise throw giant shadows across the road and leave the
-	# player car unreadable; skipping them also saves fill rate on low-end phones.
-	mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-
+		var h := _rng.randf_range(12.0, 44.0)
+		var yaw := _rng.randf_range(-14.0, 14.0) + (180.0 if x > 0.0 else 0.0)
+		var node := ModelKit.spawn(holder, "city", id, Vector3(x, -0.45, z), yaw, h)
+		_no_shadow(node)
 
 func _add_lamps(holder: Node3D, count: int) -> void:
 	var pole := CylinderMesh.new()
@@ -522,46 +515,15 @@ func _add_lamps(holder: Node3D, count: int) -> void:
 
 
 func _add_trees(holder: Node3D, count: int) -> void:
-	var trunk := CylinderMesh.new()
-	trunk.top_radius = 0.16
-	trunk.bottom_radius = 0.28
-	trunk.height = 3.0
-	trunk.radial_segments = 7
 	var pine := bool(env_config.get("pine", false))
-	var leaf: Mesh
-	if pine:
-		var cone := CylinderMesh.new()
-		cone.top_radius = 0.0
-		cone.bottom_radius = 1.55
-		cone.height = 3.4
-		cone.radial_segments = 8
-		cone.rings = 1
-		leaf = cone
-	else:
-		var sphere := SphereMesh.new()
-		sphere.radius = 1.0
-		sphere.height = 2.0
-		sphere.radial_segments = 10
-		sphere.rings = 6
-		leaf = sphere
-	var base_leaf: Color = env_config.get("leaf", Color(0.2, 0.5, 0.22))
-	var trunk_t: Array = []
-	var leaf_t: Array = []
-	var leaf_c: Array = []
 	for i in count:
-		var x := _side_x(7.5, 40.0)
+		var id := "tree_pineDefaultA" if pine else "tree_default"
+		var x := _side_x(7.6, 42.0)
 		var z := -_rng.randf_range(0.0, CHUNK_LEN)
-		var s := _rng.randf_range(0.8, 1.5)
-		trunk_t.append(Transform3D(Basis().scaled(Vector3(s, s, s)), Vector3(x, 1.5 * s, z)))
-		var lh := _rng.randf_range(1.5, 2.4) * s
-		if pine:
-			leaf_t.append(Transform3D(Basis().scaled(Vector3(s * 1.1, lh * 1.5, s * 1.1)), Vector3(x, 2.4 * s + lh * 0.7, z)))
-		else:
-			leaf_t.append(Transform3D(Basis().scaled(Vector3(1.5 * s, lh, 1.5 * s)), Vector3(x, 3.0 * s + lh * 0.4, z)))
-		leaf_c.append(base_leaf.lightened(_rng.randf_range(-0.06, 0.12)))
-	_multimesh(holder, trunk, Mats.flat(Color(0.32, 0.22, 0.14), 0.9), trunk_t)
-	_multimesh(holder, leaf, Mats.flat(base_leaf, 0.85), leaf_t, leaf_c)
-
+		var h := _rng.randf_range(4.5, 9.5)
+		var tree := ModelKit.spawn(holder, "nature", id, Vector3(x, -0.1, z), _rng.randf_range(0.0, 360.0), h)
+		ModelKit.recolor(tree, "leaf", Color(0.23, 0.52, 0.20))
+		ModelKit.recolor(tree, "wood", Color(0.34, 0.22, 0.13))
 
 func _add_bushes(holder: Node3D, count: int) -> void:
 	var mesh := SphereMesh.new()
@@ -581,20 +543,11 @@ func _add_bushes(holder: Node3D, count: int) -> void:
 
 
 func _add_rocks(holder: Node3D, count: int) -> void:
-	var mesh := SphereMesh.new()
-	mesh.radius = 1.0
-	mesh.height = 1.4
-	mesh.radial_segments = 7
-	mesh.rings = 4
-	var t: Array = []
 	for i in count:
-		var x := _side_x(8.0, 30.0)
+		var x := _side_x(8.5, 32.0)
 		var z := -_rng.randf_range(0.0, CHUNK_LEN)
-		var s := _rng.randf_range(0.5, 1.8)
-		var basis := Basis(Vector3.UP, _rng.randf_range(0.0, TAU)).scaled(Vector3(s * 1.4, s, s * 1.2))
-		t.append(Transform3D(basis, Vector3(x, s * 0.25, z)))
-	_multimesh(holder, mesh, Mats.flat(Color(0.45, 0.43, 0.4), 0.95), t)
-
+		var h := _rng.randf_range(0.8, 3.2)
+		ModelKit.spawn(holder, "nature", "rock_largeA", Vector3(x, -0.15, z), _rng.randf_range(0.0, 360.0), h)
 
 func _add_dunes(holder: Node3D, count: int) -> void:
 	var mesh := SphereMesh.new()
@@ -613,19 +566,13 @@ func _add_dunes(holder: Node3D, count: int) -> void:
 
 
 func _add_cacti(holder: Node3D, count: int) -> void:
-	var mesh := CylinderMesh.new()
-	mesh.top_radius = 0.28
-	mesh.bottom_radius = 0.34
-	mesh.height = 2.6
-	mesh.radial_segments = 8
-	var t: Array = []
 	for i in count:
-		var x := _side_x(9.0, 26.0)
+		var id := "cactus_tall" if _rng.randf() < 0.5 else "cactus_short"
+		var x := _side_x(9.0, 28.0)
 		var z := -_rng.randf_range(0.0, CHUNK_LEN)
-		var s := _rng.randf_range(0.7, 1.3)
-		t.append(Transform3D(Basis().scaled(Vector3(s, s, s)), Vector3(x, 1.3 * s, z)))
-	_multimesh(holder, mesh, Mats.flat(Color(0.24, 0.45, 0.26), 0.9), t)
-
+		var h := _rng.randf_range(1.8, 3.6)
+		var cac := ModelKit.spawn(holder, "nature", id, Vector3(x, -0.1, z), _rng.randf_range(0.0, 360.0), h)
+		ModelKit.recolor(cac, "leaf", Color(0.18, 0.55, 0.24))
 
 func _add_palms(holder: Node3D, count: int) -> void:
 	var trunk := CylinderMesh.new()
@@ -682,3 +629,10 @@ func update_for_car(car_z: float) -> void:
 		if chunk.position.z > car_z + CHUNK_LEN:
 			chunk.position.z -= CHUNK_LEN * float(chunks.size())
 			_rebuild_props(chunk)
+
+
+func _no_shadow(node: Node3D) -> void:
+	if node == null:
+		return
+	for c in node.find_children("*", "MeshInstance3D", true, false):
+		(c as MeshInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF

@@ -166,6 +166,10 @@ func _play_sequence(ids: Array, index: int) -> void:
 	_play_sequence(ids, index + 1)
 
 
+var _tts_voice := ""
+var _tts_probed := false
+
+
 func has_voice(id: String) -> bool:
 	return id != "" and ResourceLoader.exists(VOICE_DIR + id + ".mp3")
 
@@ -181,10 +185,59 @@ func praise_id(name: String, variant: int = 0) -> String:
 
 
 func praise_for(name: String, variant: int = 0) -> void:
+	if Content.has_name_voice(name):
+		play_voice(praise_id(name, variant))
+		return
+	if speak_name_praise(name, SaveGame.gender == "girl", variant):
+		return
 	play_voice(praise_id(name, variant))
 
 
 func praise_for_queue(name: String, variant: int = 0, extra: Array = []) -> void:
-	var ids: Array = [praise_id(name, variant)]
-	ids.append_array(extra)
-	play_voice_queue(ids)
+	if Content.has_name_voice(name):
+		var ids: Array = [praise_id(name, variant)]
+		ids.append_array(extra)
+		play_voice_queue(ids)
+		return
+	if speak_name_praise(name, SaveGame.gender == "girl", variant):
+		# The device voice is already praising the child; rewards follow after it.
+		if not extra.is_empty():
+			await get_tree().create_timer(1.6).timeout
+			play_voice_queue(extra)
+		return
+	var fallback: Array = [praise_id(name, variant)]
+	fallback.append_array(extra)
+	play_voice_queue(fallback)
+
+
+## Speaks "أحسنتَ يا <name>" with the device's Arabic text-to-speech voice.
+## Names are typed by the player, so they cannot be pre-recorded clips.
+func speak_name_praise(name: String, girl: bool, variant: int = 0) -> bool:
+	var clean := name.strip_edges()
+	if clean == "":
+		return false
+	var voice := _arabic_tts_voice()
+	if voice == "":
+		return false
+	var praise := "ممتازة يا " if girl else "ممتاز يا "
+	var good := "أحسنتِ يا " if girl else "أحسنتَ يا "
+	var phrase := (praise if variant % 2 == 1 else good) + clean
+	DisplayServer.tts_stop()
+	DisplayServer.tts_speak(phrase, voice, 75, 1.0, 1.0)
+	return true
+
+
+func _arabic_tts_voice() -> String:
+	if _tts_probed:
+		return _tts_voice
+	_tts_probed = true
+	# Only probe on mobile: desktop TTS engines can block the main thread when
+	# no speech daemon is installed, and the shipped targets are Android / iOS.
+	if not (OS.has_feature("android") or OS.has_feature("ios")):
+		return ""
+	for v in DisplayServer.tts_get_voices():
+		var lang := String((v as Dictionary).get("language", ""))
+		if lang.begins_with("ar"):
+			_tts_voice = String((v as Dictionary).get("id", ""))
+			break
+	return _tts_voice

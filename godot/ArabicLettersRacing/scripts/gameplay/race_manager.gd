@@ -13,10 +13,10 @@ signal options_revealed
 const ROW_SPACING := 200.0
 const ROW_COUNT := 4
 const FIRST_ROW_Z := -110.0
-const PROMPT_DISTANCE := 58.0
+const PROMPT_DISTANCE := 28.0
 const REVEAL_DISTANCE := 22.0
 const THINK_STOP_TIME := 0.9
-const THINK_CRAWL := 0.55
+const THINK_CRAWL := 0.62
 const RECYCLE_BEHIND := 24.0
 const RETRY_GAP := 120.0
 

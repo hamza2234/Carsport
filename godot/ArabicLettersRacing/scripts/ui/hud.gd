@@ -5,6 +5,7 @@ signal pause_pressed
 signal continue_pressed
 signal tutorial_closed
 signal listen_pressed
+signal boost_changed(active: bool)
 
 var _hearts: Array[TextureRect] = []
 var _avatar: TextureRect
@@ -34,6 +35,7 @@ var _hint_shown := false
 var _current_target := ""
 var _toast: Label
 var _auto_hide_timer := -1.0
+var _pedal: Button
 
 
 func _ready() -> void:
@@ -182,6 +184,28 @@ func _build() -> void:
 	_toast.offset_right = 260
 	_toast.modulate.a = 0.0
 	add_child(_toast)
+
+	_build_pedal()
+
+
+func _build_pedal() -> void:
+	_pedal = Button.new()
+	_pedal.text = "بانزين"
+	_pedal.focus_mode = Control.FOCUS_NONE
+	_pedal.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT)
+	_pedal.offset_left = -186
+	_pedal.offset_top = -186
+	_pedal.offset_right = -22
+	_pedal.offset_bottom = -22
+	_pedal.add_theme_font_override("font", UiTheme.font("heavy"))
+	_pedal.add_theme_font_size_override("font_size", 34)
+	_pedal.add_theme_color_override("font_color", Color.WHITE)
+	_pedal.add_theme_stylebox_override("normal", UiTheme.stylebox(Color(0.10, 0.62, 0.32, 0.92), 999, Color(1, 1, 1, 0.30), 3))
+	_pedal.add_theme_stylebox_override("hover", UiTheme.stylebox(Color(0.12, 0.70, 0.36, 0.95), 999, Color(1, 1, 1, 0.36), 3))
+	_pedal.add_theme_stylebox_override("pressed", UiTheme.stylebox(Color(0.06, 0.48, 0.24, 1.0), 999, Color(1, 1, 1, 0.5), 4))
+	_pedal.button_down.connect(func() -> void: boost_changed.emit(true))
+	_pedal.button_up.connect(func() -> void: boost_changed.emit(false))
+	add_child(_pedal)
 
 
 func _build_avatar() -> Control:

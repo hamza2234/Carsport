@@ -3,8 +3,8 @@ extends Camera3D
 ## Chase camera with smoothing, speed FOV kick, lane roll and crash shake.
 
 var target: Node3D
-var chase_offset := Vector3(0, 4.15, 9.4)
-var look_offset := Vector3(0, 1.15, -13.0)
+var chase_offset := Vector3(0, 5.4, 11.7)
+var look_offset := Vector3(0, 1.45, -15.0)
 var base_fov := 62.0
 var shake := 0.0
 var speed_ratio := 0.0
