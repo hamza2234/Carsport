@@ -94,6 +94,8 @@ func _ready() -> void:
 	# the tour teleports the player, so clear the course for clean environment shots
 	for row in main.race.rows:
 		row.visible = false
+	if is_instance_valid(main.race._finish_arch):
+		main.race._finish_arch.visible = false
 	main.traffic.active = false
 	for tc in main.traffic.get_children():
 		tc.visible = false
