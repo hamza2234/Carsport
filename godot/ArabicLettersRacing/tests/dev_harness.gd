@@ -91,6 +91,12 @@ func _ready() -> void:
 	# world gallery + reward gate + new modes
 	main.ui.show_only("race")
 	main.race.active = false
+	# the tour teleports the player, so clear the course for clean environment shots
+	for row in main.race.rows:
+		row.visible = false
+	main.traffic.active = false
+	for tc in main.traffic.get_children():
+		tc.visible = false
 	main.car.stopped = true
 	main.car.target_speed = 0.0
 	for env_id in ["city", "forest", "desert", "island", "mountains", "snow"]:
@@ -98,6 +104,9 @@ func _ready() -> void:
 		main.camera.snap()
 		await get_tree().create_timer(0.8).timeout
 		await _shot("12_world_" + env_id)
+	for tc in main.traffic.get_children():
+		tc.visible = true
+	main.traffic.active = true
 
 	main.world.apply_environment("city")
 	main.race._spawn_reward_gate()
