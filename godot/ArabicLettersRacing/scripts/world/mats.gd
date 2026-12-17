@@ -83,36 +83,76 @@ static func emissive(color: Color, energy: float = 2.0) -> StandardMaterial3D:
 		})) as StandardMaterial3D
 
 
+## Photoscanned CC0 material from Poly Haven: albedo + normal + roughness maps.
+static func pbr(folder: String, tiles_x: float, tiles_y: float, tint: Color = Color.WHITE) -> StandardMaterial3D:
+	var key := "pbr:%s:%.2f:%.2f:%s" % [folder, tiles_x, tiles_y, tint.to_html()]
+	return _cached(key, func() -> StandardMaterial3D:
+		var m := StandardMaterial3D.new()
+		var base := "res://assets/textures/pbr/%s/" % folder
+		if ResourceLoader.exists(base + "albedo.jpg"):
+			m.albedo_texture = load(base + "albedo.jpg")
+		if ResourceLoader.exists(base + "normal.jpg"):
+			m.normal_enabled = true
+			m.normal_texture = load(base + "normal.jpg")
+		if ResourceLoader.exists(base + "rough.jpg"):
+			m.roughness_texture = load(base + "rough.jpg")
+			m.roughness = 1.0
+		m.albedo_color = tint
+		m.uv1_scale = Vector3(tiles_x, tiles_y, 1.0)
+		m.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
+		return m) as StandardMaterial3D
+
+
 static func road() -> StandardMaterial3D:
-	return _cached("road", func() -> StandardMaterial3D:
-		return _std({
-			"albedo_texture": tex("road"),
-			"albedo_color": Color(1.28, 1.28, 1.32),
-			"uv1_scale": Vector3(1.0, 3.4, 1.0),
-			"roughness": 0.78,
-			"metallic": 0.0,
-			"texture_filter": BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC,
-		})) as StandardMaterial3D
+	return pbr("asphalt_02", 3.0, 13.0, Color(0.88, 0.88, 0.92))
 
 
-static func ground(kind: String, tint: Color = Color(1.25, 1.25, 1.25)) -> StandardMaterial3D:
-	return _cached("ground:%s:%s" % [kind, tint.to_html()], func() -> StandardMaterial3D:
-		var t := tex(kind)
-		return _std({
-			"albedo_texture": t,
-			"albedo_color": tint,
-			"uv1_scale": Vector3(18.0, 18.0, 1.0),
-			"roughness": 1.0,
-		})) as StandardMaterial3D
+static func ground(kind: String, tint: Color = Color.WHITE) -> StandardMaterial3D:
+	match kind:
+		"sand":
+			return pbr("aerial_sand", 20.0, 6.0, tint)
+		"grass":
+			return pbr("aerial_grass_rock", 20.0, 6.0, tint)
+		"snow":
+			return pbr("snow_02", 16.0, 5.0, tint)
+		"rock":
+			return pbr("aerial_rocks_02", 10.0, 4.0, tint)
+		_:
+			return pbr("brushed_concrete", 12.0, 4.0, tint)
 
 
 static func concrete() -> StandardMaterial3D:
-	return _cached("concrete", func() -> StandardMaterial3D:
-		return _std({
-			"albedo_texture": tex("concrete"),
-			"uv1_scale": Vector3(1.0, 8.0, 1.0),
-			"roughness": 0.9,
-		})) as StandardMaterial3D
+	return pbr("brushed_concrete", 1.0, 9.0)
+
+
+## Real sky from a Poly Haven HDRI (CC0), cached per region.
+static func hdri(name: String) -> Texture2D:
+	var key := "hdri:" + name
+	if _cache.has(key):
+		return _cache[key]
+	var t: Texture2D = null
+	var path := "res://assets/hdri/%s.hdr" % name
+	if ResourceLoader.exists(path):
+		t = load(path)
+	_cache[key] = t
+	return t
+
+
+static func sky(name: String) -> Sky:
+	var key := "sky:" + name
+	if _cache.has(key):
+		return _cache[key]
+	var tex := hdri(name)
+	var sky := Sky.new()
+	sky.radiance_size = Sky.RADIANCE_SIZE_256
+	sky.process_mode = Sky.PROCESS_MODE_QUALITY
+	if tex != null:
+		var mat := PanoramaSkyMaterial.new()
+		mat.panorama = tex
+		mat.energy_multiplier = 1.0
+		sky.sky_material = mat
+	_cache[key] = sky
+	return sky
 
 
 static func metal_rail() -> StandardMaterial3D:

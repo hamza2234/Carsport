@@ -5,6 +5,9 @@ signal car_chosen(car_id: String)
 signal back_pressed
 
 var _list: VBoxContainer
+var _preview_holder: Node3D
+var _preview_car: Node3D
+var _preview_spin := 0.0
 
 
 func _ready() -> void:
@@ -36,6 +39,8 @@ func _build() -> void:
 	head.add_child(total)
 	v.add_child(head)
 
+	v.add_child(_build_preview())
+
 	var scroll := ScrollContainer.new()
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
@@ -44,6 +49,90 @@ func _build() -> void:
 	_list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	scroll.add_child(_list)
 	_populate()
+
+
+func _build_preview() -> Control:
+	var frame := UiTheme.panel(Color(0.05, 0.07, 0.14, 0.85), 28, Color(1, 1, 1, 0.08))
+	frame.custom_minimum_size = Vector2(0, 260)
+
+	var container := SubViewportContainer.new()
+	container.stretch = true
+	container.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	frame.add_child(container)
+
+	var viewport := SubViewport.new()
+	viewport.transparent_bg = true
+	viewport.own_world_3d = true
+	viewport.size = Vector2i(640, 320)
+	viewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	container.add_child(viewport)
+
+	var world_env := WorldEnvironment.new()
+	var env := Environment.new()
+	env.background_mode = Environment.BG_CLEAR_COLOR
+	env.background_color = Color(0, 0, 0, 0)
+	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+	env.ambient_light_color = Color(0.78, 0.85, 1.0)
+	env.ambient_light_energy = 1.6
+	env.tonemap_mode = Environment.TONE_MAPPER_FILMIC
+	world_env.environment = env
+	viewport.add_child(world_env)
+
+	var key := DirectionalLight3D.new()
+	key.rotation_degrees = Vector3(-42, 38, 0)
+	key.light_energy = 2.4
+	viewport.add_child(key)
+
+	var rim := DirectionalLight3D.new()
+	rim.rotation_degrees = Vector3(-18, -150, 0)
+	rim.light_energy = 1.1
+	rim.light_color = Color(0.7, 0.82, 1.0)
+	viewport.add_child(rim)
+
+	var floor_mesh := PlaneMesh.new()
+	floor_mesh.size = Vector2(60, 60)
+	var floor := MeshInstance3D.new()
+	floor.mesh = floor_mesh
+	var mat := StandardMaterial3D.new()
+	mat.albedo_color = Color(0.05, 0.06, 0.09)
+	mat.roughness = 0.95
+	mat.metallic_specular = 0.15
+	floor.material_override = mat
+	floor.position.y = -0.02
+	viewport.add_child(floor)
+
+	_preview_holder = Node3D.new()
+	viewport.add_child(_preview_holder)
+
+	var cam := Camera3D.new()
+	cam.fov = 30
+	viewport.add_child(cam)
+	cam.look_at_from_position(Vector3(3.7, 2.05, 4.5), Vector3(0, 0.55, 0))
+	cam.current = true
+	return frame
+
+
+func _update_preview() -> void:
+	if _preview_holder == null:
+		return
+	if _preview_car != null and is_instance_valid(_preview_car):
+		_preview_holder.remove_child(_preview_car)
+		_preview_car.queue_free()
+	_preview_car = null
+	var car := Content.car_by_id(SaveGame.selected_car)
+	if car.is_empty():
+		return
+	var built := CarBuilder.build(Color(String(car.get("color", "#E53935"))), Color(String(car.get("accent", "#FFD54F"))), SaveGame.selected_car)
+	_preview_car = built.get("root") as Node3D
+	if _preview_car != null:
+		_preview_holder.add_child(_preview_car)
+
+
+func _process(delta: float) -> void:
+	if _preview_holder == null:
+		return
+	_preview_spin = fmod(_preview_spin + delta * 0.35, TAU)
+	_preview_holder.rotation.y = _preview_spin
 
 
 func _populate() -> void:
@@ -85,6 +174,7 @@ func _populate() -> void:
 			h.add_child(UiTheme.icon_texture("check", 34, UiTheme.COL_GREEN))
 		card.add_child(h)
 		_list.add_child(card)
+	_update_preview()
 
 
 func refresh() -> void:

@@ -67,6 +67,20 @@ plus a debug keystore configured in the editor settings (`~/.config/godot/editor
   `tools/gen_content.py` (9 m/s → 24 m/s, crawl 0.42 → 0.64). `ROW_SPACING` is 200 m.
 - `traffic.gd` must never place a car within `GATE_CLEARANCE` of a question row and dodges
   the player at `DODGE_DISTANCE`, otherwise cars hide the letters or get driven through.
+- Cars are downloaded open source models, not built in-engine: `assets/models/real/`
+  holds `carconcept.glb` (Khronos glTF Sample Assets, CC BY 4.0 — player car and most
+  traffic), `ground-vehicle.glb` and `milk-truck.glb` (Cesium sample data, Apache 2.0).
+  Add the source and licence to the README when swapping one. `CarBuilder` and
+  `traffic.gd` must go through `ModelKit.aabb_in()` to drop a model onto the road
+  (their pivots sit at the body centre) and `ModelKit.paint(node, "paint", color)` to
+  recolour body panels. The Ferrari model from three.js needs Draco and fails to import
+  in Godot — do not add Draco or meshopt compressed GLBs without a decoder plugin.
+- Skies and ground textures come from Poly Haven (CC0) in `assets/hdri/*.hdr` and
+  `assets/textures/pbr/<slug>/{albedo,normal,rough}.jpg`; `Mats.sky(name)` feeds
+  `PanoramaSkyMaterial` and `Mats.pbr(slug, tiles_x, tiles_y, tint)` builds the ground.
+  Use only "puresky" HDRIs: panoramas with ground or buildings show up as floating
+  skyline in the sky. Keep `env.fog_sky_affect = 0` or the distance fog greys the
+  photographed sky out.
 - Visuals use the CC0 Kenney GLB kits in `assets/models/`: `cars`, `city`, `nature`,
   `race`, plus the open-world kits `commercial`, `suburban`, `industrial`, `roads` and
   `water`. They come from the `shorepine/kenney` GitHub mirror (`3d/<kit>/<model>.glb`)
@@ -89,6 +103,11 @@ plus a debug keystore configured in the editor settings (`~/.config/godot/editor
   adding an environment or the skyline washes out.
 - `ModelKit.tune_materials()` kills the `metallic = 1` Kenney exports on untextured
   materials; `ModelKit.recolor(node, "leaf"|"wood", color)` gives foliage a natural green.
+- The HUD header is a single centred `HBoxContainer` (question counter + target chip) so
+  the two can never overlap; the swipe hint stays short because a wide label overflows
+  under the speaker button and the "بانزين" pedal.
+- `GameState.correct_count` counts first-try hits only (`_missed_current`), so accuracy
+  and stars can never exceed the question total after a retry.
 - Gate panels need their dark backing plate (`gate.gd`): the additive energy panel alone
   washes the Arabic letters out against the bright sky.
 - `PROMPT_DISTANCE` is 28 m so the child hears the question while the three barriers are

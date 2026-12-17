@@ -13,6 +13,7 @@ const DIRS := {
 	"industrial": "res://assets/models/industrial/",
 	"roads": "res://assets/models/roads/",
 	"water": "res://assets/models/water/",
+	"real": "res://assets/models/real/",
 }
 
 static var _cache: Dictionary = {}
@@ -172,3 +173,51 @@ static func tint(node: Node3D, color: Color) -> void:
 				copy.albedo_color = color
 				_mat_cache[ck] = copy
 			mi.set_surface_override_material(i, _mat_cache[ck])
+
+## Recolours every material whose name contains `name_part` (e.g. "paint" for
+## the CarConcept body panels), keeping the original gloss and textures.
+static func paint(node: Node3D, name_part: String, color: Color) -> void:
+	if node == null:
+		return
+	var part := name_part.to_lower()
+	for c in node.find_children("*", "MeshInstance3D", true, false):
+		var mi := c as MeshInstance3D
+		if mi.mesh == null:
+			continue
+		for i in mi.mesh.get_surface_count():
+			var mat := mi.get_active_material(i)
+			if not (mat is BaseMaterial3D):
+				continue
+			var bm := mat as BaseMaterial3D
+			if not bm.resource_name.to_lower().contains(part):
+				continue
+			var ck := "paint:%s:%s" % [bm.get_instance_id(), color.to_html()]
+			if not _mat_cache.has(ck):
+				var copy: BaseMaterial3D = bm.duplicate()
+				copy.albedo_color = color
+				_mat_cache[ck] = copy
+			mi.set_surface_override_material(i, _mat_cache[ck])
+
+
+## Axis aligned bounds of every mesh under `root`, expressed in root space, so
+## downloaded models of unknown scale and pivot can be dropped onto the road.
+static func aabb_in(root: Node3D) -> AABB:
+	var box := AABB()
+	var first := true
+	for c in root.find_children("*", "MeshInstance3D", true, false):
+		var mi := c as MeshInstance3D
+		var xf := _relative_xform(mi, root)
+		var b: AABB = xf * mi.get_aabb()
+		box = b if first else box.merge(b)
+		first = false
+	return box
+
+
+static func _relative_xform(node: Node3D, ancestor: Node3D) -> Transform3D:
+	var xf := node.transform
+	var p := node.get_parent()
+	while p != null and p != ancestor:
+		if p is Node3D:
+			xf = (p as Node3D).transform * xf
+		p = p.get_parent()
+	return xf

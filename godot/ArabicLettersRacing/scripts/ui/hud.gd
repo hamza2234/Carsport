@@ -36,6 +36,8 @@ var _current_target := ""
 var _toast: Label
 var _auto_hide_timer := -1.0
 var _pedal: Button
+var _target_chip: PanelContainer
+var _target_label: Label
 
 
 func _ready() -> void:
@@ -77,24 +79,43 @@ func _build() -> void:
 		pause_pressed.emit())
 	top.add_child(pause)
 
-	_counter_label = UiTheme.label("", 24, UiTheme.COL_TEXT, "bold", HORIZONTAL_ALIGNMENT_CENTER)
-	_counter_label.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
-	_counter_label.offset_top = 100
-	_counter_label.offset_bottom = 142
-	add_child(_counter_label)
+	var question_row := UiTheme.hbox(10)
+	question_row.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
+	question_row.offset_left = 24
+	question_row.offset_right = -24
+	question_row.offset_top = 104
+	question_row.offset_bottom = 158
+	question_row.alignment = BoxContainer.ALIGNMENT_CENTER
+	add_child(question_row)
+
+	_counter_label = UiTheme.label("", 22, UiTheme.COL_TEXT, "bold", HORIZONTAL_ALIGNMENT_CENTER)
+	_counter_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	question_row.add_child(_counter_label)
+
+	_target_chip = UiTheme.panel(UiTheme.COL_PANEL_SOFT, 18, Color(1, 1, 1, 0.14))
+	_target_chip.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	_target_chip.visible = false
+	_target_label = UiTheme.label("", 28, UiTheme.COL_ACCENT, "heavy", HORIZONTAL_ALIGNMENT_CENTER)
+	_target_label.custom_minimum_size = Vector2(66, 40)
+	_target_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_target_chip.add_child(_target_label)
+	question_row.add_child(_target_chip)
 
 	# bottom: listen button + swipe hint
 	var bottom := UiTheme.hbox(12)
 	bottom.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
 	bottom.offset_left = 24
 	bottom.offset_right = -24
-	bottom.offset_top = -232
-	bottom.offset_bottom = -176
+	bottom.offset_top = -244
+	bottom.offset_bottom = -188
+	bottom.offset_right = -206
 	add_child(bottom)
 
-	var hint := UiTheme.label("اسحب إصبعك يميناً أو يساراً لتقود السيارة", 20, Color(1, 1, 1, 0.55), "regular", HORIZONTAL_ALIGNMENT_RIGHT)
+	var hint := UiTheme.label("اسحب للقيادة", 19, Color(1, 1, 1, 0.55), "regular", HORIZONTAL_ALIGNMENT_RIGHT)
 	hint.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	hint.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	hint.autowrap_mode = TextServer.AUTOWRAP_OFF
+	hint.clip_text = true
 	bottom.add_child(hint)
 
 	_listen_btn = UiTheme.icon_button("speaker", 96)
@@ -118,8 +139,8 @@ func _build() -> void:
 	strip.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
 	strip.offset_left = 26
 	strip.offset_right = -26
-	strip.offset_top = -368
-	strip.offset_bottom = -196
+	strip.offset_top = -400
+	strip.offset_bottom = -236
 	strip.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(strip)
 	_strip = strip
@@ -180,7 +201,7 @@ func _build() -> void:
 
 	_toast = UiTheme.label("", 34, UiTheme.COL_ACCENT, "heavy", HORIZONTAL_ALIGNMENT_CENTER)
 	_toast.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP)
-	_toast.offset_top = 150
+	_toast.offset_top = 176
 	_toast.offset_left = -260
 	_toast.offset_right = 260
 	_toast.modulate.a = 0.0
@@ -236,6 +257,7 @@ func reset() -> void:
 	_hide_feedback()
 	_countdown.modulate = Color(1, 1, 1, 0)
 	_counter_label.text = ""
+	_target_chip.visible = false
 	_hint_shown = false
 	_hint_timer = 0.0
 	_current_target = ""
@@ -276,6 +298,8 @@ func reveal_options() -> void:
 func set_question(index: int, total: int, question: Dictionary) -> void:
 	_counter_label.text = "السؤال %d من %d" % [index + 1, total]
 	_current_target = String(question.get("target_text", ""))
+	_target_label.text = _current_target
+	_target_chip.visible = false
 	_hint_shown = false
 	_hint_timer = 0.0
 	_show_options(question)
@@ -419,7 +443,7 @@ func _process(delta: float) -> void:
 		if _hint_timer > 7.0:
 			_hint_shown = true
 			_feedback_hint.text = ""
-			_counter_label.text = _counter_label.text + "   •   %s" % _current_target
+			_target_chip.visible = _current_target != ""
 
 
 func show_toast(text: String) -> void:

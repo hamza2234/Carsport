@@ -1,26 +1,15 @@
 class_name CarBuilder
 extends RefCounted
-## Builds the car visual from the CC0 Kenney "Car Kit" GLB models.
-## Falls back to a simple primitive car if a model is missing.
+## Builds the player car from the open source CarConcept GLB (Khronos glTF
+## Sample Assets, CC BY 4.0) and repaints its body panels per garage car.
+## Falls back to a simple primitive car if the model is missing.
 
-const MODEL_SCALE := 1.5
-const CAR_MODELS := {
-	"falcon": "race",
-	"sahara": "suv-luxury",
-	"ocean": "sedan-sports",
-	"forest": "hatchback-sports",
-	"royal": "sedan",
-	"snow": "suv",
-}
-
-
-static func model_for(car_id: String) -> String:
-	return String(CAR_MODELS.get(car_id, "race"))
+const CAR_SCALE := 0.98
+const REAL_MODEL := "carconcept"
 
 
 static func build(color: Color, accent: Color, car_id: String = "") -> Dictionary:
-	var model_id := model_for(car_id) if car_id != "" else "race"
-	var scene := ModelKit.scene("cars", model_id)
+	var scene := ModelKit.scene("real", REAL_MODEL)
 	if scene == null:
 		return _fallback(color, accent)
 
@@ -32,19 +21,29 @@ static func build(color: Color, accent: Color, car_id: String = "") -> Dictionar
 
 	var model: Node3D = scene.instantiate()
 	model.name = "Model"
-	ModelKit.tune_materials(model)
-	model.scale = Vector3.ONE * MODEL_SCALE
-	# Kenney cars face +Z; the track runs towards -Z.
+	model.scale = Vector3.ONE * CAR_SCALE
+	# The concept car points towards +Z; the track runs towards -Z.
 	model.rotation_degrees.y = 180.0
 	body.add_child(model)
+
+	ModelKit.paint(model, "paint", color)
+	ModelKit.paint(model, "interior 3", accent.darkened(0.25))
+
+	var box := ModelKit.aabb_in(body)
+	model.position.y = -box.position.y
 
 	var wheels: Array = []
 	for n in model.find_children("*", "Node3D", true, false):
 		var node := n as Node3D
-		if node.name.to_lower().begins_with("wheel"):
-			node.set_meta("front", node.name.to_lower().contains("front"))
-			node.set_meta("base_rot", node.rotation)
-			wheels.append(node)
+		var lname := String(node.name).to_lower()
+		if not lname.begins_with("wheel"):
+			continue
+		var parent := node.get_parent() as Node3D
+		if parent != null and String(parent.name).to_lower().begins_with("wheel"):
+			continue
+		node.set_meta("front", lname.contains("front"))
+		node.set_meta("base_rot", node.rotation)
+		wheels.append(node)
 
 	return {"root": root, "body": body, "wheels": wheels}
 

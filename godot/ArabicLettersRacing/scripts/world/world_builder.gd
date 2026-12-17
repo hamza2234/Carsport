@@ -52,6 +52,7 @@ const ENVIRONMENTS := {
 "sun_yaw": 38.0,
 "ambient": 0.78,
 "exposure": 1.02,
+"hdri": "kloppenheim_06_puresky",
 "props": {"building": 10, "lamp": 6, "tree": 7, "sign": 2, "hill": 2, "grass": 12, "flower": 4},
 "buildings": "commercial",
 "building_tint": Color(0.99, 0.99, 1.0),
@@ -74,6 +75,7 @@ const ENVIRONMENTS := {
 "sun_yaw": -55.0,
 "ambient": 0.8,
 "exposure": 1.0,
+"hdri": "syferfontein_18d_clear_puresky",
 "props": {"house": 4, "dune": 6, "rock": 7, "cactus": 5, "palm": 3, "hill": 3, "camp": 1},
 "building_colors": [Color(0.85, 0.72, 0.5)],
 "emissive_buildings": false,
@@ -93,6 +95,7 @@ const ENVIRONMENTS := {
 "sun_yaw": 15.0,
 "ambient": 0.74,
 "exposure": 1.0,
+"hdri": "kloofendal_48d_partly_cloudy",
 "props": {"tree": 13, "pine": 4, "bush": 8, "rock": 4, "lamp": 2, "hill": 3, "camp": 1, "grass": 14, "flower": 6},
 "building_colors": [Color(0.4, 0.5, 0.42)],
 "emissive_buildings": false,
@@ -112,6 +115,7 @@ const ENVIRONMENTS := {
 "sun_yaw": -30.0,
 "ambient": 0.78,
 "exposure": 1.0,
+"hdri": "syferfontein_18d_clear_puresky",
 "props": {"lamp": 8, "sign": 4, "tree": 6, "warehouse": 5, "hill": 2, "cone": 3},
 "building_colors": [Color(0.5, 0.54, 0.62), Color(0.66, 0.6, 0.54)],
 "emissive_buildings": false,
@@ -131,6 +135,7 @@ const ENVIRONMENTS := {
 "sun_yaw": 40.0,
 "ambient": 0.70,
 "exposure": 1.30,
+"hdri": "rogland_clear_night",
 "props": {"building": 12, "lamp": 10, "sign": 2, "hill": 2, "grass": 8},
 "buildings": "commercial",
 "building_tint": Color(0.30, 0.36, 0.60),
@@ -152,6 +157,7 @@ const ENVIRONMENTS := {
 "sun_yaw": 62.0,
 "ambient": 0.86,
 "exposure": 0.96,
+"hdri": "kloppenheim_06_puresky",
 "props": {"pine": 12, "tree": 4, "rock": 6, "bush": 4, "lamp": 3, "hill": 3},
 "building_colors": [Color(0.7, 0.74, 0.8)],
 "emissive_buildings": false,
@@ -173,6 +179,7 @@ const ENVIRONMENTS := {
 "sun_yaw": 24.0,
 "ambient": 0.86,
 "exposure": 1.0,
+"hdri": "sunflowers_puresky",
 "props": {"palm": 12, "rock": 4, "bush": 6, "hill": 2, "boat": 3, "grass": 8},
 "ground_width": 34.0,
 "ground_y": -0.22,
@@ -195,6 +202,7 @@ const ENVIRONMENTS := {
 "sun_yaw": -70.0,
 "ambient": 0.9,
 "exposure": 0.95,
+"hdri": "kloppenheim_06_puresky",
 "props": {"pine": 12, "rock": 8, "cliff": 4, "hill": 6, "bush": 3},
 "building_colors": [Color(0.6, 0.66, 0.74)],
 "emissive_buildings": false,
@@ -324,17 +332,27 @@ func _blend_env(a: Dictionary, b: Dictionary, t: float) -> Dictionary:
 
 func _apply_env_values(cfg: Dictionary) -> void:
 	var env := world_environment.environment
-	var sky_mat: ProceduralSkyMaterial = env.sky.sky_material
-	sky_mat.sky_top_color = cfg["sky_top"]
-	sky_mat.sky_horizon_color = cfg["sky_horizon"]
-	sky_mat.ground_horizon_color = cfg["sky_horizon"]
-	sky_mat.ground_bottom_color = (cfg["sky_top"] as Color).darkened(0.35)
-	sky_mat.sun_angle_max = 12.0
-	sky_mat.sun_curve = 0.12
+	var hdri_name := String(cfg.get("hdri", ""))
+	if hdri_name != "":
+		var sky := Mats.sky(hdri_name)
+		if sky != null:
+			env.sky = sky
+			env.background_energy_multiplier = float(cfg.get("sky_energy", 1.0))
+	if env.sky != null and env.sky.sky_material is ProceduralSkyMaterial:
+		var sky_mat: ProceduralSkyMaterial = env.sky.sky_material
+		sky_mat.sky_top_color = cfg["sky_top"]
+		sky_mat.sky_horizon_color = cfg["sky_horizon"]
+		sky_mat.ground_horizon_color = cfg["sky_horizon"]
+		sky_mat.ground_bottom_color = (cfg["sky_top"] as Color).darkened(0.35)
+		sky_mat.sun_angle_max = 12.0
+		sky_mat.sun_curve = 0.12
+	env.ambient_light_sky_contribution = 1.0
 	env.ambient_light_energy = float(cfg.get("ambient", 0.78))
 	env.tonemap_exposure = float(cfg.get("exposure", 0.82))
 	env.fog_light_color = cfg["fog"]
 	env.fog_density = float(cfg.get("fog_density", 0.0022))
+	# Keep the photographed sky crisp instead of washing it out with distance fog.
+	env.fog_sky_affect = 0.0
 	sun.light_color = cfg["sun_color"]
 	sun.light_energy = float(cfg.get("sun_energy", 1.2))
 	sun.rotation_degrees = Vector3(float(cfg.get("sun_pitch", -44.0)), float(cfg.get("sun_yaw", 38.0)), 0.0)
@@ -421,7 +439,7 @@ func _rebuild_props(chunk: Node3D) -> void:
 	var cfg := _env_for_chunk(chunk)
 	chunk.set_meta("env", cfg)
 	var ground := chunk.get_meta("ground") as MeshInstance3D
-	ground.material_override = Mats.ground(String(cfg.get("ground", "concrete")), cfg.get("ground_tint", Color(1.25, 1.25, 1.25)))
+	ground.material_override = Mats.ground(String(cfg.get("ground", "concrete")), cfg.get("ground_tint", Color.WHITE))
 	var ground_box := ground.mesh as BoxMesh
 	if ground_box != null:
 		ground_box.size.x = float(cfg.get("ground_width", 150.0))
@@ -693,7 +711,7 @@ func _add_dunes(holder: Node3D, count: int, cfg: Dictionary) -> void:
 		var sc := _rng.randf_range(6.0, 16.0)
 		var basis := Basis().scaled(Vector3(sc, sc * 0.35, sc * 0.8))
 		t.append(Transform3D(basis, Vector3(x, -1.0, z)))
-	_multimesh(holder, mesh, Mats.ground(String(cfg.get("ground", "sand")), cfg.get("ground_tint", Color(1.25, 1.25, 1.25))), t)
+	_multimesh(holder, mesh, Mats.ground(String(cfg.get("ground", "sand")), cfg.get("ground_tint", Color.WHITE)), t)
 
 
 func _add_cacti(holder: Node3D, count: int, cfg: Dictionary) -> void:

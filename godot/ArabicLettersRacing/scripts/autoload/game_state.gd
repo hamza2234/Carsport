@@ -20,6 +20,7 @@ var score := 0
 var hearts := MAX_HEARTS
 var correct_count := 0
 var wrong_count := 0
+var _missed_current := false
 var streak := 0
 var best_streak := 0
 var speed := 0.0
@@ -44,6 +45,7 @@ func start_level(level: Dictionary) -> void:
 	hearts = MAX_HEARTS
 	correct_count = 0
 	wrong_count = 0
+	_missed_current = false
 	streak = 0
 	best_streak = 0
 	speed = float(level.get("base_speed", 14.0))
@@ -74,7 +76,8 @@ func register_correct(chosen_text: String, extra: int = 0) -> int:
 	best_streak = maxi(best_streak, streak)
 	var gained := 100 + int(round(speed)) + (streak - 1) * 20 + extra
 	score += gained
-	correct_count += 1
+	if not _missed_current:
+		correct_count += 1
 	score_changed.emit(score, streak)
 	question_answered.emit(true, current_question(), chosen_text)
 	return gained
@@ -82,6 +85,7 @@ func register_correct(chosen_text: String, extra: int = 0) -> int:
 
 func register_wrong(chosen_text: String) -> void:
 	streak = 0
+	_missed_current = true
 	wrong_count += 1
 	hearts = maxi(0, hearts - 1)
 	hearts_changed.emit(hearts)
@@ -90,6 +94,7 @@ func register_wrong(chosen_text: String) -> void:
 
 
 func advance_question() -> void:
+	_missed_current = false
 	question_index += 1
 
 

@@ -74,8 +74,8 @@ func show_summary(summary: Dictionary) -> void:
 	_title.text = "أحسنت يا %s!" % SaveGame.display_name() if completed else "انتهت المحاولات"
 	_title.add_theme_color_override("font_color", UiTheme.COL_ACCENT if completed else UiTheme.COL_RED)
 	_score.text = "%d نقطة" % int(summary.get("score", 0))
-	_details.text = "إجابات صحيحة: %d   •   خاطئة: %d   •   أفضل سلسلة: %d" % [
-		int(summary.get("correct", 0)), int(summary.get("wrong", 0)), int(summary.get("best_streak", 0))
+	_details.text = "صحيحة من أول محاولة: %d من %d   •   خاطئة: %d   •   أفضل سلسلة: %d" % [
+		int(summary.get("correct", 0)), int(summary.get("total", 0)), int(summary.get("wrong", 0)), int(summary.get("best_streak", 0))
 	]
 	var level_id := int(summary.get("level_id", 1))
 	var has_next := level_id < Content.levels.size()

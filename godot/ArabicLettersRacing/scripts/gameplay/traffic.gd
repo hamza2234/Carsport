@@ -4,15 +4,16 @@ extends Node3D
 ## the player. They cruise slower than the player so they get overtaken, and they
 ## pull aside when the player closes in, so the road feels alive without crashes.
 
-const COUNT := 18
+const COUNT := 12
 const SPAWN_AHEAD := 150.0
 const SPAWN_BEHIND := 34.0
 const DODGE_DISTANCE := 22.0
 const GATE_CLEARANCE := 26.0
 const DESPAWN_BEHIND := 34.0
 const LANE_WIDTH := 3.0
-const MODELS := ["sedan", "hatchback-sports", "suv", "taxi", "van", "truck", "delivery", "suv-luxury", "sedan-sports",
-	"police", "ambulance", "truck-flat", "race-future", "kart-ooli", "garbage-truck"]
+## Open source vehicles: CarConcept (Khronos, CC BY 4.0), Cesium ground vehicle
+## and milk truck (Apache 2.0). Painted per instance so the road stays varied.
+const MODELS := ["carconcept", "carconcept", "carconcept", "ground-vehicle", "milk-truck"]
 
 var car: CarController
 var active := false
@@ -69,21 +70,30 @@ func _build_pool() -> void:
 
 
 func _build_model(model_id: String) -> Node3D:
-	var packed := ModelKit.scene("cars", model_id)
+	var packed := ModelKit.scene("real", model_id)
 	if packed == null:
 		return null
 	var holder := Node3D.new()
 	var model: Node3D = packed.instantiate()
-	ModelKit.tune_materials(model)
-	model.scale = Vector3.ONE * 1.55
+	model.scale = Vector3.ONE * 0.94
 	model.rotation_degrees.y = 180.0
 	holder.add_child(model)
+	var tint := Color.from_hsv(_rng.randf(), _rng.randf_range(0.1, 0.7), _rng.randf_range(0.5, 0.95))
+	if model_id == "carconcept":
+		ModelKit.paint(model, "paint", tint)
+	var box := ModelKit.aabb_in(holder)
+	model.position.y = -box.position.y
 	var wheels: Array = []
 	for n in model.find_children("*", "Node3D", true, false):
 		var node := n as Node3D
-		if node.name.to_lower().begins_with("wheel"):
-			node.set_meta("base_rot", node.rotation)
-			wheels.append(node)
+		var lname := String(node.name).to_lower()
+		if not lname.begins_with("wheel"):
+			continue
+		var parent := node.get_parent() as Node3D
+		if parent != null and String(parent.name).to_lower().begins_with("wheel"):
+			continue
+		node.set_meta("base_rot", node.rotation)
+		wheels.append(node)
 	holder.set_meta("wheels", wheels)
 	return holder
 
