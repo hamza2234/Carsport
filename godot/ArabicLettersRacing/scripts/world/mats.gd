@@ -95,12 +95,12 @@ static func road() -> StandardMaterial3D:
 		})) as StandardMaterial3D
 
 
-static func ground(kind: String) -> StandardMaterial3D:
-	return _cached("ground:" + kind, func() -> StandardMaterial3D:
+static func ground(kind: String, tint: Color = Color(1.25, 1.25, 1.25)) -> StandardMaterial3D:
+	return _cached("ground:%s:%s" % [kind, tint.to_html()], func() -> StandardMaterial3D:
 		var t := tex(kind)
 		return _std({
 			"albedo_texture": t,
-			"albedo_color": Color(1.25, 1.25, 1.25),
+			"albedo_color": tint,
 			"uv1_scale": Vector3(18.0, 18.0, 1.0),
 			"roughness": 1.0,
 		})) as StandardMaterial3D
@@ -146,9 +146,9 @@ static func flat(color: Color, roughness: float = 0.8, metallic: float = 0.0) ->
 static func water() -> StandardMaterial3D:
 	return _cached("water", func() -> StandardMaterial3D:
 		return _std({
-			"albedo_color": Color(0.09, 0.44, 0.62, 1.0),
-			"roughness": 0.12,
-			"metallic": 0.55,
+			"albedo_color": Color(0.05, 0.33, 0.55, 1.0),
+			"roughness": 0.28,
+			"metallic": 0.12,
 		})) as StandardMaterial3D
 
 

@@ -67,9 +67,26 @@ plus a debug keystore configured in the editor settings (`~/.config/godot/editor
   `tools/gen_content.py` (9 m/s → 24 m/s, crawl 0.42 → 0.64). `ROW_SPACING` is 200 m.
 - `traffic.gd` must never place a car within `GATE_CLEARANCE` of a question row and dodges
   the player at `DODGE_DISTANCE`, otherwise cars hide the letters or get driven through.
-- Visuals use the CC0 Kenney GLB kits in `assets/models/{cars,city,nature,race}`; access
-  them only through `ModelKit` (`spawn`, `recolor`, `tune_materials`) so scaling and the
-  matte/foliage material overrides stay in one place. Do not re-introduce box-built cars.
+- Visuals use the CC0 Kenney GLB kits in `assets/models/`: `cars`, `city`, `nature`,
+  `race`, plus the open-world kits `commercial`, `suburban`, `industrial`, `roads` and
+  `water`. They come from the `shorepine/kenney` GitHub mirror (`3d/<kit>/<model>.glb`)
+  and keep Kenney's file names. Kits whose GLBs reference `Textures/colormap.png` need
+  that PNG next to them or Godot imports them as flat white — after adding a kit, delete
+  its `*.glb.import` and run `godot --headless --import` so the texture actually binds.
+  Access models only through `ModelKit` (`spawn`, `recolor`, `tint`, `tune_materials`,
+  `mesh_entry`, `pick`) so scaling and material overrides stay in one place. Do not
+  re-introduce box-built cars or cone-built trees.
+- The world is one continuous open world: `REGION_CYCLE` rotates through every
+  environment every `REGION_LEN` metres with a `REGION_BLEND` cross-fade of sky, fog and
+  sun (`_region_mix`), and each chunk picks its own region for ground and props
+  (`_env_for_chunk`). A level's `environment` is only the starting region.
+- Prop kinds are data driven through `props` in `ENVIRONMENTS`; every kind maps to a
+  ready-made kit in `_add_prop_group` (`building`, `warehouse`, `house`, `tree`, `pine`,
+  `palm`, `bush`, `rock`, `cliff`, `dune`, `cactus`, `sign`, `hill`, `mountain`, `grass`,
+  `flower`, `camp`, `boat`, `cone`). Grass and flowers go through `ModelKit.mesh_entry`
+  and a MultiMesh, everything else is an instanced GLB.
+- Night cities darken the commercial buildings with `building_tint`; keep that key when
+  adding an environment or the skyline washes out.
 - `ModelKit.tune_materials()` kills the `metallic = 1` Kenney exports on untextured
   materials; `ModelKit.recolor(node, "leaf"|"wood", color)` gives foliage a natural green.
 - Gate panels need their dark backing plate (`gate.gd`): the additive energy panel alone

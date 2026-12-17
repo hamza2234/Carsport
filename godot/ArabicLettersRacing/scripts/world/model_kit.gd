@@ -8,6 +8,11 @@ const DIRS := {
 	"city": "res://assets/models/city/",
 	"race": "res://assets/models/race/",
 	"nature": "res://assets/models/nature/",
+	"commercial": "res://assets/models/commercial/",
+	"suburban": "res://assets/models/suburban/",
+	"industrial": "res://assets/models/industrial/",
+	"roads": "res://assets/models/roads/",
+	"water": "res://assets/models/water/",
 }
 
 static var _cache: Dictionary = {}
@@ -101,3 +106,69 @@ static func height_of(node: Node3D) -> float:
 		box = b if first else box.merge(b)
 		first = false
 	return 0.0 if first else box.size.y
+
+## Returns the first mesh of a GLB with its per-surface materials tuned for our
+## lighting, plus the transform of the mesh node inside the scene. Used by the
+## world builder to feed static props into a MultiMesh instead of instancing
+## hundreds of nodes.
+static func mesh_entry(kind: String, id: String) -> Dictionary:
+	var key := "mesh:" + kind + "/" + id
+	if _cache.has(key):
+		return _cache[key]
+	var entry := {}
+	var packed := scene(kind, id)
+	if packed != null:
+		var inst: Node3D = packed.instantiate()
+		for c in inst.find_children("*", "MeshInstance3D", true, false):
+			var mi := c as MeshInstance3D
+			if mi == null or mi.mesh == null:
+				continue
+			var mesh: Mesh = mi.mesh.duplicate()
+			for i in mesh.get_surface_count():
+				var mat := mi.get_active_material(i)
+				if mat is BaseMaterial3D and (mat as BaseMaterial3D).albedo_texture == null:
+					var tuned := _matte(mat as BaseMaterial3D)
+					mesh.surface_set_material(i, tuned)
+			entry = {"mesh": mesh, "xform": mi.transform if mi != null else Transform3D.IDENTITY}
+		inst.free()
+	_cache[key] = entry
+	return entry
+
+
+static func _matte(bm: BaseMaterial3D) -> BaseMaterial3D:
+	if not _mat_cache.has(bm):
+		var copy: BaseMaterial3D = bm.duplicate()
+		copy.metallic = 0.0
+		copy.roughness = 0.88
+		_mat_cache[bm] = copy
+	return _mat_cache[bm]
+
+
+static func pick(ids: Array, rng: RandomNumberGenerator) -> String:
+	if ids.is_empty():
+		return ""
+	return String(ids[rng.randi_range(0, ids.size() - 1)])
+
+## Multiplies the albedo of textured materials so a whole kit reads warmer,
+## colder or darker without touching the shared Kenney colormap.
+static func tint(node: Node3D, color: Color) -> void:
+	if node == null:
+		return
+	var key := "tint:" + color.to_html()
+	for c in node.find_children("*", "MeshInstance3D", true, false):
+		var mi := c as MeshInstance3D
+		if mi.mesh == null:
+			continue
+		for i in mi.mesh.get_surface_count():
+			var mat := mi.get_active_material(i)
+			if not (mat is BaseMaterial3D):
+				continue
+			var bm := mat as BaseMaterial3D
+			if bm.albedo_texture == null:
+				continue
+			var ck := key + ":" + str(bm.get_instance_id())
+			if not _mat_cache.has(ck):
+				var copy: BaseMaterial3D = bm.duplicate()
+				copy.albedo_color = color
+				_mat_cache[ck] = copy
+			mi.set_surface_override_material(i, _mat_cache[ck])

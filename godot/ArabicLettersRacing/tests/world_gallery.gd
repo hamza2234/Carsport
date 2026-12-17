@@ -25,6 +25,19 @@ func _ready() -> void:
 		main.camera.snap()
 		await get_tree().create_timer(0.7).timeout
 		await _shot("g_" + env_id)
+	# open world: the road cycles through regions as the car advances
+	main.world.apply_environment("city")
+	var dist := 0.0
+	while dist < 2800.0:
+		dist += 20.0
+		main.car.global_position.z = -dist
+		main.world.update_for_car(-dist)
+		if int(dist) % 900 == 0:
+			main.camera.snap()
+			await get_tree().create_timer(0.4).timeout
+			await _shot("g_region_%d" % int(dist))
+	main.car.global_position.z = 0.0
+	main.world.reset_chunks()
 	main.world.apply_environment("city")
 	main.camera.snap()
 	main.race.start_level(GameState.current_level)

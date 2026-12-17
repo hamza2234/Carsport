@@ -12,6 +12,33 @@ const CITY_BUILDINGS := ["building-a", "building-b", "building-c", "building-d",
 	"building-m", "building-n", "building-skyscraper-a", "building-skyscraper-b",
 	"building-skyscraper-c", "building-skyscraper-d", "building-skyscraper-e"]
 
+const TREE_VARIANTS := ["tree_default", "tree_default_dark", "tree_detailed", "tree_fat", "tree_oak",
+	"tree_simple", "tree_small", "tree_tall", "tree_thin", "tree_cone", "tree_blocks"]
+const PINE_VARIANTS := ["tree_pineDefaultA", "tree_pineDefaultB", "tree_pineRoundA", "tree_pineRoundC",
+	"tree_pineTallA", "tree_pineTallB", "tree_pineSmallA"]
+const PALM_VARIANTS := ["tree_palm", "tree_palmTall", "tree_palmShort"]
+const BUSH_VARIANTS := ["plant_bush", "plant_bushDetailed", "plant_bushLarge", "plant_bushSmall"]
+const ROCK_VARIANTS := ["rock_largeA", "rock_largeB", "rock_largeC", "rock_largeD", "rock_smallA",
+	"rock_smallB", "rock_smallC", "rock_tallA", "rock_tallB", "stone_largeA", "stone_smallA"]
+const CLIFF_VARIANTS := ["cliff_large_rock", "cliff_rock"]
+const COMMERCIAL_BUILDINGS := ["building-a", "building-b", "building-c", "building-d", "building-e",
+	"building-f", "building-g", "building-h", "building-i", "building-j", "building-k", "building-l",
+	"building-m", "building-n", "building-skyscraper-a", "building-skyscraper-b", "building-skyscraper-c",
+	"building-skyscraper-d", "building-skyscraper-e", "low-detail-building-a", "low-detail-building-c",
+	"low-detail-building-e", "low-detail-building-g", "low-detail-building-i", "low-detail-building-k",
+	"low-detail-building-m"]
+const HOUSE_BUILDINGS := ["building-type-a", "building-type-b", "building-type-c", "building-type-d",
+	"building-type-e", "building-type-f", "building-type-g", "building-type-h", "building-type-i",
+	"building-type-j", "building-type-k", "building-type-l", "building-type-m", "building-type-n",
+	"building-type-o", "building-type-p"]
+const WAREHOUSE_BUILDINGS := ["building-a", "building-c", "building-e", "building-g", "building-i",
+	"building-k", "building-m", "building-o", "building-q", "building-s"]
+const BOAT_MODELS := ["boat-speed-a", "boat-speed-b", "boat-speed-c", "boat-sail-a", "boat-row-small", "boat-house-a"]
+
+const REGION_LEN := 900.0
+const REGION_BLEND := 140.0
+const REGION_CYCLE := ["city", "forest", "desert", "island", "mountains", "city_night", "snow", "highway"]
+
 const ENVIRONMENTS := {
 "city": {
 "sky_top": Color(0.11, 0.33, 0.66),
@@ -25,7 +52,9 @@ const ENVIRONMENTS := {
 "sun_yaw": 38.0,
 "ambient": 0.78,
 "exposure": 1.02,
-"props": {"building": 11, "lamp": 5, "tree": 5, "sign": 2, "hill": 2},
+"props": {"building": 10, "lamp": 6, "tree": 7, "sign": 2, "hill": 2, "grass": 12, "flower": 4},
+"buildings": "commercial",
+"building_tint": Color(0.99, 0.99, 1.0),
 "building_colors": [Color(0.72, 0.77, 0.85), Color(0.86, 0.79, 0.7), Color(0.66, 0.72, 0.8), Color(0.8, 0.83, 0.88)],
 "emissive_buildings": false,
 "leaf": Color(0.16, 0.4, 0.19),
@@ -36,6 +65,7 @@ const ENVIRONMENTS := {
 "sky_top": Color(0.16, 0.44, 0.78),
 "sky_horizon": Color(0.93, 0.8, 0.6),
 "ground": "sand",
+"ground_tint": Color(1.04, 0.97, 0.84),
 "fog": Color(0.9, 0.79, 0.62),
 "fog_density": 0.0032,
 "sun_color": Color(1.0, 0.9, 0.7),
@@ -44,7 +74,7 @@ const ENVIRONMENTS := {
 "sun_yaw": -55.0,
 "ambient": 0.8,
 "exposure": 1.0,
-"props": {"dune": 7, "rock": 6, "cactus": 5, "palm": 2, "hill": 3},
+"props": {"house": 4, "dune": 6, "rock": 7, "cactus": 5, "palm": 3, "hill": 3, "camp": 1},
 "building_colors": [Color(0.85, 0.72, 0.5)],
 "emissive_buildings": false,
 "leaf": Color(0.24, 0.42, 0.22),
@@ -63,7 +93,7 @@ const ENVIRONMENTS := {
 "sun_yaw": 15.0,
 "ambient": 0.74,
 "exposure": 1.0,
-"props": {"tree": 16, "bush": 9, "rock": 4, "lamp": 2, "hill": 3},
+"props": {"tree": 13, "pine": 4, "bush": 8, "rock": 4, "lamp": 2, "hill": 3, "camp": 1, "grass": 14, "flower": 6},
 "building_colors": [Color(0.4, 0.5, 0.42)],
 "emissive_buildings": false,
 "leaf": Color(0.14, 0.36, 0.16),
@@ -82,7 +112,7 @@ const ENVIRONMENTS := {
 "sun_yaw": -30.0,
 "ambient": 0.78,
 "exposure": 1.0,
-"props": {"lamp": 7, "sign": 3, "tree": 6, "building": 4, "hill": 2},
+"props": {"lamp": 8, "sign": 4, "tree": 6, "warehouse": 5, "hill": 2, "cone": 3},
 "building_colors": [Color(0.5, 0.54, 0.62), Color(0.66, 0.6, 0.54)],
 "emissive_buildings": false,
 "leaf": Color(0.18, 0.4, 0.2),
@@ -90,18 +120,20 @@ const ENVIRONMENTS := {
 "curb": Color(0.58, 0.6, 0.64),
 },
 "city_night": {
-"sky_top": Color(0.04, 0.06, 0.16),
-"sky_horizon": Color(0.12, 0.16, 0.34),
+"sky_top": Color(0.03, 0.05, 0.13),
+"sky_horizon": Color(0.15, 0.19, 0.38),
 "ground": "concrete",
-"fog": Color(0.09, 0.12, 0.26),
-"fog_density": 0.006,
-"sun_color": Color(0.55, 0.66, 1.0),
-"sun_energy": 0.72,
+"fog": Color(0.10, 0.14, 0.30),
+"fog_density": 0.0042,
+"sun_color": Color(0.62, 0.74, 1.0),
+"sun_energy": 1.05,
 "sun_pitch": -50.0,
 "sun_yaw": 40.0,
-"ambient": 0.95,
-"exposure": 1.18,
-"props": {"building": 13, "lamp": 9, "sign": 2, "hill": 2},
+"ambient": 0.70,
+"exposure": 1.30,
+"props": {"building": 12, "lamp": 10, "sign": 2, "hill": 2, "grass": 8},
+"buildings": "commercial",
+"building_tint": Color(0.30, 0.36, 0.60),
 "building_colors": [Color(0.18, 0.21, 0.32), Color(0.26, 0.24, 0.32), Color(0.14, 0.18, 0.3)],
 "emissive_buildings": true,
 "leaf": Color(0.1, 0.24, 0.14),
@@ -120,7 +152,7 @@ const ENVIRONMENTS := {
 "sun_yaw": 62.0,
 "ambient": 0.86,
 "exposure": 0.96,
-"props": {"tree": 14, "rock": 6, "bush": 5, "lamp": 3, "hill": 3},
+"props": {"pine": 12, "tree": 4, "rock": 6, "bush": 4, "lamp": 3, "hill": 3},
 "building_colors": [Color(0.7, 0.74, 0.8)],
 "emissive_buildings": false,
 "leaf": Color(0.86, 0.9, 0.95),
@@ -132,6 +164,7 @@ const ENVIRONMENTS := {
 "sky_top": Color(0.07, 0.42, 0.72),
 "sky_horizon": Color(0.62, 0.87, 0.95),
 "ground": "sand",
+"ground_tint": Color(1.0, 0.94, 0.82),
 "fog": Color(0.68, 0.87, 0.93),
 "fog_density": 0.0028,
 "sun_color": Color(1.0, 0.97, 0.86),
@@ -140,7 +173,7 @@ const ENVIRONMENTS := {
 "sun_yaw": 24.0,
 "ambient": 0.86,
 "exposure": 1.0,
-"props": {"palm": 14, "rock": 4, "bush": 6, "hill": 2},
+"props": {"palm": 12, "rock": 4, "bush": 6, "hill": 2, "boat": 3, "grass": 8},
 "ground_width": 34.0,
 "ground_y": -0.22,
 "building_colors": [Color(0.9, 0.85, 0.7)],
@@ -162,7 +195,7 @@ const ENVIRONMENTS := {
 "sun_yaw": -70.0,
 "ambient": 0.9,
 "exposure": 0.95,
-"props": {"rock": 10, "pine": 10, "hill": 6, "bush": 3},
+"props": {"pine": 12, "rock": 8, "cliff": 4, "hill": 6, "bush": 3},
 "building_colors": [Color(0.6, 0.66, 0.74)],
 "emissive_buildings": false,
 "leaf": Color(0.9, 0.93, 0.98),
@@ -176,6 +209,8 @@ const ENVIRONMENTS := {
 var chunks: Array[Node3D] = []
 var env_id: String = "city"
 var env_config: Dictionary = {}
+var region_ring: Array = []
+var open_world := true
 var world_environment: WorldEnvironment
 var sun: DirectionalLight3D
 var _rng := RandomNumberGenerator.new()
@@ -233,24 +268,76 @@ func _build_environment_nodes() -> void:
 
 func apply_environment(id: String) -> void:
 	env_id = id if ENVIRONMENTS.has(id) else "city"
+	region_ring = _build_ring(env_id)
 	env_config = ENVIRONMENTS[env_id]
-	var env := world_environment.environment
-	var sky_mat: ProceduralSkyMaterial = env.sky.sky_material
-	sky_mat.sky_top_color = env_config["sky_top"]
-	sky_mat.sky_horizon_color = env_config["sky_horizon"]
-	sky_mat.ground_horizon_color = env_config["sky_horizon"]
-	sky_mat.ground_bottom_color = env_config["sky_top"].darkened(0.35)
-	sky_mat.sun_angle_max = 12.0
-	sky_mat.sun_curve = 0.12
-	env.ambient_light_energy = env_config["ambient"]
-	env.tonemap_exposure = float(env_config.get("exposure", 0.82))
-	env.fog_light_color = env_config["fog"]
-	env.fog_density = env_config["fog_density"]
-	sun.light_color = env_config["sun_color"]
-	sun.light_energy = env_config["sun_energy"]
-	sun.rotation_degrees = Vector3(env_config["sun_pitch"], env_config["sun_yaw"], 0.0)
+	_apply_env_values(env_config)
 	for chunk in chunks:
 		_rebuild_props(chunk)
+
+
+func _build_ring(start: String) -> Array:
+	var ring: Array = [start]
+	for id in REGION_CYCLE:
+		if id != start and ENVIRONMENTS.has(id):
+			ring.append(id)
+	return ring
+
+
+func _region_index_at(distance: float) -> int:
+	if region_ring.is_empty():
+		return 0
+	return int(maxf(distance, 0.0) / REGION_LEN) % region_ring.size()
+
+
+func _region_id_at(distance: float) -> String:
+	return String(region_ring[_region_index_at(distance)])
+
+
+## Sky, fog and sun for the region under the car, cross-fading into the next
+## region so the open world changes scenery without a visible seam.
+func _region_mix(distance: float) -> Dictionary:
+	if not open_world or region_ring.size() < 2:
+		return ENVIRONMENTS[env_id]
+	var idx := _region_index_at(distance)
+	var nxt := (idx + 1) % region_ring.size()
+	var local := fmod(maxf(distance, 0.0), REGION_LEN)
+	var t := clampf((local - (REGION_LEN - REGION_BLEND)) / REGION_BLEND, 0.0, 1.0)
+	var a: Dictionary = ENVIRONMENTS[String(region_ring[idx])]
+	if t <= 0.0:
+		return a
+	return _blend_env(a, ENVIRONMENTS[String(region_ring[nxt])], t)
+
+
+func _blend_env(a: Dictionary, b: Dictionary, t: float) -> Dictionary:
+	var out := a.duplicate(true)
+	for k in ["sky_top", "sky_horizon", "fog", "sun_color", "leaf", "hill", "curb"]:
+		if a.has(k) and b.has(k):
+			out[k] = (a[k] as Color).lerp(b[k] as Color, t)
+	for k in ["fog_density", "sun_energy", "ambient", "exposure", "sun_pitch", "sun_yaw"]:
+		if a.has(k) and b.has(k):
+			out[k] = lerpf(float(a[k]), float(b[k]), t)
+	var dom: Dictionary = b if t >= 0.5 else a
+	for k in ["ground", "props", "buildings", "emissive_buildings", "building_colors", "pine", "water", "ground_width", "ground_y"]:
+		out[k] = dom.get(k, a.get(k))
+	return out
+
+
+func _apply_env_values(cfg: Dictionary) -> void:
+	var env := world_environment.environment
+	var sky_mat: ProceduralSkyMaterial = env.sky.sky_material
+	sky_mat.sky_top_color = cfg["sky_top"]
+	sky_mat.sky_horizon_color = cfg["sky_horizon"]
+	sky_mat.ground_horizon_color = cfg["sky_horizon"]
+	sky_mat.ground_bottom_color = (cfg["sky_top"] as Color).darkened(0.35)
+	sky_mat.sun_angle_max = 12.0
+	sky_mat.sun_curve = 0.12
+	env.ambient_light_energy = float(cfg.get("ambient", 0.78))
+	env.tonemap_exposure = float(cfg.get("exposure", 0.82))
+	env.fog_light_color = cfg["fog"]
+	env.fog_density = float(cfg.get("fog_density", 0.0022))
+	sun.light_color = cfg["sun_color"]
+	sun.light_energy = float(cfg.get("sun_energy", 1.2))
+	sun.rotation_degrees = Vector3(float(cfg.get("sun_pitch", -44.0)), float(cfg.get("sun_yaw", 38.0)), 0.0)
 
 
 # ------------------------------------------------------------------ chunks
@@ -324,29 +411,40 @@ func _build_chunk(index: int) -> Node3D:
 	return chunk
 
 
+func _env_for_chunk(chunk: Node3D) -> Dictionary:
+	if not open_world or region_ring.is_empty():
+		return env_config
+	return ENVIRONMENTS[_region_id_at(-chunk.position.z)]
+
+
 func _rebuild_props(chunk: Node3D) -> void:
+	var cfg := _env_for_chunk(chunk)
+	chunk.set_meta("env", cfg)
 	var ground := chunk.get_meta("ground") as MeshInstance3D
-	ground.material_override = Mats.ground(String(env_config.get("ground", "concrete")))
+	ground.material_override = Mats.ground(String(cfg.get("ground", "concrete")), cfg.get("ground_tint", Color(1.25, 1.25, 1.25)))
 	var ground_box := ground.mesh as BoxMesh
 	if ground_box != null:
-		ground_box.size.x = float(env_config.get("ground_width", 150.0))
-	ground.position.y = float(env_config.get("ground_y", -0.55))
+		ground_box.size.x = float(cfg.get("ground_width", 150.0))
+	ground.position.y = float(cfg.get("ground_y", -0.55))
+	var curb := chunk.get_meta("curb_mmi", null) as MultiMeshInstance3D
+	if curb != null:
+		curb.material_override = Mats.flat(cfg.get("curb", Color(0.62, 0.63, 0.66)), 0.85)
 	var holder := chunk.get_meta("props") as Node3D
 	for child in holder.get_children():
-		child.queue_free()
 		holder.remove_child(child)
+		child.queue_free()
 
 	var water := chunk.get_node_or_null("Water") as MeshInstance3D
 	if water != null:
-		water.visible = bool(env_config.get("water", false))
+		water.visible = bool(cfg.get("water", false))
 		water.material_override = Mats.water()
 
-	var props: Dictionary = env_config.get("props", {})
+	var props: Dictionary = cfg.get("props", {})
 	for kind in props:
 		var count := int(props[kind])
 		if count <= 0:
 			continue
-		_add_prop_group(holder, String(kind), count)
+		_add_prop_group(holder, String(kind), count, cfg)
 
 
 func _add_road_marks(chunk: Node3D) -> void:
@@ -371,7 +469,7 @@ func _add_curbs(chunk: Node3D) -> void:
 	chunk.set_meta("curb_mmi", mmi)
 
 
-func _add_hills(holder: Node3D, count: int) -> void:
+func _add_hills(holder: Node3D, count: int, cfg: Dictionary) -> void:
 	var mesh := CylinderMesh.new()
 	mesh.top_radius = 0.0
 	mesh.bottom_radius = 1.0
@@ -382,82 +480,282 @@ func _add_hills(holder: Node3D, count: int) -> void:
 	for i in count:
 		var x := _side_x(70.0, 150.0)
 		var z := -_rng.randf_range(0.0, CHUNK_LEN * 1.4)
-		var s := _rng.randf_range(40.0, 95.0)
-		var basis := Basis(Vector3.UP, _rng.randf_range(0.0, TAU)).scaled(Vector3(s * 0.9, s * 0.55, s * 0.9))
+		var sc := _rng.randf_range(40.0, 95.0)
+		var basis := Basis(Vector3.UP, _rng.randf_range(0.0, TAU)).scaled(Vector3(sc * 0.9, sc * 0.55, sc * 0.9))
 		t.append(Transform3D(basis, Vector3(x, -2.0, z)))
-	_multimesh(holder, mesh, Mats.flat(env_config.get("hill", Color(0.4, 0.45, 0.5)), 0.98), t)
+	_multimesh(holder, mesh, Mats.flat(cfg.get("hill", Color(0.4, 0.45, 0.5)), 0.98), t)
 
 
-func _add_prop_group(holder: Node3D, kind: String, count: int) -> void:
+func _add_prop_group(holder: Node3D, kind: String, count: int, cfg: Dictionary) -> void:
 	match kind:
 		"building":
-			_add_buildings(holder, count)
+			_add_buildings(holder, count, cfg)
+		"warehouse":
+			_add_warehouses(holder, count, cfg)
+		"house":
+			_add_houses(holder, count, cfg)
 		"lamp":
-			_add_lamps(holder, count)
+			_add_lamps(holder, count, cfg)
 		"tree":
-			_add_trees(holder, count)
-		"bush":
-			_add_bushes(holder, count)
-		"rock":
-			_add_rocks(holder, count)
-		"dune":
-			_add_dunes(holder, count)
-		"cactus":
-			_add_cacti(holder, count)
-		"palm":
-			_add_palms(holder, count)
-		"sign":
-			_add_signs(holder, count)
-		"hill":
-			_add_hills(holder, count)
+			_add_trees(holder, count, cfg)
 		"pine":
-			_add_pines(holder, count)
+			_add_pines(holder, count, cfg)
+		"palm":
+			_add_palms(holder, count, cfg)
+		"bush":
+			_add_bushes(holder, count, cfg)
+		"rock":
+			_add_rocks(holder, count, cfg)
+		"cliff":
+			_add_cliffs(holder, count, cfg)
+		"dune":
+			_add_dunes(holder, count, cfg)
+		"cactus":
+			_add_cacti(holder, count, cfg)
+		"sign":
+			_add_signs(holder, count, cfg)
+		"hill":
+			_add_hills(holder, count, cfg)
 		"mountain":
-			_add_mountains(holder, count)
+			_add_mountains(holder, count, cfg)
+		"grass":
+			_add_grass(holder, count, cfg)
+		"flower":
+			_add_flowers(holder, count, cfg)
+		"camp":
+			_add_camp(holder, count, cfg)
+		"boat":
+			_add_boats(holder, count, cfg)
+		"cone":
+			_add_cones(holder, count, cfg)
 
 
-func _add_pines(holder: Node3D, count: int) -> void:
-	var cone := CylinderMesh.new()
-	cone.top_radius = 0.0
-	cone.bottom_radius = 1.0
-	cone.height = 1.0
-	cone.radial_segments = 7
-	cone.rings = 2
-	var trunks: Array = []
-	var crowns: Array = []
-	var caps: Array = []
-	var leaf: Color = env_config.get("leaf", Color(0.16, 0.4, 0.2))
+func _add_buildings(holder: Node3D, count: int, cfg: Dictionary) -> void:
+	var ids: Array = COMMERCIAL_BUILDINGS
+	if String(cfg.get("buildings", "commercial")) == "suburban":
+		ids = HOUSE_BUILDINGS
+	var tint: Color = cfg.get("building_tint", Color.WHITE)
 	for i in count:
-		var x := _side_x(9.0, 46.0)
-		var z := -_rng.randf_range(0.0, CHUNK_LEN * 1.3)
-		var h := _rng.randf_range(6.0, 13.0)
-		var w := h * _rng.randf_range(0.24, 0.34)
-		trunks.append(Transform3D(Basis().scaled(Vector3(0.32, h * 0.35, 0.32)), Vector3(x, h * 0.16, z)))
-		crowns.append(Transform3D(Basis().scaled(Vector3(w, h * 0.72, w)), Vector3(x, h * 0.52, z)))
-		caps.append(Transform3D(Basis().scaled(Vector3(w * 0.52, h * 0.3, w * 0.52)), Vector3(x, h * 0.82, z)))
-	_multimesh(holder, cone, Mats.flat(leaf.darkened(0.35), 0.85), trunks)
-	_multimesh(holder, cone, Mats.flat(leaf, 0.8), crowns)
-	_multimesh(holder, cone, Mats.flat(Color(0.95, 0.97, 1.0), 0.7), caps)
+		var id := ModelKit.pick(ids, _rng)
+		var x := _side_x(32.0, 96.0)
+		var z := -_rng.randf_range(0.0, CHUNK_LEN)
+		var h := _rng.randf_range(12.0, 44.0)
+		var yaw := _rng.randf_range(-14.0, 14.0) + (180.0 if x > 0.0 else 0.0)
+		var node := ModelKit.spawn(holder, "commercial", id, Vector3(x, -0.45, z), yaw, h)
+		ModelKit.tint(node, tint)
+		_no_shadow(node)
 
 
-func _add_mountains(holder: Node3D, count: int) -> void:
-	var mesh := CylinderMesh.new()
-	mesh.top_radius = 0.0
-	mesh.bottom_radius = 1.0
-	mesh.height = 1.0
-	mesh.radial_segments = 6
-	mesh.rings = 1
-	var rock: Array = []
-	var caps: Array = []
+func _add_warehouses(holder: Node3D, count: int, cfg: Dictionary) -> void:
 	for i in count:
-		var x := _side_x(80.0, 210.0)
+		var id := ModelKit.pick(WAREHOUSE_BUILDINGS, _rng)
+		var x := _side_x(24.0, 70.0)
+		var z := -_rng.randf_range(0.0, CHUNK_LEN)
+		var h := _rng.randf_range(8.0, 18.0)
+		var yaw := _rng.randf_range(-10.0, 10.0) + (180.0 if x > 0.0 else 0.0)
+		var node := ModelKit.spawn(holder, "industrial", id, Vector3(x, -0.45, z), yaw, h)
+		ModelKit.tint(node, cfg.get("building_tint", Color.WHITE))
+		_no_shadow(node)
+
+
+func _add_houses(holder: Node3D, count: int, cfg: Dictionary) -> void:
+	for i in count:
+		var id := ModelKit.pick(HOUSE_BUILDINGS, _rng)
+		var x := _side_x(20.0, 60.0)
+		var z := -_rng.randf_range(0.0, CHUNK_LEN)
+		var h := _rng.randf_range(5.0, 9.5)
+		var yaw := _rng.randf_range(-18.0, 18.0) + (180.0 if x > 0.0 else 0.0)
+		var node := ModelKit.spawn(holder, "suburban", id, Vector3(x, -0.45, z), yaw, h)
+		ModelKit.tint(node, cfg.get("building_tint", Color.WHITE))
+		_no_shadow(node)
+
+
+func _add_lamps(holder: Node3D, count: int, cfg: Dictionary) -> void:
+	var glow := BoxMesh.new()
+	glow.size = Vector3(0.66, 0.16, 0.32)
+	var glow_t: Array = []
+	for i in count:
+		var x := _side_x(6.4, 7.2)
+		var z := -_rng.randf_range(0.0, CHUNK_LEN)
+		var yaw := -90.0 if x > 0.0 else 90.0
+		_no_shadow(ModelKit.spawn(holder, "roads", "light-square", Vector3(x, -0.05, z), yaw, 6.6))
+		var dir := -1.0 if x > 0.0 else 1.0
+		glow_t.append(Transform3D(Basis(), Vector3(x + dir * 0.62, 6.28, z)))
+	_multimesh(holder, glow, Mats.emissive(Color(1.0, 0.92, 0.7), 1.6), glow_t)
+
+
+func _add_signs(holder: Node3D, count: int, cfg: Dictionary) -> void:
+	for i in count:
+		var x := _side_x(7.2, 8.4)
+		var z := -_rng.randf_range(0.0, CHUNK_LEN)
+		_no_shadow(ModelKit.spawn(holder, "roads", "sign-highway", Vector3(x, -0.05, z), 0.0, 3.4))
+
+
+func _add_cones(holder: Node3D, count: int, cfg: Dictionary) -> void:
+	for i in count:
+		var x := _side_x(5.4, 6.6)
+		var z := -_rng.randf_range(0.0, CHUNK_LEN)
+		if _rng.randf() < 0.6:
+			_no_shadow(ModelKit.spawn(holder, "roads", "construction-cone", Vector3(x, -0.05, z), 0.0, 0.9))
+		else:
+			_no_shadow(ModelKit.spawn(holder, "roads", "construction-barrier", Vector3(x, -0.05, z), 90.0, 1.1))
+
+
+func _add_trees(holder: Node3D, count: int, cfg: Dictionary) -> void:
+	var leaf: Color = cfg.get("leaf", Color(0.2, 0.45, 0.2))
+	for i in count:
+		var id := ModelKit.pick(TREE_VARIANTS, _rng)
+		var x := _side_x(7.6, 44.0)
+		var z := -_rng.randf_range(0.0, CHUNK_LEN)
+		var h := _rng.randf_range(5.0, 11.0)
+		var tree := ModelKit.spawn(holder, "nature", id, Vector3(x, -0.1, z), _rng.randf_range(0.0, 360.0), h)
+		if tree == null:
+			continue
+		ModelKit.recolor(tree, "leaf", leaf)
+		ModelKit.recolor(tree, "wood", Color(0.34, 0.22, 0.13))
+
+
+func _add_pines(holder: Node3D, count: int, cfg: Dictionary) -> void:
+	var leaf: Color = (cfg.get("leaf", Color(0.16, 0.4, 0.2)) as Color).darkened(0.12)
+	for i in count:
+		var id := ModelKit.pick(PINE_VARIANTS, _rng)
+		var x := _side_x(9.0, 52.0)
+		var z := -_rng.randf_range(0.0, CHUNK_LEN)
+		var h := _rng.randf_range(7.0, 14.5)
+		var tree := ModelKit.spawn(holder, "nature", id, Vector3(x, -0.1, z), _rng.randf_range(0.0, 360.0), h)
+		if tree == null:
+			continue
+		ModelKit.recolor(tree, "leaf", leaf)
+		ModelKit.recolor(tree, "wood", Color(0.3, 0.2, 0.12))
+
+
+func _add_palms(holder: Node3D, count: int, cfg: Dictionary) -> void:
+	for i in count:
+		var id := ModelKit.pick(PALM_VARIANTS, _rng)
+		var x := _side_x(8.4, 30.0)
+		var z := -_rng.randf_range(0.0, CHUNK_LEN)
+		var h := _rng.randf_range(6.0, 11.5)
+		var tree := ModelKit.spawn(holder, "nature", id, Vector3(x, -0.1, z), _rng.randf_range(0.0, 360.0), h)
+		if tree == null:
+			continue
+		ModelKit.recolor(tree, "leaf", Color(0.2, 0.52, 0.24))
+		ModelKit.recolor(tree, "wood", Color(0.45, 0.34, 0.2))
+
+
+func _add_bushes(holder: Node3D, count: int, cfg: Dictionary) -> void:
+	var leaf: Color = cfg.get("leaf", Color(0.25, 0.5, 0.25))
+	for i in count:
+		var id := ModelKit.pick(BUSH_VARIANTS, _rng)
+		var x := _side_x(6.2, 24.0)
+		var z := -_rng.randf_range(0.0, CHUNK_LEN)
+		var h := _rng.randf_range(0.6, 1.8)
+		var bush := ModelKit.spawn(holder, "nature", id, Vector3(x, -0.05, z), _rng.randf_range(0.0, 360.0), h)
+		ModelKit.recolor(bush, "leaf", leaf)
+
+
+func _add_rocks(holder: Node3D, count: int, cfg: Dictionary) -> void:
+	for i in count:
+		var id := ModelKit.pick(ROCK_VARIANTS, _rng)
+		var x := _side_x(8.5, 36.0)
+		var z := -_rng.randf_range(0.0, CHUNK_LEN)
+		var h := _rng.randf_range(0.8, 3.4)
+		ModelKit.spawn(holder, "nature", id, Vector3(x, -0.15, z), _rng.randf_range(0.0, 360.0), h)
+
+
+func _add_cliffs(holder: Node3D, count: int, cfg: Dictionary) -> void:
+	for i in count:
+		var id := ModelKit.pick(CLIFF_VARIANTS, _rng)
+		var x := _side_x(46.0, 120.0)
+		var z := -_rng.randf_range(0.0, CHUNK_LEN * 1.2)
+		var h := _rng.randf_range(9.0, 26.0)
+		_no_shadow(ModelKit.spawn(holder, "nature", id, Vector3(x, -2.0, z), _rng.randf_range(0.0, 360.0), h))
+
+
+func _add_mountains(holder: Node3D, count: int, cfg: Dictionary) -> void:
+	for i in count:
+		var id := ModelKit.pick(CLIFF_VARIANTS, _rng)
+		var x := _side_x(95.0, 240.0)
 		var z := -_rng.randf_range(0.0, CHUNK_LEN * 1.6)
-		var sc := _rng.randf_range(70.0, 160.0)
-		var spin := Basis(Vector3.UP, _rng.randf_range(0.0, TAU))
-		rock.append(Transform3D(spin.scaled(Vector3(sc * 0.8, sc * 0.85, sc * 0.8)), Vector3(x, -6.0, z)))
-		caps.append(Transform3D(spin.scaled(Vector3(sc * 0.34, sc * 0.3, sc * 0.34)), Vector3(x, sc * 0.6, z)))
-	_multimesh(holder, mesh, Mats.flat(Color(0.52, 0.56, 0.63), 0.95), rock)
-	_multimesh(holder, mesh, Mats.flat(Color(0.97, 0.98, 1.0), 0.75), caps)
+		var h := _rng.randf_range(45.0, 95.0)
+		_no_shadow(ModelKit.spawn(holder, "nature", id, Vector3(x, -6.0, z), _rng.randf_range(0.0, 360.0), h))
+
+
+func _add_dunes(holder: Node3D, count: int, cfg: Dictionary) -> void:
+	var mesh := SphereMesh.new()
+	mesh.radius = 1.0
+	mesh.height = 1.0
+	mesh.radial_segments = 12
+	mesh.rings = 6
+	var t: Array = []
+	for i in count:
+		var x := _side_x(18.0, 70.0)
+		var z := -_rng.randf_range(0.0, CHUNK_LEN)
+		var sc := _rng.randf_range(6.0, 16.0)
+		var basis := Basis().scaled(Vector3(sc, sc * 0.35, sc * 0.8))
+		t.append(Transform3D(basis, Vector3(x, -1.0, z)))
+	_multimesh(holder, mesh, Mats.ground(String(cfg.get("ground", "sand")), cfg.get("ground_tint", Color(1.25, 1.25, 1.25))), t)
+
+
+func _add_cacti(holder: Node3D, count: int, cfg: Dictionary) -> void:
+	for i in count:
+		var id := "cactus_tall" if _rng.randf() < 0.5 else "cactus_short"
+		var x := _side_x(9.0, 30.0)
+		var z := -_rng.randf_range(0.0, CHUNK_LEN)
+		var h := _rng.randf_range(1.8, 3.6)
+		var cac := ModelKit.spawn(holder, "nature", id, Vector3(x, -0.1, z), _rng.randf_range(0.0, 360.0), h)
+		ModelKit.recolor(cac, "leaf", Color(0.18, 0.55, 0.24))
+
+
+func _add_grass(holder: Node3D, count: int, cfg: Dictionary) -> void:
+	var entry := ModelKit.mesh_entry("nature", "grass")
+	var mesh: Mesh = entry.get("mesh")
+	if mesh == null:
+		return
+	var xf: Transform3D = entry.get("xform", Transform3D.IDENTITY)
+	var t: Array = []
+	for i in count:
+		var x := _side_x(5.2, 30.0)
+		var z := -_rng.randf_range(0.0, CHUNK_LEN)
+		var sc := _rng.randf_range(0.8, 1.8)
+		var basis := Basis(Vector3.UP, _rng.randf_range(0.0, TAU)).scaled(Vector3(sc, sc, sc))
+		t.append(Transform3D(basis, Vector3(x, -0.1, z)) * xf)
+	_multimesh(holder, mesh, null, t)
+
+
+func _add_flowers(holder: Node3D, count: int, cfg: Dictionary) -> void:
+	var ids := ["flower_redA", "flower_purpleA", "flower_yellowA"]
+	var per := maxi(count / ids.size(), 1)
+	for id in ids:
+		var entry := ModelKit.mesh_entry("nature", String(id))
+		var mesh: Mesh = entry.get("mesh")
+		if mesh == null:
+			continue
+		var xf: Transform3D = entry.get("xform", Transform3D.IDENTITY)
+		var t: Array = []
+		for i in per:
+			var x := _side_x(5.0, 20.0)
+			var z := -_rng.randf_range(0.0, CHUNK_LEN)
+			var sc := _rng.randf_range(0.9, 1.7)
+			var basis := Basis(Vector3.UP, _rng.randf_range(0.0, TAU)).scaled(Vector3(sc, sc, sc))
+			t.append(Transform3D(basis, Vector3(x, -0.08, z)) * xf)
+		_multimesh(holder, mesh, null, t)
+
+
+func _add_camp(holder: Node3D, count: int, cfg: Dictionary) -> void:
+	for i in count:
+		var x := _side_x(14.0, 26.0)
+		var z := -_rng.randf_range(0.0, CHUNK_LEN)
+		ModelKit.spawn(holder, "nature", "tent_detailedOpen", Vector3(x, -0.05, z), _rng.randf_range(0.0, 360.0), 2.6)
+		ModelKit.spawn(holder, "nature", "campfire_logs", Vector3(x + 2.8, -0.05, z + 1.2), _rng.randf_range(0.0, 360.0), 0.5)
+		ModelKit.spawn(holder, "nature", "log", Vector3(x - 2.6, -0.05, z - 1.4), _rng.randf_range(0.0, 360.0), 0.6)
+
+
+func _add_boats(holder: Node3D, count: int, cfg: Dictionary) -> void:
+	for i in count:
+		var id := ModelKit.pick(BOAT_MODELS, _rng)
+		var x := _side_x(20.0, 48.0)
+		var z := -_rng.randf_range(0.0, CHUNK_LEN)
+		_no_shadow(ModelKit.spawn(holder, "water", id, Vector3(x, -0.16, z), _rng.randf_range(0.0, 360.0), 2.2))
 
 
 func _multimesh(parent: Node3D, mesh: Mesh, mat: Material, transforms: Array, colors: Array = []) -> MultiMeshInstance3D:
@@ -484,137 +782,6 @@ func _side_x(min_off: float, max_off: float) -> float:
 	return side * _rng.randf_range(min_off, max_off)
 
 
-func _add_buildings(holder: Node3D, count: int) -> void:
-	for i in count:
-		var id: String = CITY_BUILDINGS[_rng.randi_range(0, CITY_BUILDINGS.size() - 1)]
-		var x := _side_x(26.0, 84.0)
-		var z := -_rng.randf_range(0.0, CHUNK_LEN)
-		var h := _rng.randf_range(12.0, 44.0)
-		var yaw := _rng.randf_range(-14.0, 14.0) + (180.0 if x > 0.0 else 0.0)
-		var node := ModelKit.spawn(holder, "city", id, Vector3(x, -0.45, z), yaw, h)
-		_no_shadow(node)
-
-func _add_lamps(holder: Node3D, count: int) -> void:
-	var pole := CylinderMesh.new()
-	pole.top_radius = 0.11
-	pole.bottom_radius = 0.15
-	pole.height = 6.4
-	pole.radial_segments = 8
-	var head := BoxMesh.new()
-	head.size = Vector3(0.9, 0.22, 0.42)
-	var pole_t: Array = []
-	var head_t: Array = []
-	for i in count:
-		var x := _side_x(6.2, 7.0)
-		var z := -_rng.randf_range(0.0, CHUNK_LEN)
-		pole_t.append(Transform3D(Basis(), Vector3(x, 3.0, z)))
-		var dir := -1.0 if x > 0.0 else 1.0
-		head_t.append(Transform3D(Basis(), Vector3(x + dir * 0.55, 6.15, z)))
-	_multimesh(holder, pole, Mats.flat(Color(0.35, 0.37, 0.4), 0.5, 0.7), pole_t)
-	_multimesh(holder, head, Mats.emissive(Color(1.0, 0.9, 0.65), 1.6), head_t)
-
-
-func _add_trees(holder: Node3D, count: int) -> void:
-	var pine := bool(env_config.get("pine", false))
-	for i in count:
-		var id := "tree_pineDefaultA" if pine else "tree_default"
-		var x := _side_x(7.6, 42.0)
-		var z := -_rng.randf_range(0.0, CHUNK_LEN)
-		var h := _rng.randf_range(4.5, 9.5)
-		var tree := ModelKit.spawn(holder, "nature", id, Vector3(x, -0.1, z), _rng.randf_range(0.0, 360.0), h)
-		ModelKit.recolor(tree, "leaf", Color(0.23, 0.52, 0.20))
-		ModelKit.recolor(tree, "wood", Color(0.34, 0.22, 0.13))
-
-func _add_bushes(holder: Node3D, count: int) -> void:
-	var mesh := SphereMesh.new()
-	mesh.radius = 1.0
-	mesh.height = 1.6
-	mesh.radial_segments = 8
-	mesh.rings = 5
-	var t: Array = []
-	var c: Array = []
-	for i in count:
-		var x := _side_x(6.4, 20.0)
-		var z := -_rng.randf_range(0.0, CHUNK_LEN)
-		var s := _rng.randf_range(0.5, 1.1)
-		t.append(Transform3D(Basis().scaled(Vector3(s * 1.3, s, s * 1.3)), Vector3(x, s * 0.5, z)))
-		c.append(Color(0.22, 0.48, 0.2))
-	_multimesh(holder, mesh, Mats.flat(Color(0.25, 0.5, 0.25), 0.9), t, c)
-
-
-func _add_rocks(holder: Node3D, count: int) -> void:
-	for i in count:
-		var x := _side_x(8.5, 32.0)
-		var z := -_rng.randf_range(0.0, CHUNK_LEN)
-		var h := _rng.randf_range(0.8, 3.2)
-		ModelKit.spawn(holder, "nature", "rock_largeA", Vector3(x, -0.15, z), _rng.randf_range(0.0, 360.0), h)
-
-func _add_dunes(holder: Node3D, count: int) -> void:
-	var mesh := SphereMesh.new()
-	mesh.radius = 1.0
-	mesh.height = 1.0
-	mesh.radial_segments = 12
-	mesh.rings = 6
-	var t: Array = []
-	for i in count:
-		var x := _side_x(18.0, 70.0)
-		var z := -_rng.randf_range(0.0, CHUNK_LEN)
-		var s := _rng.randf_range(6.0, 16.0)
-		var basis := Basis().scaled(Vector3(s, s * 0.35, s * 0.8))
-		t.append(Transform3D(basis, Vector3(x, -1.0, z)))
-	_multimesh(holder, mesh, Mats.ground("sand"), t)
-
-
-func _add_cacti(holder: Node3D, count: int) -> void:
-	for i in count:
-		var id := "cactus_tall" if _rng.randf() < 0.5 else "cactus_short"
-		var x := _side_x(9.0, 28.0)
-		var z := -_rng.randf_range(0.0, CHUNK_LEN)
-		var h := _rng.randf_range(1.8, 3.6)
-		var cac := ModelKit.spawn(holder, "nature", id, Vector3(x, -0.1, z), _rng.randf_range(0.0, 360.0), h)
-		ModelKit.recolor(cac, "leaf", Color(0.18, 0.55, 0.24))
-
-func _add_palms(holder: Node3D, count: int) -> void:
-	var trunk := CylinderMesh.new()
-	trunk.top_radius = 0.16
-	trunk.bottom_radius = 0.26
-	trunk.height = 5.5
-	trunk.radial_segments = 7
-	var crown := SphereMesh.new()
-	crown.radius = 1.7
-	crown.height = 0.9
-	crown.radial_segments = 8
-	crown.rings = 4
-	var trunk_t: Array = []
-	var crown_t: Array = []
-	for i in count:
-		var x := _side_x(9.0, 24.0)
-		var z := -_rng.randf_range(0.0, CHUNK_LEN)
-		trunk_t.append(Transform3D(Basis(), Vector3(x, 2.75, z)))
-		crown_t.append(Transform3D(Basis(), Vector3(x, 5.6, z)))
-	_multimesh(holder, trunk, Mats.flat(Color(0.4, 0.31, 0.2), 0.9), trunk_t)
-	_multimesh(holder, crown, Mats.flat(Color(0.22, 0.5, 0.22), 0.9), crown_t)
-
-
-func _add_signs(holder: Node3D, count: int) -> void:
-	var pole := CylinderMesh.new()
-	pole.top_radius = 0.09
-	pole.bottom_radius = 0.09
-	pole.height = 4.2
-	pole.radial_segments = 6
-	var board := BoxMesh.new()
-	board.size = Vector3(2.6, 1.4, 0.1)
-	var pole_t: Array = []
-	var board_t: Array = []
-	for i in count:
-		var x := _side_x(7.0, 8.5)
-		var z := -_rng.randf_range(0.0, CHUNK_LEN)
-		pole_t.append(Transform3D(Basis(), Vector3(x, 2.1, z)))
-		board_t.append(Transform3D(Basis(), Vector3(x, 3.9, z)))
-	_multimesh(holder, pole, Mats.metal_rail(), pole_t)
-	_multimesh(holder, board, Mats.flat(Color(0.1, 0.42, 0.28), 0.6), board_t)
-
-
 # ------------------------------------------------------------------ recycling
 func reset_chunks() -> void:
 	# Chunks only ever slide backwards, so a level restart must re-lay them around z=0.
@@ -625,6 +792,8 @@ func reset_chunks() -> void:
 
 
 func update_for_car(car_z: float) -> void:
+	if open_world and region_ring.size() > 1:
+		_apply_env_values(_region_mix(-car_z))
 	for chunk in chunks:
 		if chunk.position.z > car_z + CHUNK_LEN:
 			chunk.position.z -= CHUNK_LEN * float(chunks.size())

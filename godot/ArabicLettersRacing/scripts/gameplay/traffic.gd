@@ -11,7 +11,8 @@ const DODGE_DISTANCE := 22.0
 const GATE_CLEARANCE := 26.0
 const DESPAWN_BEHIND := 34.0
 const LANE_WIDTH := 3.0
-const MODELS := ["sedan", "hatchback-sports", "suv", "taxi", "van", "truck", "delivery", "suv-luxury", "sedan-sports"]
+const MODELS := ["sedan", "hatchback-sports", "suv", "taxi", "van", "truck", "delivery", "suv-luxury", "sedan-sports",
+	"police", "ambulance", "truck-flat", "race-future", "kart-ooli", "garbage-truck"]
 
 var car: CarController
 var active := false
