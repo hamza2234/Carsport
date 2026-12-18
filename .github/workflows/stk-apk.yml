@@ -89,7 +89,9 @@ jobs:
         run: |
           export JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64
           export PATH=$JAVA_HOME/bin:$PATH
-          export ANDROID_HOME="$SDK_PATH"
+          export ANDROID_HOME="$HOME/android-sdk"
+          export ANDROID_SDK_ROOT="$HOME/android-sdk"
+          echo "sdk.dir=$HOME/android-sdk" > local.properties
           chmod +x gradlew
           ./gradlew --no-daemon --stacktrace assembleDebug \
             -Pcompile_arch=aarch64 -Pndk_version=28.1.13356709 \
