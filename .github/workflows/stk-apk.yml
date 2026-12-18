@@ -20,7 +20,7 @@ jobs:
             build-essential autoconf automake libtool pkg-config git curl unzip xz-utils \
             flex bison python3 python3-pip imagemagick cmake meson ninja-build \
             vorbis-tools pngquant advancecomp optipng libjpeg-turbo-progs gettext \
-            default-jdk
+            openjdk-17-jdk
           sudo pip3 install mako packaging
 
       - name: Fetch SuperTuxKart and apply the learning mode
@@ -37,6 +37,8 @@ jobs:
 
       - name: Install Android SDK and NDK
         run: |
+          export JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64
+          export PATH=$JAVA_HOME/bin:$PATH
           export ANDROID_HOME=$HOME/android-sdk
           export ANDROID_SDK_ROOT=$ANDROID_HOME
           mkdir -p "$ANDROID_HOME/cmdline-tools"
@@ -57,6 +59,8 @@ jobs:
           COMPILE_ARCH: aarch64
           BUILD_TYPE: debug
         run: |
+          export JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64
+          export PATH=$JAVA_HOME/bin:$PATH
           chmod +x *.sh gradlew
           ./generate_assets.sh
           ./make_deps.sh
