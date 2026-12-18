@@ -9,6 +9,7 @@
 #include "learning/learning_session.hpp"
 
 #include "items/powerup_manager.hpp"
+#include "karts/controller/controller.hpp"
 #include "karts/kart.hpp"
 #include "learning/curriculum_data.hpp"
 #include "states_screens/learning_screen.hpp"
