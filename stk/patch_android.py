@@ -56,11 +56,17 @@ def drop_gradle_mesa(path):
 
 
 def drop_sdl2_custom_driver(path):
+    """Disable the adrenotools call site but keep the version getter that
+    stk-code links against."""
     try:
         s = open(path, encoding="utf-8").read()
     except FileNotFoundError:
         return
-    s = s.replace("#ifdef __aarch64__", "#if 0")
+    s = s.replace('#include "adrenotools/driver.h"\n', "")
+    i = s.find("#ifdef __aarch64__")
+    j = s.find("#ifdef __aarch64__", i + 1) if i >= 0 else -1
+    if j >= 0:
+        s = s[:j] + "#if 0" + s[j + len("#ifdef __aarch64__"):]
     open(path, "w", encoding="utf-8").write(s)
 
 
