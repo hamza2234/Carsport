@@ -79,11 +79,30 @@ jobs:
           ./make_deps.sh
           ./make.sh -j"$(nproc)"
 
+      - name: Package the APK
+        working-directory: stk-src/android
+        env:
+          SDK_PATH: ${{ github.workspace }}/stk-src/android/android-sdk
+          NDK_PATH: ${{ github.workspace }}/stk-src/android/android-ndk
+          COMPILE_ARCH: aarch64
+          BUILD_TYPE: debug
+        run: |
+          export JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64
+          export PATH=$JAVA_HOME/bin:$PATH
+          export ANDROID_HOME="$SDK_PATH"
+          chmod +x gradlew
+          ./gradlew --no-daemon --stacktrace assembleDebug \
+            -Pcompile_arch=aarch64 -Pndk_version=28.1.13356709 \
+            -Pcompile_sdk_version=35 -Ptarget_sdk_version=35 -Pmin_sdk_version=21 \
+            -Pversion_name=git -Pversion_code=1 || true
+          find . -name "*.apk" -print
+          ls -R build 2>/dev/null | head -40
+
       - name: Collect the APK
         run: |
-          find stk-src -name "*.apk" -print
           mkdir -p out
-          find stk-src -name "*.apk" -exec cp {} out/ \;
+          find stk-src -name "*.apk" -print -exec cp {} out/ \;
+          ls -la out
 
       - uses: actions/upload-artifact@v4
         with:
