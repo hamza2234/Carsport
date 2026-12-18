@@ -15,9 +15,16 @@ Repository notes for coding agents working on Arabic Letters Racing.
 
 ## Curriculum rules
 
-- All content comes from `tools/curriculum.py` (كتاب القراءة — الأول الابتدائي): 6 units,
+- All content comes from `tools/curriculum.py` (قراءتي الجديدة — الأول الابتدائي, وزارة
+  التربية العراقية; the PDF is `book/reading1.pdf`, its text `book/book.txt`): 6 units,
   their letters, and a word list per letter. Never add letters or words from outside the
-  book. `gen_content.py` walks one letter at a time, in book order:
+  book. `gen_content.py` takes the unit letters straight from `curriculum.UNITS`, so a
+  letter cannot be dropped from the course in one place only.
+- The book's 29 lesson letters, in order: أسرتي (ب م د ف) · مدرستي (ر س ن ت ة) · وطني
+  (و ي ق ل ط ع) · صحتي وبيئتي (ح ش ز ج ص) · هواياتي وألعابي (أ ض خ ث ك) · العالم من حولي
+  (غ ه ذ ظ). Every one of them must have levels; `tests/prompt_match_check.gd` and the
+  level list are the place to notice a missing one.
+- `gen_content.py` walks one letter at a time, in book order:
   `letter` (hunt) → `short` (بَ بُ بِ) → `long` (بَا بُو بِي) → `word_start` (كلمات تبدأ بـ)
   → `word_end` (كلمات تنتهي بـ), then the next letter. A letter with fewer than three
   book words in either direction falls back to a single `words` stage.
@@ -40,6 +47,13 @@ xvfb-run -a godot --path godot/ArabicLettersRacing --rendering-driver opengl3 \
 
 # every level must build a valid question set (run after touching content/levels)
 godot --headless --path godot/ArabicLettersRacing --script res://tests/check_levels.gd
+
+# every question must ask for something its three boards actually show
+# ("ask_<x>" only when <x> is an option; the answer must be among the options)
+godot --headless --path godot/ArabicLettersRacing --script res://tests/prompt_match_check.gd
+
+# boots the real game on one level and checks rows, roadside signs and traffic tags
+godot --headless --path godot/ArabicLettersRacing res://tests/smoke.tscn
 
 # one word stage played to the end (pass "word_end" for the other stage); asserts
 # six correct answers, the finish arch and three stars
@@ -66,6 +80,12 @@ plus a debug keystore configured in the editor settings (`~/.config/godot/editor
   `Sound.is_voice_playing()` alone.
 - Star meshes come from `scripts/world/props.gd` (`Props.star`); gifts and the reward gate
   both use it, so a star looks the same everywhere.
+- Roadside lesson signs (`scripts/world/lesson_sign.gd`, two recycled boards in
+  `race_manager._spawn_lesson_signs`) repeat the element of the current question so the
+  child sees the shape of the sound while driving. The car drives towards -z, so a sign is
+  still ahead while `sign.position.z <= car.position.z`; recycle it only once it is behind.
+  Sign colour comes from `Content.level_color()` — word stages carry the pseudo-madd
+  `words`, which has no colour of its own and must not fall back to white.
 - Content is data-driven: add letters, syllables, words or player names to
   `assets/data/content.json`, then regenerate voice clips with `tools/gen_audio.py`.
   Anything added to `names` also needs a `praise_<name>` and `great_<name>` clip; unknown

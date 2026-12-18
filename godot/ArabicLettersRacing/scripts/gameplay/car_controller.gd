@@ -8,6 +8,9 @@ signal lane_changed(lane: int)
 
 const LANE_WIDTH := 3.0
 const WHEEL_RADIUS := 0.45
+const WHEELBASE := 2.7
+const TRACK_WIDTH := 1.8
+const MAX_STEER := 0.52
 const BOOST_MULT := 2.15
 const BOOST_ACCEL := 4.2
 const BOOST_TOP_SPEED := 58.0
@@ -159,6 +162,16 @@ func reset_to_start() -> void:
 	speed_scale = 1.0
 	boost = false
 	boost_locked = false
+	_wheel_angle = 0.0
+	for w in wheels:
+		var rig: Dictionary = w
+		rig["angle"] = 0.0
+		var spin := rig.get("spin") as Node3D
+		if spin != null:
+			spin.quaternion = Quaternion.IDENTITY
+		var steer_pivot := rig.get("steer") as Node3D
+		if steer_pivot != null:
+			steer_pivot.rotation = Vector3.ZERO
 	if _body_pivot != null:
 		_body_pivot.rotation = Vector3.ZERO
 
@@ -175,6 +188,22 @@ func stop_car() -> void:
 func resume_car(speed: float) -> void:
 	stopped = false
 	target_speed = speed
+
+
+## Real steering geometry: the inner wheel of a turn is cranked further than the
+## outer one (Ackermann), so the tyres never fight the turn and the front axle
+## looks like a real car instead of two parallel wheels.
+func _ackermann(rig: Dictionary) -> float:
+	if absf(_steer) < 0.02:
+		return 0.0
+	var side := float(rig.get("side", 1.0))
+	var turn := -_steer * MAX_STEER
+	var inner := (turn < 0.0 and side > 0.0) or (turn > 0.0 and side < 0.0)
+	var radius := WHEELBASE / tan(absf(turn))
+	var offset := TRACK_WIDTH * 0.5
+	var path := maxf(radius - offset if inner else radius + offset, 1.4)
+	var angle := atan(WHEELBASE / path)
+	return -angle if turn < 0.0 else angle
 
 
 func _physics_process(delta: float) -> void:
@@ -220,18 +249,23 @@ func _physics_process(delta: float) -> void:
 		elif handled == true:
 			hit_traffic.emit(collider)
 
+	# Wheels roll at the speed the car really travels, never at the wanted speed,
+	# so a held or braked car cannot spin its tyres in place.
+	var travel := current_speed * delta
+	_wheel_angle = fmod(_wheel_angle + travel / maxf(WHEEL_RADIUS, 0.16), TAU)
 	for w in wheels:
 		var rig: Dictionary = w
 		var spin := rig.get("spin") as Node3D
 		if spin == null:
 			continue
 		var radius := maxf(float(rig.get("radius", WHEEL_RADIUS)), 0.16)
-		var angle := float(rig.get("angle", 0.0)) - current_speed * delta / radius
+		var angle := float(rig.get("angle", 0.0)) - travel / radius
 		rig["angle"] = angle
-		spin.rotation.x = angle
+		spin.quaternion = Quaternion(rig.get("axle", Vector3.RIGHT) as Vector3, angle)
 		var steer_pivot := rig.get("steer") as Node3D
 		if steer_pivot != null and bool(rig.get("front", false)):
-			steer_pivot.rotation.y = -_steer * 0.42
+			var wanted_yaw := _ackermann(rig)
+			steer_pivot.rotation.y = lerpf(steer_pivot.rotation.y, wanted_yaw, 1.0 - exp(-delta * 11.0))
 
 	if _body_pivot != null:
 		var tilt := -_steer * 0.10

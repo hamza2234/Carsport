@@ -134,6 +134,7 @@ func start_level(level_id: int) -> void:
 	camera.snap()
 	race.start_level(level)
 	traffic.start(float(level.get("base_speed", 14.0)))
+	traffic.set_letters(Content.letters_for_level(level))
 	var find_lines := {
 		"alif": "cast_find_alif", "waw": "cast_find_waw", "ya": "cast_find_ya",
 		"mixed": "cast_find_mixed", "words": "cast_find_words", "letters": "cast_find_letters",

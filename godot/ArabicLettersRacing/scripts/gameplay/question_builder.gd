@@ -128,6 +128,7 @@ static func _build_madd(level: Dictionary, madd_id: String, content: Dictionary,
 		questions.append({
 			"kind": "syllable",
 			"prompt_audio": String(level.get("prompt_audio", "ui_prompt_mixed")),
+			"prompt": ["ask_" + String(item.get("audio", ""))],
 			"target_text": String(item.get("text", "")),
 			"target_audio": String(item.get("audio", "")),
 			"madd": madd_id,
@@ -166,6 +167,7 @@ static func _build_mixed(level: Dictionary, content: Dictionary, count: int, rng
 		questions.append({
 			"kind": "syllable",
 			"prompt_audio": String(level.get("prompt_audio", "ui_prompt_mixed")),
+			"prompt": ["ask_" + String(item.get("audio", ""))],
 			"target_text": String(item.get("text", "")),
 			"target_audio": String(item.get("audio", "")),
 			"madd": String(item.get("madd", "")),
@@ -200,6 +202,7 @@ static func _build_words(level: Dictionary, content: Dictionary, count: int, rng
 		questions.append({
 			"kind": "word",
 			"prompt_audio": String(level.get("prompt_audio", "ui_prompt_words")),
+			"prompt": ["ask_" + String(item.get("audio", ""))],
 			"target_text": String(item.get("text", "")),
 			"target_audio": String(item.get("audio", "")),
 			"madd": String(item.get("madd", "")),
@@ -257,8 +260,12 @@ static func _build_word_position(level: Dictionary, content: Dictionary, count: 
 		questions.append({
 			"kind": "word",
 			"prompt_audio": ask,
-			"target_text": String(item.get("text", "")),
+			# The boards hold whole words, so the voice asks about the letter, never
+			# about a word the child would then have to hunt for on the boards.
+			"prompt": [ask],
+			"target_text": letter,
 			"target_audio": String(item.get("audio", "")),
+			"answer_text": String(item.get("text", "")),
 			"madd": String(item.get("madd", "")),
 			"options": _shuffled(options, rng),
 			"explain": ("تبدأ بـ " if at_start else "تنتهي بـ ") + letter + ": " + String(item.get("text", "")),
@@ -296,6 +303,7 @@ static func _build_hunt(level: Dictionary, content: Dictionary, count: int, rng:
 		questions.append({
 			"kind": "letter",
 			"prompt_audio": "cast_find_letters",
+			"prompt": ["ask_" + String(item.get("audio", ""))],
 			"target_text": String(item.get("name", "")),
 			"target_audio": String(item.get("audio", "")),
 			"madd": "",
@@ -330,7 +338,11 @@ static func _build_complete(level: Dictionary, content: Dictionary, count: int, 
 		questions.append({
 			"kind": "complete",
 			"prompt_audio": "cast_find_words",
-			"target_text": "%s؟" % String(item.get("rest", "")),
+			# The boards hold syllables, so the voice asks for the first syllable of
+			# the word instead of asking where the whole word is.
+			"prompt": ["cast_find_lead", String(item.get("audio", ""))],
+			"target_text": String(item.get("text", "")),
+			"answer_text": lead,
 			"target_audio": String(item.get("audio", "")),
 			"madd": String(item.get("madd", "")),
 			"options": _shuffled(options, rng),
@@ -365,7 +377,11 @@ static func _build_train(level: Dictionary, content: Dictionary, count: int, rng
 		questions.append({
 			"kind": "train",
 			"prompt_audio": "cast_find_train",
+			# The boards hold words, so the voice names the syllable and asks which
+			# word starts with it.
+			"prompt": ["cast_find_syllable", _syllable_audio(lead, syllables)],
 			"target_text": lead,
+			"answer_text": String(item.get("text", "")),
 			"target_audio": _syllable_audio(lead, syllables),
 			"madd": String(item.get("madd", "")),
 			"options": _shuffled(options, rng),

@@ -10,7 +10,7 @@ signal level_restarted
 signal reward_collected(points: int)
 signal options_revealed
 
-const ROW_SPACING := 200.0
+const ROW_SPACING := 150.0
 const ROW_COUNT := 4
 const FIRST_ROW_Z := -110.0
 const PROMPT_DISTANCE := 28.0
@@ -18,7 +18,8 @@ const REVEAL_DISTANCE := 22.0
 const THINK_STOP_TIME := 0.9
 const THINK_CRAWL := 0.62
 const RECYCLE_BEHIND := 24.0
-const RETRY_GAP := 120.0
+const RETRY_GAP := 90.0
+const NEXT_GAP := 62.0
 
 var car: CarController
 var camera: CameraRig
@@ -50,6 +51,16 @@ var _gifts: Array[Gift] = []
 var _next_gift_z := 0.0
 const GIFT_EVERY := 95.0
 const GIFT_AHEAD := 260.0
+
+## Roadside boards that repeat the element being asked, so the sound the child
+## hears is also the shape the child sees while driving to the gates.
+const LessonSignScript := preload("res://scripts/world/lesson_sign.gd")
+
+var _signs: Array = []
+var _sign_next_z := 0.0
+const SIGN_EVERY := 118.0
+const SIGN_AHEAD := 72.0
+const SIGN_SIDE := 7.2
 
 
 func setup(car_ref: CarController, cam: CameraRig, world_ref: WorldBuilder) -> void:
@@ -104,7 +115,7 @@ func start_level(level: Dictionary) -> void:
 		add_child(row)
 		rows.append(row)
 
-	var color := Content.madd_color(String(level.get("madd", "alif")))
+	var color := Content.level_color(level)
 	for i in ROW_COUNT:
 		if i < GameState.questions.size():
 			rows[i].setup(GameState.questions[i], color, i)
@@ -116,6 +127,7 @@ func start_level(level: Dictionary) -> void:
 	_countdown_step = -1
 	Sound.start_engine()
 	Sound.duck_music(false)
+	_spawn_lesson_signs(Content.level_color(level))
 
 
 func stop_level() -> void:
@@ -133,6 +145,46 @@ func _clear_rows() -> void:
 	if is_instance_valid(_finish_arch):
 		_finish_arch.queue_free()
 	_finish_arch = null
+	for s in _signs:
+		if is_instance_valid(s):
+			s.queue_free()
+	_signs.clear()
+
+
+func _spawn_lesson_signs(color: Color) -> void:
+	for s in _signs:
+		if is_instance_valid(s):
+			s.queue_free()
+	_signs.clear()
+	_sign_next_z = car.global_position.z - SIGN_AHEAD - SIGN_EVERY * 2.0
+	for i in 2:
+		var sign := LessonSignScript.new()
+		sign.name = "LessonSign%d" % i
+		sign.build(color)
+		add_child(sign)
+		sign.position = Vector3(SIGN_SIDE if i % 2 == 0 else -SIGN_SIDE, 0.0,
+			car.global_position.z - SIGN_AHEAD - float(i) * SIGN_EVERY)
+		_signs.append(sign)
+
+
+func _set_lesson_text(text: String) -> void:
+	for s in _signs:
+		if is_instance_valid(s):
+			s.set_text(text)
+
+
+func _tick_lesson_signs() -> void:
+	for s in _signs:
+		if not is_instance_valid(s):
+			continue
+		var sign: Node3D = s
+		# The car drives towards -z, so a sign is still ahead while its z is lower.
+		if sign.position.z <= car.global_position.z:
+			continue
+		# Passed: recycle it far ahead, on the other side of the road so the boards
+		# never look like a wall of identical signs.
+		sign.position = Vector3(-sign.position.x, 0.0, _sign_next_z)
+		_sign_next_z -= SIGN_EVERY
 
 
 func _process(delta: float) -> void:
@@ -146,6 +198,7 @@ func _process(delta: float) -> void:
 
 	_tick_thinking(delta)
 	world.update_for_car(car.global_position.z)
+	_tick_lesson_signs()
 	var car_z := car.global_position.z
 	var car_lane := _car_lane()
 	_tick_reward_gate()
@@ -208,6 +261,16 @@ func _car_lane() -> int:
 
 
 func _prompt_clips(q: Dictionary) -> Array:
+	# The builder names the exact clips a question needs, so the voice can never ask
+	# for something the boards do not show. Missing clips are skipped instead of
+	# muting the whole question.
+	var explicit: Array = []
+	for id in q.get("prompt", []):
+		var clip := String(id)
+		if clip != "" and Sound.has_voice(clip):
+			explicit.append(clip)
+	if not explicit.is_empty():
+		return explicit
 	var target := String(q.get("target_audio", ""))
 	var ask := "ask_" + target
 	if Sound.has_voice(ask):
@@ -232,6 +295,7 @@ func _play_prompt(row: QuestionRow) -> void:
 	var clips := _prompt_clips(q)
 	Sound.play_voice_queue(clips)
 	_hold_time = Sound.voice_queue_length(clips)
+	_set_lesson_text(String(q.get("target_text", "")))
 	prompt_started.emit(q, row.index, GameState.questions.size())
 	_hint_elapsed = 0.0
 	_think_timer = THINK_STOP_TIME
@@ -336,9 +400,7 @@ func _handle_wrong(row: QuestionRow, gate: Gate) -> void:
 	var cg := row.correct_gate()
 	if cg != null:
 		cg.highlight_correct()
-	var target := String(row.question.get("target_audio", ""))
-	var ask := "ask_" + target
-	var repeat: Array = [ask] if Sound.has_voice(ask) else [target]
+	var repeat: Array = _prompt_clips(row.question)
 	Sound.play_voice_queue(["ui_wrong", "cast_wrong_retry"] + repeat)
 	answer_resolved.emit(false, row.question, String(gate.option.get("text", "")), 0)
 
@@ -372,7 +434,7 @@ func resume_after_feedback() -> void:
 
 
 func _retry_row(row: QuestionRow) -> void:
-	var color := Content.madd_color(String(GameState.current_level.get("madd", "alif")))
+	var color := Content.level_color(GameState.current_level)
 	row.setup(row.question, color, row.index)
 	var pending: Array = []
 	for r in rows:
@@ -400,6 +462,28 @@ func _after_answer() -> void:
 	car.boost_locked = false
 	car.speed_scale = 1.0
 	car.target_speed = speed + 2.5
+	_pull_next_row()
+
+
+## The next question must not wait for a 200 m drive: as soon as a gate is behind
+## the car, the pending rows slide forward so the next prompt starts within seconds.
+func _pull_next_row() -> void:
+	var next: QuestionRow = null
+	for r in rows:
+		var rr: QuestionRow = r
+		if rr.state == 0 and (next == null or rr.position.z > next.position.z):
+			next = rr
+	if next == null:
+		return
+	var shift := (car.global_position.z - NEXT_GAP) - next.position.z
+	if shift <= 0.0:
+		return
+	for r in rows:
+		var rr: QuestionRow = r
+		if rr.state == 0:
+			rr.position.z += shift
+	if is_instance_valid(_reward_gate) and _reward_pending:
+		_reward_gate.position.z = maxf(_reward_gate.position.z, car.global_position.z - 26.0)
 
 
 func _spawn_reward_gate() -> void:
@@ -536,7 +620,7 @@ func _recycle(row: QuestionRow) -> void:
 			lowest = minf(lowest, rr.position.z)
 	if lowest > 1e8:
 		lowest = car.global_position.z - ROW_SPACING
-	var color := Content.madd_color(String(GameState.current_level.get("madd", "alif")))
+	var color := Content.level_color(GameState.current_level)
 	row.position.z = lowest - ROW_SPACING
 	row.visible = true
 	row.setup(GameState.questions[_next_assign], color, _next_assign)

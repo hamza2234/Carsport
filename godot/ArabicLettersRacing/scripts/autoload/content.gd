@@ -90,6 +90,23 @@ func syllables_for_madd(madd_id: String) -> Array:
 	return out
 
 
+## The letters a level teaches: its unit letters, plus its own letter when the
+## stage belongs to a single letter. Used by the traffic tags and lesson signs.
+func letters_for_level(level: Dictionary) -> Array:
+	var out: Array = []
+	var allowed: Array = level.get("letters", [])
+	for l in data.get("letters", []):
+		var ch := String((l as Dictionary).get("char", ""))
+		if ch == "":
+			continue
+		if allowed.is_empty() or allowed.has(ch):
+			out.append(ch)
+	var single := String(level.get("letter", ""))
+	if not single.is_empty() and not out.has(single):
+		out.append(single)
+	return out
+
+
 func madd_name(madd_id: String) -> String:
 	for m in madds:
 		if String(m.get("id", "")) == madd_id:
@@ -102,6 +119,16 @@ func madd_color(madd_id: String) -> Color:
 		if String(m.get("id", "")) == madd_id:
 			return Color(String(m.get("color", "#4FC3F7")))
 	return Color.WHITE
+
+
+## Colour for a level. Word stages carry the pseudo-madd "words", which has no
+## colour of its own, so they fall back to a steady teal instead of plain white.
+func level_color(level: Dictionary) -> Color:
+	var madd_id := String(level.get("madd", ""))
+	for m in madds:
+		if String(m.get("id", "")) == madd_id:
+			return Color(String(m.get("color", "#4FC3F7")))
+	return Color("#2FA8A0")
 
 
 func madd_hint(madd_id: String) -> String:

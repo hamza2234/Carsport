@@ -292,22 +292,19 @@ WORLDS = [
     {"id": "paradiso", "title": "جزيرة الفردوس", "environment": "paradiso", "music": "island", "sky": "#39A6C8"},
 ]
 
-# The game follows the first-grade reading book (قراءتي الجديدة 2026) unit by
-# unit: every unit gets one letter level and one word level built from the
-# letters that unit teaches.
+# The game follows the first-grade reading book (قراءتي الجديدة) unit by unit.
+# The letters come straight from curriculum.UNITS - the one place the book is
+# transcribed - so a letter can never be dropped from the course by accident.
+UNIT_ORDINALS = ["الأولى", "الثانية", "الثالثة", "الرابعة", "الخامسة", "السادسة"]
+# Scenery per unit, in book order.
+UNIT_SCENERY = [("city", "city"), ("olivermath", "forest"), ("dunas", "desert"),
+                ("paradiso", "island"), ("mountains", "snow"), ("city_night", "city")]
+
 BOOK_UNITS = [
-    {"title": "الوحدة الأولى: أسرتي", "letters": ["ب", "م", "د", "ف"],
-     "environment": "city", "music": "city"},
-    {"title": "الوحدة الثانية: مدرستي", "letters": ["ر", "س", "ن", "ت", "ة"],
-     "environment": "olivermath", "music": "forest"},
-    {"title": "الوحدة الثالثة: وطني", "letters": ["و", "ي", "ق", "ل", "ع"],
-     "environment": "dunas", "music": "desert"},
-    {"title": "الوحدة الرابعة: صحتي وبيئتي", "letters": ["ح", "ش", "ز", "ج", "ص"],
-     "environment": "paradiso", "music": "island"},
-    {"title": "الوحدة الخامسة: هواياتي وألعابي", "letters": ["أ", "ض", "خ", "ث", "ك"],
-     "environment": "mountains", "music": "snow"},
-    {"title": "الوحدة السادسة: العالم من حولي", "letters": ["غ", "ه", "ذ", "ظ"],
-     "environment": "city_night", "music": "city"},
+    {"title": "الوحدة %s: %s" % (ordinal, name), "letters": list(letters),
+     "environment": env, "music": music}
+    for ordinal, (name, letters), (env, music)
+    in zip(UNIT_ORDINALS, BOOK_LETTER_UNITS, UNIT_SCENERY)
 ]
 
 # Every letter of the book is taught in four graded stages, exactly like the
@@ -578,6 +575,8 @@ def build():
             {"id": "cast_voice_guide", "text": "اتبع الصوت واذهب إلى الطريق الصحيح"},
             {"id": "cast_find_letters", "text": "اسمع الحرف واختره!"},
             {"id": "cast_find_train", "text": "رتّب مقاطع الكلمة!"},
+            {"id": "cast_find_lead", "text": "اسمع الكلمة، ثم اختر أول مقطع فيها!"},
+            {"id": "cast_find_syllable", "text": "أي كلمة تبدأ بهذا المقطع؟"},
             {"id": "cast_find_memory", "text": "تذكّر الصوت جيداً واختر!"},
             {"id": "cast_stars5", "text": "ممتاز! لقد جمعت خمس نجوم!"},
             {"id": "cast_try_again", "text": "حاول مرة أخرى، أنت تستطيع التعلم!"},

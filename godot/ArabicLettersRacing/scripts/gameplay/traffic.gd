@@ -23,6 +23,13 @@ var car: CarController
 var active := false
 var _cars: Array[TrafficCar] = []
 var _rng := RandomNumberGenerator.new()
+## Letters of the unit being learned, floated above the cars that drive close to
+## the player. Only a handful of tags exist, so the road stays cheap to draw.
+var _letters: Array = []
+var _tags: Array = []
+const TAG_COUNT := 4
+const TAG_RANGE := 75.0
+const TAG_FONT := "res://assets/fonts/Almarai-ExtraBold.ttf"
 
 
 class TrafficCar:
@@ -31,6 +38,7 @@ class TrafficCar:
 	var lane := 1
 	var speed := 14.0
 	var target_lane := 1
+	var letter := ""
 
 
 func _ready() -> void:
@@ -39,6 +47,65 @@ func _ready() -> void:
 
 func setup(car_ref: CarController) -> void:
 	car = car_ref
+
+
+## Called when a level starts: the letters the child is learning ride on the cars.
+func set_letters(letters: Array) -> void:
+	_letters = letters
+	_ensure_tags()
+	for tc in _cars:
+		tc.letter = _pick_letter()
+
+
+func _ensure_tags() -> void:
+	if not _tags.is_empty():
+		return
+	for i in TAG_COUNT:
+		var tag := Label3D.new()
+		tag.name = "LetterTag%d" % i
+		tag.font = load(TAG_FONT)
+		tag.text_direction = TextServer.DIRECTION_RTL
+		tag.language = "ar"
+		tag.font_size = 128
+		tag.pixel_size = 0.0042
+		tag.outline_size = 34
+		tag.outline_modulate = Color(0.05, 0.07, 0.18, 0.95)
+		tag.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+		tag.no_depth_test = false
+		tag.shaded = false
+		tag.render_priority = 3
+		tag.visible = false
+		add_child(tag)
+		_tags.append(tag)
+
+
+func _pick_letter() -> String:
+	if _letters.is_empty():
+		return ""
+	return String(_letters[_rng.randi_range(0, _letters.size() - 1)])
+
+
+func _update_tags(car_z: float) -> void:
+	if _tags.is_empty():
+		return
+	var near: Array = []
+	for tc in _cars:
+		if not tc.node.visible or tc.letter == "":
+			continue
+		var d := absf(tc.node.position.z - car_z)
+		if d < TAG_RANGE:
+			near.append({"d": d, "car": tc})
+	near.sort_custom(func(a, b): return float(a["d"]) < float(b["d"]))
+	for i in _tags.size():
+		var tag: Label3D = _tags[i]
+		if i >= near.size():
+			tag.visible = false
+			continue
+		var tc: TrafficCar = near[i]["car"]
+		tag.visible = true
+		tag.global_position = tc.node.global_position + Vector3(0.0, 2.45, 0.0)
+		if tag.text != tc.letter:
+			tag.text = tc.letter
 
 
 func start(base_speed: float) -> void:
@@ -55,6 +122,8 @@ func start(base_speed: float) -> void:
 
 func stop() -> void:
 	active = false
+	for tag in _tags:
+		(tag as Label3D).visible = false
 	for c in _cars:
 		c.node.visible = false
 
@@ -119,6 +188,7 @@ func _place(tc: TrafficCar, z_offset: float, base_speed: float) -> void:
 	tc.node.visible = true
 	var z := (car.global_position.z if car != null else 0.0) + z_offset
 	tc.node.position = Vector3(_lane_x(tc.lane), 0.0, _free_z(z, tc))
+	tc.letter = _pick_letter()
 	var hitbox := tc.node.get_node_or_null("Hitbox")
 	if hitbox != null:
 		hitbox.set("crashed", false)
@@ -182,6 +252,7 @@ func _process(delta: float) -> void:
 	if not active or car == null:
 		return
 	var car_z := car.global_position.z
+	_update_tags(car_z)
 	for tc in _cars:
 		var node := tc.node
 		node.position.z -= tc.speed * delta
@@ -208,4 +279,4 @@ func _process(delta: float) -> void:
 			var radius := maxf(float(rig.get("radius", 0.45)), 0.16)
 			var angle := float(rig.get("angle", 0.0)) - tc.speed * delta / radius
 			rig["angle"] = angle
-			spin.rotation.x = angle
+			spin.quaternion = Quaternion(rig.get("axle", Vector3.RIGHT) as Vector3, angle)

@@ -242,6 +242,8 @@ static func rig_wheels(body: Node3D, model: Node3D) -> Array:
 			"steer": steer,
 			"front": String(node.name).to_lower().contains("front"),
 			"radius": maxf(radius, 0.18),
+			"axle": _axle_axis(tyre.size),
+			"side": 1.0 if p.x >= 0.0 else -1.0,
 		})
 	# Every tyre of a car has the same size: one shared radius keeps the four
 	# wheels rolling at the same rate and the body at one height.
@@ -255,6 +257,18 @@ static func rig_wheels(body: Node3D, model: Node3D) -> Array:
 	for r in rigs:
 		(r as Dictionary)["radius"] = shared
 	return rigs
+
+
+## The tyre is a short cylinder: its thinnest side is the axle it spins around.
+## The sign is normalised so every wheel of a car rolls the same way.
+static func _axle_axis(size: Vector3) -> Vector3:
+	var axis := Vector3.RIGHT
+	if size.y <= size.x and size.y <= size.z:
+		axis = Vector3.UP
+	elif size.z <= size.x and size.z <= size.y:
+		axis = Vector3.BACK
+	var major := axis.x if absf(axis.x) > 0.0 else (axis.y if absf(axis.y) > 0.0 else axis.z)
+	return axis if major > 0.0 else -axis
 
 
 ## The tyre is the biggest mesh of a wheel; its bounds in body space tell us
