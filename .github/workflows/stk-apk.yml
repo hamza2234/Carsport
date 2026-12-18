@@ -63,6 +63,19 @@ jobs:
           ln -sfn "$ANDROID_HOME" stk-src/android/android-sdk
           ln -sfn "$ANDROID_HOME/ndk" stk-src/android/android-ndk
 
+      - name: Cache Android deps build
+        uses: actions/cache@v4
+        with:
+          path: stk-src/android/deps-arm64-v8a
+          key: stk-android-deps-arm64-v2
+
+      - name: Cache ccache
+        uses: actions/cache@v4
+        with:
+          path: ~/.ccache
+          key: stk-ccache-${{ runner.os }}-${{ github.sha }}
+          restore-keys: stk-ccache-${{ runner.os }}-
+
       - name: Build the APK
         working-directory: stk-src/android
         env:
@@ -75,6 +88,8 @@ jobs:
         run: |
           export JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64
           export PATH=$JAVA_HOME/bin:$PATH
+          export SDK_PATH="$HOME/android-sdk"
+          export ANDROID_HOME="$SDK_PATH"
           export ANDROID_SDK_ROOT="$SDK_PATH"
           sed -i '1s|.*|#!/bin/bash|' *.sh
           chmod +x *.sh gradlew
