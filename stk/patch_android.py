@@ -35,7 +35,8 @@ def patch_android_mk(path):
         "ifeq ($(TARGET_ARCH_ABI), arm64-v8a)\n"
         "LOCAL_STATIC_LIBRARIES += libadrenotools liblinkernsbypass\n"
         "endif\n", "")
-    s = s.replace("                      -I../lib/libadrenotools/include\n", "")
+    # Keep the line (and its continuation) but drop the adrenotools include path.
+    s = s.replace("-I../lib/libadrenotools/include", "-I../lib/sdl2/include")
     open(path, "w", encoding="utf-8").write(s)
 
 
