@@ -94,7 +94,13 @@ jobs:
           export ANDROID_SDK_ROOT="$SDK_PATH"
           sed -i '1s|.*|#!/bin/bash|' *.sh
           chmod +x *.sh gradlew
+          printf '1.5\n' > ../data/supertuxkart.git
+          printf '1.5\n' > ../data/supertuxkart.1.5
           ./generate_assets.sh
+          for f in supertuxkart.git supertuxkart.1.5; do
+            printf '1.5\n' > "assets/data/$f"
+            grep -qx "data/$f" assets/files.txt || echo "data/$f" >> assets/files.txt
+          done
           ./make_deps.sh
           ./make.sh -j"$(nproc)"
 
