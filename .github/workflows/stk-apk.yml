@@ -94,7 +94,10 @@ jobs:
           ./gradlew --no-daemon --stacktrace assembleDebug \
             -Pcompile_arch=aarch64 -Pndk_version=28.1.13356709 \
             -Pcompile_sdk_version=35 -Ptarget_sdk_version=35 -Pmin_sdk_version=21 \
-            -Pversion_name=git -Pversion_code=1 || true
+            -Pversion_name=git -Pversion_code=1 \
+            -Ppackage_name=org.supertuxkart.stk_dbg \
+            -Pstorepass=empty -Pkeystore=empty -Palias=empty \
+            -Pcpu_core="-j$(nproc)" || true
           find . -name "*.apk" -print
           ls -R build 2>/dev/null | head -40
 
