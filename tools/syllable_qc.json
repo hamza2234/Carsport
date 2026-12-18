@@ -1,0 +1,1562 @@
+[
+ {
+  "audio": "sh_fatha_1576",
+  "text": "بَ",
+  "ok": true,
+  "rate": "-14%",
+  "F1": 507,
+  "F2": 2088,
+  "vowel": 0.1,
+  "kept_old": false
+ },
+ {
+  "audio": "sh_damma_1576",
+  "text": "بُ",
+  "ok": true,
+  "rate": "-14%",
+  "F1": 318,
+  "F2": 966,
+  "vowel": 0.15,
+  "kept_old": false
+ },
+ {
+  "audio": "sh_kasra_1576",
+  "text": "بِ",
+  "ok": true,
+  "rate": "-14%",
+  "F1": 402,
+  "F2": 2396,
+  "vowel": 0.11,
+  "kept_old": false
+ },
+ {
+  "audio": "sh_fatha_1605",
+  "text": "مَ",
+  "ok": true,
+  "rate": "-14%",
+  "F1": 728,
+  "F2": 1912,
+  "vowel": 0.13,
+  "kept_old": false
+ },
+ {
+  "audio": "sh_damma_1605",
+  "text": "مُ",
+  "ok": true,
+  "rate": "-14%",
+  "F1": 219,
+  "F2": 1297,
+  "vowel": 0.15,
+  "kept_old": false
+ },
+ {
+  "audio": "sh_kasra_1605",
+  "text": "مِ",
+  "ok": true,
+  "rate": "-14%",
+  "F1": 327,
+  "F2": 2590,
+  "vowel": 0.12,
+  "kept_old": false
+ },
+ {
+  "audio": "sh_fatha_1583",
+  "text": "دَ",
+  "ok": true,
+  "rate": "-14%",
+  "F1": 649,
+  "F2": 1997,
+  "vowel": 0.09,
+  "kept_old": false
+ },
+ {
+  "audio": "sh_damma_1583",
+  "text": "دُ",
+  "ok": false,
+  "rate": "-34%",
+  "F1": 373,
+  "F2": 2122,
+  "vowel": 0.16,
+  "kept_old": true
+ },
+ {
+  "audio": "sh_kasra_1583",
+  "text": "دِ",
+  "ok": true,
+  "rate": "-24%",
+  "F1": 352,
+  "F2": 2138,
+  "vowel": 0.09,
+  "kept_old": false
+ },
+ {
+  "audio": "sh_fatha_1601",
+  "text": "فَ",
+  "ok": false,
+  "rate": "-34%",
+  "F1": 394,
+  "F2": 2073,
+  "vowel": 0.11,
+  "kept_old": true
+ },
+ {
+  "audio": "sh_damma_1601",
+  "text": "فُ",
+  "ok": true,
+  "rate": "-14%",
+  "F1": 329,
+  "F2": 1278,
+  "vowel": 0.13,
+  "kept_old": false
+ },
+ {
+  "audio": "sh_kasra_1601",
+  "text": "فِ",
+  "ok": false,
+  "rate": "-34%",
+  "F1": 481,
+  "F2": 1641,
+  "vowel": 0.06,
+  "kept_old": true
+ },
+ {
+  "audio": "sh_fatha_1585",
+  "text": "رَ",
+  "ok": true,
+  "rate": "-14%",
+  "F1": 429,
+  "F2": 1524,
+  "vowel": 0.24,
+  "kept_old": false
+ },
+ {
+  "audio": "sh_damma_1585",
+  "text": "رُ",
+  "ok": true,
+  "rate": "-14%",
+  "F1": 377,
+  "F2": 1300,
+  "vowel": 0.24,
+  "kept_old": false
+ },
+ {
+  "audio": "sh_kasra_1585",
+  "text": "رِ",
+  "ok": false,
+  "rate": "-34%",
+  "F1": 422,
+  "F2": 1219,
+  "vowel": 0.32,
+  "kept_old": true
+ },
+ {
+  "audio": "sh_fatha_1587",
+  "text": "سَ",
+  "ok": true,
+  "rate": "-14%",
+  "F1": 672,
+  "F2": 1829,
+  "vowel": 0.12,
+  "kept_old": false
+ },
+ {
+  "audio": "sh_damma_1587",
+  "text": "سُ",
+  "ok": true,
+  "rate": "-14%",
+  "F1": 380,
+  "F2": 1527,
+  "vowel": 0.11,
+  "kept_old": false
+ },
+ {
+  "audio": "sh_kasra_1587",
+  "text": "سِ",
+  "ok": true,
+  "rate": "-14%",
+  "F1": 373,
+  "F2": 2464,
+  "vowel": 0.12,
+  "kept_old": false
+ },
+ {
+  "audio": "sh_fatha_1606",
+  "text": "نَ",
+  "ok": false,
+  "rate": "-24%",
+  "F1": 241,
+  "F2": 1978,
+  "vowel": 0.27,
+  "kept_old": true
+ },
+ {
+  "audio": "sh_damma_1606",
+  "text": "نُ",
+  "ok": false,
+  "rate": "-34%",
+  "F1": 286,
+  "F2": 1921,
+  "vowel": 0.16,
+  "kept_old": true
+ },
+ {
+  "audio": "sh_kasra_1606",
+  "text": "نِ",
+  "ok": true,
+  "rate": "-14%",
+  "F1": 339,
+  "F2": 2432,
+  "vowel": 0.15,
+  "kept_old": false
+ },
+ {
+  "audio": "sh_fatha_1578",
+  "text": "تَ",
+  "ok": true,
+  "rate": "-14%",
+  "F1": 715,
+  "F2": 1674,
+  "vowel": 0.11,
+  "kept_old": false
+ },
+ {
+  "audio": "sh_damma_1578",
+  "text": "تُ",
+  "ok": false,
+  "rate": "-34%",
+  "F1": 344,
+  "F2": 1463,
+  "vowel": 0.06,
+  "kept_old": true
+ },
+ {
+  "audio": "sh_kasra_1578",
+  "text": "تِ",
+  "ok": true,
+  "rate": "-14%",
+  "F1": 473,
+  "F2": 2290,
+  "vowel": 0.1,
+  "kept_old": false
+ },
+ {
+  "audio": "sh_fatha_1608",
+  "text": "وَ",
+  "ok": false,
+  "rate": "-34%",
+  "F1": 573,
+  "F2": 1542,
+  "vowel": 0.06,
+  "kept_old": true
+ },
+ {
+  "audio": "sh_damma_1608",
+  "text": "وُ",
+  "ok": true,
+  "rate": "-14%",
+  "F1": 380,
+  "F2": 927,
+  "vowel": 0.19,
+  "kept_old": false
+ },
+ {
+  "audio": "sh_kasra_1608",
+  "text": "وِ",
+  "ok": false,
+  "rate": "-34%",
+  "F1": 461,
+  "F2": 1428,
+  "vowel": 0.06,
+  "kept_old": true
+ },
+ {
+  "audio": "sh_fatha_1610",
+  "text": "يَ",
+  "ok": false,
+  "rate": "-24%",
+  "F1": 392,
+  "F2": 2701,
+  "vowel": 0.15,
+  "kept_old": true
+ },
+ {
+  "audio": "sh_damma_1610",
+  "text": "يُ",
+  "ok": true,
+  "rate": "-14%",
+  "F1": 401,
+  "F2": 1637,
+  "vowel": 0.1,
+  "kept_old": false
+ },
+ {
+  "audio": "sh_kasra_1610",
+  "text": "يِ",
+  "ok": false,
+  "rate": "-34%",
+  "F1": 282,
+  "F2": 3093,
+  "vowel": 0.29,
+  "kept_old": true
+ },
+ {
+  "audio": "sh_fatha_1602",
+  "text": "قَ",
+  "ok": true,
+  "rate": "-14%",
+  "F1": 476,
+  "F2": 1133,
+  "vowel": 0.11,
+  "kept_old": false
+ },
+ {
+  "audio": "sh_damma_1602",
+  "text": "قُ",
+  "ok": true,
+  "rate": "-14%",
+  "F1": 379,
+  "F2": 1090,
+  "vowel": 0.22,
+  "kept_old": false
+ },
+ {
+  "audio": "sh_kasra_1602",
+  "text": "قِ",
+  "ok": false,
+  "rate": "-14%",
+  "F1": 245,
+  "F2": 1397,
+  "vowel": 0.02,
+  "kept_old": true
+ },
+ {
+  "audio": "sh_fatha_1604",
+  "text": "لَ",
+  "ok": true,
+  "rate": "-14%",
+  "F1": 485,
+  "F2": 1900,
+  "vowel": 0.19,
+  "kept_old": false
+ },
+ {
+  "audio": "sh_damma_1604",
+  "text": "لُ",
+  "ok": false,
+  "rate": "-24%",
+  "F1": 423,
+  "F2": 1971,
+  "vowel": 0.11,
+  "kept_old": false
+ },
+ {
+  "audio": "sh_kasra_1604",
+  "text": "لِ",
+  "ok": false,
+  "rate": "-34%",
+  "F1": 348,
+  "F2": 2836,
+  "vowel": 0.21,
+  "kept_old": true
+ },
+ {
+  "audio": "sh_fatha_1593",
+  "text": "عَ",
+  "ok": false,
+  "rate": "-34%",
+  "F1": 1107,
+  "F2": 1592,
+  "vowel": 0.25,
+  "kept_old": true
+ },
+ {
+  "audio": "sh_damma_1593",
+  "text": "عُ",
+  "ok": true,
+  "rate": "-14%",
+  "F1": 603,
+  "F2": 1226,
+  "vowel": 0.33,
+  "kept_old": false
+ },
+ {
+  "audio": "sh_kasra_1593",
+  "text": "عِ",
+  "ok": true,
+  "rate": "-24%",
+  "F1": 1030,
+  "F2": 1554,
+  "vowel": 0.15,
+  "kept_old": false
+ },
+ {
+  "audio": "sh_fatha_1581",
+  "text": "حَ",
+  "ok": true,
+  "rate": "-14%",
+  "F1": 934,
+  "F2": 1573,
+  "vowel": 0.27,
+  "kept_old": false
+ },
+ {
+  "audio": "sh_damma_1581",
+  "text": "حُ",
+  "ok": true,
+  "rate": "-14%",
+  "F1": 355,
+  "F2": 1131,
+  "vowel": 0.23,
+  "kept_old": false
+ },
+ {
+  "audio": "sh_kasra_1581",
+  "text": "حِ",
+  "ok": true,
+  "rate": "-14%",
+  "F1": 345,
+  "F2": 2677,
+  "vowel": 0.17,
+  "kept_old": false
+ },
+ {
+  "audio": "sh_fatha_1588",
+  "text": "شَ",
+  "ok": false,
+  "rate": "-34%",
+  "F1": 324,
+  "F2": 2454,
+  "vowel": 0.12,
+  "kept_old": true
+ },
+ {
+  "audio": "sh_damma_1588",
+  "text": "شُ",
+  "ok": false,
+  "rate": "-24%",
+  "F1": 343,
+  "F2": 1616,
+  "vowel": 0.06,
+  "kept_old": true
+ },
+ {
+  "audio": "sh_kasra_1588",
+  "text": "شِ",
+  "ok": true,
+  "rate": "-14%",
+  "F1": 338,
+  "F2": 2553,
+  "vowel": 0.12,
+  "kept_old": false
+ },
+ {
+  "audio": "sh_fatha_1586",
+  "text": "زَ",
+  "ok": true,
+  "rate": "-14%",
+  "F1": 580,
+  "F2": 1736,
+  "vowel": 0.25,
+  "kept_old": false
+ },
+ {
+  "audio": "sh_damma_1586",
+  "text": "زُ",
+  "ok": false,
+  "rate": "-34%",
+  "F1": 398,
+  "F2": 1764,
+  "vowel": 0.18,
+  "kept_old": true
+ },
+ {
+  "audio": "sh_kasra_1586",
+  "text": "زِ",
+  "ok": true,
+  "rate": "-14%",
+  "F1": 373,
+  "F2": 2468,
+  "vowel": 0.11,
+  "kept_old": false
+ },
+ {
+  "audio": "sh_fatha_1580",
+  "text": "جَ",
+  "ok": true,
+  "rate": "-14%",
+  "F1": 606,
+  "F2": 2135,
+  "vowel": 0.14,
+  "kept_old": false
+ },
+ {
+  "audio": "sh_damma_1580",
+  "text": "جُ",
+  "ok": true,
+  "rate": "-34%",
+  "F1": 344,
+  "F2": 1595,
+  "vowel": 0.09,
+  "kept_old": false
+ },
+ {
+  "audio": "sh_kasra_1580",
+  "text": "جِ",
+  "ok": true,
+  "rate": "-14%",
+  "F1": 362,
+  "F2": 2635,
+  "vowel": 0.14,
+  "kept_old": false
+ },
+ {
+  "audio": "sh_fatha_1589",
+  "text": "صَ",
+  "ok": true,
+  "rate": "-14%",
+  "F1": 827,
+  "F2": 1604,
+  "vowel": 0.34,
+  "kept_old": false
+ },
+ {
+  "audio": "sh_damma_1589",
+  "text": "صُ",
+  "ok": true,
+  "rate": "-14%",
+  "F1": 440,
+  "F2": 1495,
+  "vowel": 0.08,
+  "kept_old": false
+ },
+ {
+  "audio": "sh_kasra_1589",
+  "text": "صِ",
+  "ok": false,
+  "rate": "-34%",
+  "F1": 518,
+  "F2": 1453,
+  "vowel": 0.26,
+  "kept_old": true
+ },
+ {
+  "audio": "sh_fatha_1571",
+  "text": "أَ",
+  "ok": true,
+  "rate": "-14%",
+  "F1": 662,
+  "F2": 2047,
+  "vowel": 0.12,
+  "kept_old": false
+ },
+ {
+  "audio": "sh_damma_1571",
+  "text": "أُ",
+  "ok": true,
+  "rate": "-14%",
+  "F1": 335,
+  "F2": 1280,
+  "vowel": 0.21,
+  "kept_old": false
+ },
+ {
+  "audio": "sh_fatha_1590",
+  "text": "ضَ",
+  "ok": true,
+  "rate": "-14%",
+  "F1": 588,
+  "F2": 1297,
+  "vowel": 0.21,
+  "kept_old": false
+ },
+ {
+  "audio": "sh_damma_1590",
+  "text": "ضُ",
+  "ok": true,
+  "rate": "-14%",
+  "F1": 409,
+  "F2": 1301,
+  "vowel": 0.17,
+  "kept_old": false
+ },
+ {
+  "audio": "sh_kasra_1590",
+  "text": "ضِ",
+  "ok": false,
+  "rate": "-34%",
+  "F1": 488,
+  "F2": 1166,
+  "vowel": 0.27,
+  "kept_old": true
+ },
+ {
+  "audio": "sh_fatha_1582",
+  "text": "خَ",
+  "ok": true,
+  "rate": "-14%",
+  "F1": 611,
+  "F2": 1513,
+  "vowel": 0.15,
+  "kept_old": false
+ },
+ {
+  "audio": "sh_damma_1582",
+  "text": "خُ",
+  "ok": true,
+  "rate": "-14%",
+  "F1": 346,
+  "F2": 1016,
+  "vowel": 0.3,
+  "kept_old": false
+ },
+ {
+  "audio": "sh_kasra_1582",
+  "text": "خِ",
+  "ok": false,
+  "rate": "-34%",
+  "F1": 275,
+  "F2": 1621,
+  "vowel": 0.05,
+  "kept_old": true
+ },
+ {
+  "audio": "sh_fatha_1579",
+  "text": "ثَ",
+  "ok": true,
+  "rate": "-14%",
+  "F1": 742,
+  "F2": 2079,
+  "vowel": 0.08,
+  "kept_old": false
+ },
+ {
+  "audio": "sh_damma_1579",
+  "text": "ثُ",
+  "ok": false,
+  "rate": "-24%",
+  "F1": 358,
+  "F2": 1798,
+  "vowel": 0.07,
+  "kept_old": true
+ },
+ {
+  "audio": "sh_kasra_1579",
+  "text": "ثِ",
+  "ok": true,
+  "rate": "-14%",
+  "F1": 370,
+  "F2": 2597,
+  "vowel": 0.17,
+  "kept_old": false
+ },
+ {
+  "audio": "sh_fatha_1603",
+  "text": "كَ",
+  "ok": false,
+  "rate": "-34%",
+  "F1": 385,
+  "F2": 2590,
+  "vowel": 0.09,
+  "kept_old": true
+ },
+ {
+  "audio": "sh_damma_1603",
+  "text": "كُ",
+  "ok": true,
+  "rate": "-14%",
+  "F1": 322,
+  "F2": 966,
+  "vowel": 0.12,
+  "kept_old": false
+ },
+ {
+  "audio": "sh_kasra_1603",
+  "text": "كِ",
+  "ok": false,
+  "rate": "-34%",
+  "F1": 348,
+  "F2": 2534,
+  "vowel": 0.05,
+  "kept_old": true
+ },
+ {
+  "audio": "sh_fatha_1594",
+  "text": "غَ",
+  "ok": false,
+  "rate": "-34%",
+  "F1": 367,
+  "F2": 1273,
+  "vowel": 0.27,
+  "kept_old": true
+ },
+ {
+  "audio": "sh_damma_1594",
+  "text": "غُ",
+  "ok": true,
+  "rate": "-14%",
+  "F1": 306,
+  "F2": 1084,
+  "vowel": 0.32,
+  "kept_old": false
+ },
+ {
+  "audio": "sh_kasra_1594",
+  "text": "غِ",
+  "ok": false,
+  "rate": "-34%",
+  "F1": 269,
+  "F2": 1335,
+  "vowel": 0.13,
+  "kept_old": false
+ },
+ {
+  "audio": "sh_fatha_1607",
+  "text": "هَ",
+  "ok": true,
+  "rate": "-14%",
+  "F1": 678,
+  "F2": 2385,
+  "vowel": 0.08,
+  "kept_old": false
+ },
+ {
+  "audio": "sh_damma_1607",
+  "text": "هُ",
+  "ok": false,
+  "rate": "-34%",
+  "F1": 474,
+  "F2": 2138,
+  "vowel": 0.09,
+  "kept_old": true
+ },
+ {
+  "audio": "sh_kasra_1607",
+  "text": "هِ",
+  "ok": false,
+  "rate": "-34%",
+  "F1": 357,
+  "F2": 2752,
+  "vowel": 0.2,
+  "kept_old": true
+ },
+ {
+  "audio": "sh_fatha_1584",
+  "text": "ذَ",
+  "ok": true,
+  "rate": "-14%",
+  "F1": 458,
+  "F2": 2062,
+  "vowel": 0.18,
+  "kept_old": false
+ },
+ {
+  "audio": "sh_damma_1584",
+  "text": "ذُ",
+  "ok": true,
+  "rate": "-24%",
+  "F1": 367,
+  "F2": 1676,
+  "vowel": 0.11,
+  "kept_old": false
+ },
+ {
+  "audio": "sh_kasra_1584",
+  "text": "ذِ",
+  "ok": true,
+  "rate": "-14%",
+  "F1": 364,
+  "F2": 2544,
+  "vowel": 0.1,
+  "kept_old": false
+ },
+ {
+  "audio": "sh_fatha_1592",
+  "text": "ظَ",
+  "ok": true,
+  "rate": "-14%",
+  "F1": 426,
+  "F2": 1600,
+  "vowel": 0.17,
+  "kept_old": false
+ },
+ {
+  "audio": "sh_damma_1592",
+  "text": "ظُ",
+  "ok": true,
+  "rate": "-14%",
+  "F1": 469,
+  "F2": 1741,
+  "vowel": 0.11,
+  "kept_old": false
+ },
+ {
+  "audio": "sh_kasra_1592",
+  "text": "ظِ",
+  "ok": false,
+  "rate": "-34%",
+  "F1": 702,
+  "F2": 1465,
+  "vowel": 0.23,
+  "kept_old": true
+ },
+ {
+  "audio": "syl_alif_1576",
+  "text": "بَا",
+  "ok": true,
+  "rate": "-34%",
+  "F1": 778,
+  "F2": 2036,
+  "vowel": 0.26,
+  "kept_old": false
+ },
+ {
+  "audio": "syl_alif_1605",
+  "text": "مَا",
+  "ok": true,
+  "rate": "-34%",
+  "F1": 623,
+  "F2": 2139,
+  "vowel": 0.2,
+  "kept_old": false
+ },
+ {
+  "audio": "syl_alif_1583",
+  "text": "دَا",
+  "ok": true,
+  "rate": "-34%",
+  "F1": 740,
+  "F2": 2118,
+  "vowel": 0.22,
+  "kept_old": false
+ },
+ {
+  "audio": "syl_alif_1601",
+  "text": "فَا",
+  "ok": false,
+  "rate": "-24%",
+  "F1": 547,
+  "F2": 2290,
+  "vowel": 0.16,
+  "kept_old": true
+ },
+ {
+  "audio": "syl_alif_1585",
+  "text": "رَا",
+  "ok": true,
+  "rate": "-24%",
+  "F1": 586,
+  "F2": 1401,
+  "vowel": 0.24,
+  "kept_old": false
+ },
+ {
+  "audio": "syl_alif_1587",
+  "text": "سَا",
+  "ok": true,
+  "rate": "-24%",
+  "F1": 708,
+  "F2": 2128,
+  "vowel": 0.23,
+  "kept_old": false
+ },
+ {
+  "audio": "syl_alif_1606",
+  "text": "نَا",
+  "ok": false,
+  "rate": "-34%",
+  "F1": 501,
+  "F2": 2196,
+  "vowel": 0.34,
+  "kept_old": true
+ },
+ {
+  "audio": "syl_alif_1578",
+  "text": "تَا",
+  "ok": false,
+  "rate": "-34%",
+  "F1": 768,
+  "F2": 2002,
+  "vowel": 0.13,
+  "kept_old": true
+ },
+ {
+  "audio": "syl_alif_1608",
+  "text": "وَا",
+  "ok": false,
+  "rate": "-34%",
+  "F1": 631,
+  "F2": 1182,
+  "vowel": 0.16,
+  "kept_old": true
+ },
+ {
+  "audio": "syl_alif_1610",
+  "text": "يَا",
+  "ok": false,
+  "rate": "-14%",
+  "F1": 606,
+  "F2": 2412,
+  "vowel": 0.09,
+  "kept_old": true
+ },
+ {
+  "audio": "syl_alif_1602",
+  "text": "قَا",
+  "ok": false,
+  "rate": "-34%",
+  "F1": 575,
+  "F2": 1215,
+  "vowel": 0.16,
+  "kept_old": false
+ },
+ {
+  "audio": "syl_alif_1604",
+  "text": "لَا",
+  "ok": false,
+  "rate": "-24%",
+  "F1": 725,
+  "F2": 2146,
+  "vowel": 0.16,
+  "kept_old": true
+ },
+ {
+  "audio": "syl_alif_1593",
+  "text": "عَا",
+  "ok": false,
+  "rate": "-34%",
+  "F1": 918,
+  "F2": 2083,
+  "vowel": 0.11,
+  "kept_old": true
+ },
+ {
+  "audio": "syl_alif_1581",
+  "text": "حَا",
+  "ok": true,
+  "rate": "-24%",
+  "F1": 1005,
+  "F2": 1613,
+  "vowel": 0.22,
+  "kept_old": false
+ },
+ {
+  "audio": "syl_alif_1588",
+  "text": "شَا",
+  "ok": false,
+  "rate": "-34%",
+  "F1": 690,
+  "F2": 2184,
+  "vowel": 0.14,
+  "kept_old": true
+ },
+ {
+  "audio": "syl_alif_1586",
+  "text": "زَا",
+  "ok": true,
+  "rate": "-24%",
+  "F1": 547,
+  "F2": 2000,
+  "vowel": 0.2,
+  "kept_old": false
+ },
+ {
+  "audio": "syl_alif_1580",
+  "text": "جَا",
+  "ok": false,
+  "rate": "-34%",
+  "F1": 683,
+  "F2": 2159,
+  "vowel": 0.19,
+  "kept_old": true
+ },
+ {
+  "audio": "syl_alif_1589",
+  "text": "صَا",
+  "ok": true,
+  "rate": "-24%",
+  "F1": 813,
+  "F2": 1474,
+  "vowel": 0.29,
+  "kept_old": false
+ },
+ {
+  "audio": "syl_alif_1590",
+  "text": "ضَا",
+  "ok": true,
+  "rate": "-14%",
+  "F1": 522,
+  "F2": 1277,
+  "vowel": 0.21,
+  "kept_old": false
+ },
+ {
+  "audio": "syl_alif_1582",
+  "text": "خَا",
+  "ok": true,
+  "rate": "-24%",
+  "F1": 826,
+  "F2": 1363,
+  "vowel": 0.21,
+  "kept_old": false
+ },
+ {
+  "audio": "syl_alif_1579",
+  "text": "ثَا",
+  "ok": false,
+  "rate": "-14%",
+  "F1": 541,
+  "F2": 2430,
+  "vowel": 0.13,
+  "kept_old": true
+ },
+ {
+  "audio": "syl_alif_1603",
+  "text": "كَا",
+  "ok": false,
+  "rate": "-34%",
+  "F1": 479,
+  "F2": 2514,
+  "vowel": 0.06,
+  "kept_old": true
+ },
+ {
+  "audio": "syl_alif_1594",
+  "text": "غَا",
+  "ok": true,
+  "rate": "-14%",
+  "F1": 733,
+  "F2": 1387,
+  "vowel": 0.21,
+  "kept_old": false
+ },
+ {
+  "audio": "syl_alif_1607",
+  "text": "هَا",
+  "ok": true,
+  "rate": "-24%",
+  "F1": 805,
+  "F2": 2097,
+  "vowel": 0.21,
+  "kept_old": false
+ },
+ {
+  "audio": "syl_alif_1584",
+  "text": "ذَا",
+  "ok": true,
+  "rate": "-14%",
+  "F1": 600,
+  "F2": 2041,
+  "vowel": 0.22,
+  "kept_old": false
+ },
+ {
+  "audio": "syl_alif_1592",
+  "text": "ظَا",
+  "ok": true,
+  "rate": "-14%",
+  "F1": 645,
+  "F2": 2058,
+  "vowel": 0.25,
+  "kept_old": false
+ },
+ {
+  "audio": "syl_waw_1576",
+  "text": "بُو",
+  "ok": true,
+  "rate": "-14%",
+  "F1": 335,
+  "F2": 797,
+  "vowel": 0.2,
+  "kept_old": false
+ },
+ {
+  "audio": "syl_waw_1605",
+  "text": "مُو",
+  "ok": true,
+  "rate": "-14%",
+  "F1": 250,
+  "F2": 889,
+  "vowel": 0.21,
+  "kept_old": false
+ },
+ {
+  "audio": "syl_waw_1583",
+  "text": "دُو",
+  "ok": true,
+  "rate": "-24%",
+  "F1": 332,
+  "F2": 1068,
+  "vowel": 0.19,
+  "kept_old": false
+ },
+ {
+  "audio": "syl_waw_1601",
+  "text": "فُو",
+  "ok": true,
+  "rate": "-24%",
+  "F1": 344,
+  "F2": 817,
+  "vowel": 0.18,
+  "kept_old": false
+ },
+ {
+  "audio": "syl_waw_1585",
+  "text": "رُو",
+  "ok": false,
+  "rate": "-34%",
+  "F1": 369,
+  "F2": 1118,
+  "vowel": 0.17,
+  "kept_old": true
+ },
+ {
+  "audio": "syl_waw_1587",
+  "text": "سُو",
+  "ok": false,
+  "rate": "-24%",
+  "F1": 315,
+  "F2": 1087,
+  "vowel": 0.14,
+  "kept_old": true
+ },
+ {
+  "audio": "syl_waw_1606",
+  "text": "نُو",
+  "ok": true,
+  "rate": "-24%",
+  "F1": 253,
+  "F2": 875,
+  "vowel": 0.19,
+  "kept_old": false
+ },
+ {
+  "audio": "syl_waw_1578",
+  "text": "تُو",
+  "ok": true,
+  "rate": "-34%",
+  "F1": 334,
+  "F2": 938,
+  "vowel": 0.18,
+  "kept_old": false
+ },
+ {
+  "audio": "syl_waw_1610",
+  "text": "يُو",
+  "ok": false,
+  "rate": "-34%",
+  "F1": 335,
+  "F2": 1117,
+  "vowel": 0.06,
+  "kept_old": true
+ },
+ {
+  "audio": "syl_waw_1602",
+  "text": "قُو",
+  "ok": true,
+  "rate": "-14%",
+  "F1": 377,
+  "F2": 784,
+  "vowel": 0.19,
+  "kept_old": false
+ },
+ {
+  "audio": "syl_waw_1604",
+  "text": "لُو",
+  "ok": false,
+  "rate": "-34%",
+  "F1": 381,
+  "F2": 1343,
+  "vowel": 0.07,
+  "kept_old": true
+ },
+ {
+  "audio": "syl_waw_1593",
+  "text": "عُو",
+  "ok": true,
+  "rate": "-34%",
+  "F1": 624,
+  "F2": 1150,
+  "vowel": 0.27,
+  "kept_old": false
+ },
+ {
+  "audio": "syl_waw_1581",
+  "text": "حُو",
+  "ok": true,
+  "rate": "-14%",
+  "F1": 372,
+  "F2": 852,
+  "vowel": 0.22,
+  "kept_old": false
+ },
+ {
+  "audio": "syl_waw_1588",
+  "text": "شُو",
+  "ok": false,
+  "rate": "-14%",
+  "F1": 361,
+  "F2": 1038,
+  "vowel": 0.06,
+  "kept_old": true
+ },
+ {
+  "audio": "syl_waw_1586",
+  "text": "زُو",
+  "ok": false,
+  "rate": "-24%",
+  "F1": 425,
+  "F2": 1374,
+  "vowel": 0.06,
+  "kept_old": true
+ },
+ {
+  "audio": "syl_waw_1580",
+  "text": "جُو",
+  "ok": false,
+  "rate": "-34%",
+  "F1": 345,
+  "F2": 1120,
+  "vowel": 0.13,
+  "kept_old": true
+ },
+ {
+  "audio": "syl_waw_1589",
+  "text": "صُو",
+  "ok": false,
+  "rate": "-34%",
+  "F1": 352,
+  "F2": 1093,
+  "vowel": 0.11,
+  "kept_old": true
+ },
+ {
+  "audio": "syl_waw_1590",
+  "text": "ضُو",
+  "ok": true,
+  "rate": "-34%",
+  "F1": 335,
+  "F2": 1009,
+  "vowel": 0.19,
+  "kept_old": false
+ },
+ {
+  "audio": "syl_waw_1582",
+  "text": "خُو",
+  "ok": true,
+  "rate": "-24%",
+  "F1": 396,
+  "F2": 838,
+  "vowel": 0.18,
+  "kept_old": false
+ },
+ {
+  "audio": "syl_waw_1579",
+  "text": "ثُو",
+  "ok": true,
+  "rate": "-34%",
+  "F1": 310,
+  "F2": 1000,
+  "vowel": 0.2,
+  "kept_old": false
+ },
+ {
+  "audio": "syl_waw_1603",
+  "text": "كُو",
+  "ok": true,
+  "rate": "-14%",
+  "F1": 379,
+  "F2": 871,
+  "vowel": 0.2,
+  "kept_old": false
+ },
+ {
+  "audio": "syl_waw_1594",
+  "text": "غُو",
+  "ok": true,
+  "rate": "-14%",
+  "F1": 358,
+  "F2": 997,
+  "vowel": 0.18,
+  "kept_old": false
+ },
+ {
+  "audio": "syl_waw_1607",
+  "text": "هُو",
+  "ok": false,
+  "rate": "-34%",
+  "F1": 399,
+  "F2": 960,
+  "vowel": 0.11,
+  "kept_old": true
+ },
+ {
+  "audio": "syl_waw_1584",
+  "text": "ذُو",
+  "ok": false,
+  "rate": "-34%",
+  "F1": 386,
+  "F2": 1137,
+  "vowel": 0.08,
+  "kept_old": true
+ },
+ {
+  "audio": "syl_waw_1592",
+  "text": "ظُو",
+  "ok": true,
+  "rate": "-14%",
+  "F1": 341,
+  "F2": 948,
+  "vowel": 0.19,
+  "kept_old": false
+ },
+ {
+  "audio": "syl_ya_1576",
+  "text": "بِي",
+  "ok": true,
+  "rate": "-14%",
+  "F1": 308,
+  "F2": 2940,
+  "vowel": 0.2,
+  "kept_old": false
+ },
+ {
+  "audio": "syl_ya_1605",
+  "text": "مِي",
+  "ok": true,
+  "rate": "-14%",
+  "F1": 314,
+  "F2": 2994,
+  "vowel": 0.21,
+  "kept_old": false
+ },
+ {
+  "audio": "syl_ya_1583",
+  "text": "دِي",
+  "ok": true,
+  "rate": "-14%",
+  "F1": 307,
+  "F2": 2928,
+  "vowel": 0.2,
+  "kept_old": false
+ },
+ {
+  "audio": "syl_ya_1601",
+  "text": "فِي",
+  "ok": false,
+  "rate": "-34%",
+  "F1": 374,
+  "F2": 2305,
+  "vowel": 0.12,
+  "kept_old": true
+ },
+ {
+  "audio": "syl_ya_1585",
+  "text": "رِي",
+  "ok": true,
+  "rate": "-14%",
+  "F1": 310,
+  "F2": 2885,
+  "vowel": 0.24,
+  "kept_old": false
+ },
+ {
+  "audio": "syl_ya_1587",
+  "text": "سِي",
+  "ok": true,
+  "rate": "-14%",
+  "F1": 352,
+  "F2": 2992,
+  "vowel": 0.2,
+  "kept_old": false
+ },
+ {
+  "audio": "syl_ya_1606",
+  "text": "نِي",
+  "ok": true,
+  "rate": "-14%",
+  "F1": 343,
+  "F2": 3031,
+  "vowel": 0.22,
+  "kept_old": false
+ },
+ {
+  "audio": "syl_ya_1578",
+  "text": "تِي",
+  "ok": true,
+  "rate": "-14%",
+  "F1": 296,
+  "F2": 2978,
+  "vowel": 0.22,
+  "kept_old": false
+ },
+ {
+  "audio": "syl_ya_1608",
+  "text": "وِي",
+  "ok": false,
+  "rate": "-34%",
+  "F1": 461,
+  "F2": 1428,
+  "vowel": 0.06,
+  "kept_old": true
+ },
+ {
+  "audio": "syl_ya_1602",
+  "text": "قِي",
+  "ok": true,
+  "rate": "-14%",
+  "F1": 302,
+  "F2": 2970,
+  "vowel": 0.2,
+  "kept_old": false
+ },
+ {
+  "audio": "syl_ya_1604",
+  "text": "لِي",
+  "ok": true,
+  "rate": "-24%",
+  "F1": 306,
+  "F2": 2853,
+  "vowel": 0.19,
+  "kept_old": false
+ },
+ {
+  "audio": "syl_ya_1593",
+  "text": "عِي",
+  "ok": false,
+  "rate": "-34%",
+  "F1": 358,
+  "F2": 2730,
+  "vowel": 0.15,
+  "kept_old": true
+ },
+ {
+  "audio": "syl_ya_1581",
+  "text": "حِي",
+  "ok": true,
+  "rate": "-14%",
+  "F1": 358,
+  "F2": 2885,
+  "vowel": 0.19,
+  "kept_old": false
+ },
+ {
+  "audio": "syl_ya_1588",
+  "text": "شِي",
+  "ok": true,
+  "rate": "-14%",
+  "F1": 343,
+  "F2": 2920,
+  "vowel": 0.22,
+  "kept_old": false
+ },
+ {
+  "audio": "syl_ya_1586",
+  "text": "زِي",
+  "ok": false,
+  "rate": "-14%",
+  "F1": 355,
+  "F2": 2710,
+  "vowel": 0.12,
+  "kept_old": true
+ },
+ {
+  "audio": "syl_ya_1580",
+  "text": "جِي",
+  "ok": true,
+  "rate": "-14%",
+  "F1": 335,
+  "F2": 2912,
+  "vowel": 0.22,
+  "kept_old": false
+ },
+ {
+  "audio": "syl_ya_1589",
+  "text": "صِي",
+  "ok": true,
+  "rate": "-14%",
+  "F1": 317,
+  "F2": 2915,
+  "vowel": 0.19,
+  "kept_old": false
+ },
+ {
+  "audio": "syl_ya_1590",
+  "text": "ضِي",
+  "ok": false,
+  "rate": "-24%",
+  "F1": 345,
+  "F2": 2737,
+  "vowel": 0.17,
+  "kept_old": true
+ },
+ {
+  "audio": "syl_ya_1582",
+  "text": "خِي",
+  "ok": true,
+  "rate": "-14%",
+  "F1": 352,
+  "F2": 2960,
+  "vowel": 0.18,
+  "kept_old": false
+ },
+ {
+  "audio": "syl_ya_1579",
+  "text": "ثِي",
+  "ok": true,
+  "rate": "-14%",
+  "F1": 293,
+  "F2": 3035,
+  "vowel": 0.33,
+  "kept_old": false
+ },
+ {
+  "audio": "syl_ya_1603",
+  "text": "كِي",
+  "ok": true,
+  "rate": "-14%",
+  "F1": 303,
+  "F2": 2965,
+  "vowel": 0.19,
+  "kept_old": false
+ },
+ {
+  "audio": "syl_ya_1594",
+  "text": "غِي",
+  "ok": false,
+  "rate": "-24%",
+  "F1": 347,
+  "F2": 2732,
+  "vowel": 0.16,
+  "kept_old": true
+ },
+ {
+  "audio": "syl_ya_1607",
+  "text": "هِي",
+  "ok": true,
+  "rate": "-14%",
+  "F1": 373,
+  "F2": 2651,
+  "vowel": 0.22,
+  "kept_old": false
+ },
+ {
+  "audio": "syl_ya_1584",
+  "text": "ذِي",
+  "ok": false,
+  "rate": "-24%",
+  "F1": 372,
+  "F2": 2762,
+  "vowel": 0.12,
+  "kept_old": true
+ },
+ {
+  "audio": "syl_ya_1592",
+  "text": "ظِي",
+  "ok": false,
+  "rate": "-24%",
+  "F1": 364,
+  "F2": 2692,
+  "vowel": 0.12,
+  "kept_old": true
+ }
+]

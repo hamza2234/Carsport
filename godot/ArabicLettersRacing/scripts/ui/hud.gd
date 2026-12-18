@@ -450,21 +450,6 @@ func show_wrong(question: Dictionary, _chosen: String) -> void:
 	_auto_hide_timer = -1.0
 
 
-func show_crash() -> void:
-	_feedback.visible = true
-	_feedback.modulate = Color(1, 1, 1, 1)
-	_feedback_title.text = "انتبه للطريق!"
-	_feedback_title.add_theme_color_override("font_color", UiTheme.COL_RED)
-	_feedback_text.text = "اصطدمت بسيارة"
-	_feedback_text.text_direction = Control.TEXT_DIRECTION_RTL
-	_feedback_text.add_theme_color_override("font_color", UiTheme.COL_TEXT)
-	_feedback_hint.text = "خسرت قلباً — سنكمل من هنا، حاول ألا تصطدم"
-	_feedback_button.text = "متابعة"
-	_feedback_button.visible = true
-	_feedback.add_theme_stylebox_override("panel", UiTheme.stylebox(UiTheme.COL_PANEL, 32, UiTheme.COL_RED, 3, 12))
-	_auto_hide_timer = -1.0
-
-
 func set_speed_fx(value: float) -> void:
 	if _speed_fx == null:
 		return

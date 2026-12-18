@@ -24,6 +24,11 @@ var speed_scale := 1.0
 var acceleration := 9.0
 var stopped := false
 var boost := false
+## Set while the question is being read: the pedal does nothing until the child
+## has heard the letter and the car is released.
+var boost_locked := false
+## Set while a question is being read: the car stops dead and cannot creep.
+var hold := false
 
 var visual: Node3D
 var wheels: Array = []
@@ -153,6 +158,7 @@ func reset_to_start() -> void:
 	_steer = 0.0
 	speed_scale = 1.0
 	boost = false
+	boost_locked = false
 	if _body_pivot != null:
 		_body_pivot.rotation = Vector3.ZERO
 
@@ -175,10 +181,17 @@ func _physics_process(delta: float) -> void:
 	if stopped:
 		velocity = Vector3.ZERO
 		return
+	if hold:
+		# A question is being read: stop dead and stay stopped, whatever the pedal does.
+		current_speed = move_toward(current_speed, 0.0, 160.0 * delta)
+		velocity = Vector3(0.0, 0.0, -current_speed)
+		move_and_slide()
+		global_position.y = 0.0
+		return
 
 	var wanted := target_speed * speed_scale
 	var accel := acceleration
-	if boost and speed_scale > 0.0:
+	if boost and not boost_locked and speed_scale > 0.0:
 		wanted = minf(target_speed * BOOST_MULT, BOOST_TOP_SPEED)
 		accel = acceleration * BOOST_ACCEL
 	current_speed = move_toward(current_speed, wanted, accel * delta)

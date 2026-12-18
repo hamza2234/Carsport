@@ -48,15 +48,9 @@ func _build() -> void:
 	_ring.rotation_degrees = Vector3(90, 0, 0)
 	add_child(_ring)
 
-	var star_mesh := SphereMesh.new()
-	star_mesh.radius = 0.34
-	star_mesh.height = 0.68
 	for lane in 3:
 		var star := Node3D.new()
-		var mi := MeshInstance3D.new()
-		mi.mesh = star_mesh
-		mi.material_override = Mats.emissive(Color(1.0, 0.9, 0.4), 1.4)
-		star.add_child(mi)
+		star.add_child(Props.star(Color(1.0, 0.88, 0.32), 1.6, 1.0))
 		star.position = Vector3((lane - 1) * 3.0, 1.5, 0)
 		add_child(star)
 		_stars.append(star)

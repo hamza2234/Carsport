@@ -219,10 +219,11 @@ static func rig_wheels(body: Node3D, model: Node3D) -> Array:
 	for n in nodes:
 		var node := n as Node3D
 		var body_xform := _relative_xform(node, body)
-		var scale := body_xform.basis.get_scale().length() / sqrt(3.0)
-		var box := aabb_in(node)
-		var radius := maxf(maxf(box.size.x, box.size.y), box.size.z) * 0.5 * scale
-		var p := body_xform.origin
+		# glTF wheels often keep their mesh offset in the vertices and sit at the
+		# model origin, so pivot on the tyre centre or it would orbit the car.
+		var tyre := _largest_mesh_in(node, body_xform)
+		var p := tyre.get_center()
+		var radius := maxf(tyre.size.y * 0.5, 0.18)
 		var steer := Node3D.new()
 		steer.name = "SteerPivot"
 		steer.transform = Transform3D(Basis.IDENTITY, p)
@@ -242,7 +243,33 @@ static func rig_wheels(body: Node3D, model: Node3D) -> Array:
 			"front": String(node.name).to_lower().contains("front"),
 			"radius": maxf(radius, 0.18),
 		})
+	# Every tyre of a car has the same size: one shared radius keeps the four
+	# wheels rolling at the same rate and the body at one height.
+	var radii: Array = []
+	for r in rigs:
+		radii.append(float((r as Dictionary).get("radius", 0.0)))
+	radii.sort()
+	var shared := 0.0
+	if not radii.is_empty():
+		shared = float(radii[radii.size() / 2])
+	for r in rigs:
+		(r as Dictionary)["radius"] = shared
 	return rigs
+
+
+## The tyre is the biggest mesh of a wheel; its bounds in body space tell us
+## where the wheel really sits and how tall it is, even when the exporter kept
+## the mesh offset in the vertices and left the node at the model origin.
+static func _largest_mesh_in(node: Node3D, body_xform: Transform3D) -> AABB:
+	var tyre := AABB(body_xform.origin, Vector3.ZERO)
+	var best := 0.0
+	for c in node.find_children("*", "MeshInstance3D", true, false):
+		var mi := c as MeshInstance3D
+		var b: AABB = (body_xform * _relative_xform(mi, node)) * mi.get_aabb()
+		if b.size.y > best:
+			best = b.size.y
+			tyre = b
+	return tyre
 
 
 ## Drops the body so the lowest tyre, not the body skirt, touches y = 0.

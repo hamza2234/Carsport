@@ -8,7 +8,8 @@ OUT = os.path.join(ROOT, "assets_shared", "data", "content.json")
 sys_path_added = os.path.dirname(os.path.abspath(__file__))
 if sys_path_added not in sys.path:
     sys.path.insert(0, sys_path_added)
-from curriculum import UNITS as BOOK_LETTER_UNITS, WORDS as BOOK_WORDS  # noqa: E402
+from curriculum import (UNITS as BOOK_LETTER_UNITS, WORDS as BOOK_WORDS,  # noqa: E402
+                        WORDS_START as BOOK_START, WORDS_END as BOOK_END)
 
 FATHA, DAMMA, KASRA = "\u064e", "\u064f", "\u0650"
 ALIF, WAW, YA = "\u0627", "\u0648", "\u064a"
@@ -276,6 +277,8 @@ MODES = [
     {"id": "complete", "title": "أكمل الكلمة", "subtitle": "يختار المقطع الناقص في الكلمة", "icon": "badge"},
     {"id": "train", "title": "قطار الحروف", "subtitle": "يختار أول مقطع في الكلمة", "icon": "train"},
     {"id": "memory", "title": "ذاكرة الحروف", "subtitle": "يسمع الصوت ويختار من الذاكرة", "icon": "memory"},
+    {"id": "word_start", "title": "كلمات تبدأ بالحرف", "subtitle": "يختار الكلمة التي تبدأ بالحرف", "icon": "star"},
+    {"id": "word_end", "title": "كلمات تنتهي بالحرف", "subtitle": "يختار الكلمة التي تنتهي بالحرف", "icon": "star"},
 ]
 
 WORLDS = [
@@ -339,58 +342,95 @@ def _stage_texts(letter):
 
 LEVELS = []
 _lid = 0
+
+
+def _add(level):
+    """Appends a level with the pacing values that grow along the whole course."""
+    global _lid
+    _lid += 1
+    lv = dict(level)
+    lv["id"] = _lid
+    lv["base_speed"] = round(8.5 + _lid * 0.09, 2)
+    lv["speed_step"] = round(0.25 + _lid * 0.004, 3)
+    lv["difficulty"] = min(5, 1 + _lid // 26)
+    lv["crawl"] = round(0.42 + _lid * 0.0014, 3)
+    lv["hide_cards"] = _lid <= 3
+    LEVELS.append(lv)
+
+
+# One letter at a time: shape, short vowels, madd, then the book words that
+# start or end with it, and only then the next letter.
 for _ui, _unit in enumerate(BOOK_UNITS):
     for _letter in _unit["letters"]:
         _name = LETTER_NAMES[_letter]
         _short, _long = _stage_texts(_letter)
-        for _stage, _mode, _madd, _title, _objective, _q in STAGES:
-            if _stage in ("short", "long") and not (_short if _stage == "short" else _long):
-                continue
-            if _stage in ("short", "long") and _letter == "ة":
-                continue
-            _lid += 1
-            _t = _title.format(name=_name, shorts=_short, longs=_long)
-            LEVELS.append({
-                "id": _lid,
-                "unit": _ui + 1,
-                "unit_title": _unit["title"],
-                "letter": _letter,
-                "letter_name": _name,
-                "stage": _stage,
-                "title": _t,
-                "subtitle": _objective.format(name=_name),
-                "madd": _madd,
-                "mode": _mode,
-                "letters": [_letter],
-                "environment": _unit["environment"],
-                "music": _unit["music"],
-                "questions": _q,
-                "base_speed": round(8.5 + _lid * 0.11, 2),
-                "speed_step": round(0.25 + _lid * 0.004, 3),
-                "difficulty": min(5, 1 + _lid // 24),
-                "crawl": round(0.42 + _lid * 0.0016, 3),
-                "hide_cards": _lid <= 3,
-            })
+        _common = {
+            "unit": _ui + 1, "unit_title": _unit["title"],
+            "letter": _letter, "letter_name": _name,
+            "environment": _unit["environment"], "music": _unit["music"],
+        }
+        _add(dict(_common, stage="letter", mode="hunt", madd="letters", letters=[_letter],
+                  title="حَرْف %s" % _name,
+                  subtitle="أَتَعَرَّفُ عَلَى شَكْلِ حَرْفِ %s وَأُمَيِّزُهُ بَيْنَ الْحُرُوف" % _name,
+                  questions=6))
+        if _letter != "ة":
+            if _short:
+                _add(dict(_common, stage="short", mode="madd", madd="short", letters=[_letter],
+                          title="حَرَكَاتُ %s: %s" % (_name, _short),
+                          subtitle="أَنْطِقُ %s مَعَ الْحَرَكَاتِ الْقَصِيرَة: فَتْحَة وَضَمَّة وَكَسْرَة" % _name,
+                          questions=6))
+            if _long:
+                _add(dict(_common, stage="long", mode="madd", madd="long", letters=[_letter],
+                          title="مُدُودُ %s: %s" % (_name, _long),
+                          subtitle="أَقْرَأُ الْمَدَّ الطَّوِيلَ لِحَرْفِ %s وَأُمَيِّزُ بَيْنَ الْمَدُود" % _name,
+                          questions=8))
 
-# Stage races on the three imported SuperTuxKart-style tracks.
-LEVELS += [
-    {"id": _lid + 1, "title": "وادي الزيتون", "subtitle": "صيد الحروف في الوادي",
-     "madd": "letters", "mode": "hunt", "environment": "olivermath", "music": "forest",
-     "questions": 14, "base_speed": 19.0, "speed_step": 0.6, "difficulty": 4, "crawl": 0.55},
-    {"id": _lid + 2, "title": "كثبان الصحراء", "subtitle": "أكمل الكلمة على الكثبان",
-     "madd": "complete", "mode": "complete", "environment": "dunas", "music": "desert",
-     "questions": 16, "base_speed": 20.5, "speed_step": 0.65, "difficulty": 4, "crawl": 0.57},
-    {"id": _lid + 3, "title": "جزيرة الفردوس", "subtitle": "قطار الحروف على الشاطئ",
-     "madd": "words", "mode": "train", "environment": "paradiso", "music": "island",
-     "questions": 16, "base_speed": 21.5, "speed_step": 0.7, "difficulty": 5, "crawl": 0.58},
-    {"id": _lid + 4, "title": "ذاكرة الوادي", "subtitle": "تذكّر الصوت واختر",
-     "madd": "mixed", "mode": "memory", "environment": "olivermath", "music": "forest",
-     "questions": 16, "base_speed": 22.5, "speed_step": 0.8, "difficulty": 5, "crawl": 0.6},
-    {"id": _lid + 5, "title": "بطل الحروف", "subtitle": "المرحلة الأخيرة في الصحراء",
-     "madd": "words", "mode": "words", "environment": "dunas", "music": "desert",
-     "questions": 20, "base_speed": 24.0, "speed_step": 1.0, "difficulty": 5, "crawl": 0.64},
+        # Book words for this letter, once its sounds are done.
+        _starts = BOOK_START.get(_letter, [])
+        _ends = BOOK_END.get(_letter, [])
+        _words_common = dict(_common, letters=[_letter], madd="words", mode="words", stage="words")
+        if len(_starts) >= 3:
+            _add(dict(_words_common, mode="word_start", stage="words_start",
+                      title="كَلِمَاتٌ تَبْدَأُ بِحَرْفِ %s" % _name,
+                      subtitle="أَخْتَارُ الْكَلِمَةَ الَّتِي تَبْدَأُ بِحَرْفِ %s مِنْ كِتَابِ الْقِرَاءَة" % _name,
+                      questions=6))
+        if len(_ends) >= 3:
+            _add(dict(_words_common, mode="word_end", stage="words_end",
+                      title="كَلِمَاتٌ تَنْتَهِي بِحَرْفِ %s" % _name,
+                      subtitle="أَخْتَارُ الْكَلِمَةَ الَّتِي تَنْتَهِي بِحَرْفِ %s مِنْ كِتَابِ الْقِرَاءَة" % _name,
+                      questions=6))
+        if len(_starts) < 3 and len(_ends) < 3:
+            _add(dict(_words_common, title="كَلِمَاتٌ فِيهَا %s" % _name,
+                      subtitle="أَخْتَارُ الْكَلِمَةَ الَّتِي فِيهَا حَرْفُ %s مِنْ كِتَابِ الْقِرَاءَة" % _name,
+                      questions=6))
+
+# Stage 3 - reading the whole book: mixed madds, complete-the-word, the letter
+# train, memory and the five long races.
+READING_STAGES = [
+    ("مُرَاجَعَةُ الْحُرُوفِ", "أُمَيِّزُ الْحُرُوفَ وَالْمَدُودَ مَعًا", "mixed", "mixed", "hunt", 12),
+    ("أُكْمِلُ الْكَلِمَة", "أَخْتَارُ الْمَقْطَعَ النَّاقِصَ فِي الْكَلِمَة", "words", "complete", "complete", 12),
+    ("قِطَارُ الْكَلِمَات", "أَرْكَبُ الْكَلِمَةَ مِنْ مَقَاطِعِهَا", "words", "train", "train", 12),
+    ("ذَاكِرَةُ الْكَلِمَات", "أَتَذَكَّرُ صَوْتَ الْكَلِمَةِ وَأَخْتَارُهَا", "words", "memory", "memory", 12),
+    ("قِرَاءَةُ الْكِتَاب", "أَقْرَأُ كَلِمَاتِ الْكِتَابِ كَامِلَة", "words", "words", "words", 14),
 ]
+for _title, _sub, _madd, _mode, _stage, _q in READING_STAGES:
+    _add({"unit": 7, "unit_title": "مُرَاجَعَةُ الْكِتَاب", "letter": "", "letter_name": "",
+          "stage": _stage, "mode": _mode, "madd": _madd, "letters": [],
+          "title": _title, "subtitle": _sub, "questions": _q,
+          "environment": "city", "music": "city"})
 
+for _title, _sub, _madd, _mode, _env, _music, _q, _speed in [
+    ("وادي الزيتون", "صيد الحروف في الوادي", "letters", "hunt", "olivermath", "forest", 14, 19.0),
+    ("كثبان الصحراء", "أكمل الكلمة على الكثبان", "complete", "complete", "dunas", "desert", 16, 20.5),
+    ("جزيرة الفردوس", "قطار الحروف على الشاطئ", "words", "train", "paradiso", "island", 16, 21.5),
+    ("ذاكرة الوادي", "تذكّر الصوت واختر", "mixed", "memory", "olivermath", "forest", 16, 22.5),
+    ("بطل الحروف", "المرحلة الأخيرة في الصحراء", "words", "words", "dunas", "desert", 20, 24.0),
+]:
+    _add({"unit": 8, "unit_title": "سِبَاقَاتُ الْبُطُولَة", "letter": "", "letter_name": "",
+          "stage": _mode, "mode": _mode, "madd": _madd, "letters": [],
+          "title": _title, "subtitle": _sub, "questions": _q,
+          "environment": _env, "music": _music, "base_speed": _speed,
+          "speed_step": 0.7, "difficulty": 5, "crawl": 0.6})
 
 CARS = [
     {"id": "falcon", "name": "الصقر", "color": "#E53935", "accent": "#FFD54F", "unlock_level": 0},
@@ -489,6 +529,15 @@ def build():
                           "madd": madd, "letter": letter,
                           "audio": f"word_{wid}", "lead": lead, "rest": rest})
 
+    # Which book words start / end with each letter, for the two word-hunt stages.
+    word_sets = {}
+    known = {w["text"] for w in words}
+    for letter in BOOK_LETTERS:
+        starts = [t for t in BOOK_START.get(letter, []) if t in known]
+        ends = [t for t in BOOK_END.get(letter, []) if t in known]
+        if starts or ends:
+            word_sets[letter] = {"start": starts, "end": ends}
+
     data = {
         "meta": {"version": 2, "title": "سباق الحروف العربية", "author": "Arabic Letters Racing"},
         "letters": [{"char": l, "name": LETTER_NAMES[l],
@@ -497,6 +546,7 @@ def build():
         "madds": MADDS + STAGE_MADDS,
         "syllables": syllables,
         "words": words,
+        "word_sets": word_sets,
         "levels": LEVELS,
         "modes": MODES,
         "worlds": WORLDS,
@@ -515,6 +565,15 @@ def build():
             {"id": "cast_find_ya", "text": "ابحث عن المد بالياء!"},
             {"id": "cast_find_mixed", "text": "انتبه، المدود مختلطة!"},
             {"id": "cast_find_words", "text": "اسمع الكلمة واختر الصحيح!"},
+            {"id": "cast_find_start", "text": "ابحث عن الكلمة التي تبدأ بالحرف!"},
+            {"id": "cast_find_end", "text": "ابحث عن الكلمة التي تنتهي بالحرف!"},
+        ] + [
+            {"id": "ask_start_%d" % ord(l), "text": "أين الكلمة التي تبدأ بحرف %s؟" % LETTER_NAMES[l]}
+            for l in BOOK_LETTERS
+        ] + [
+            {"id": "ask_end_%d" % ord(l), "text": "أين الكلمة التي تنتهي بحرف %s؟" % LETTER_NAMES[l]}
+            for l in BOOK_LETTERS
+        ] + [
             {"id": "cast_wrong_retry", "text": "لا بأس! سوف نسأل نفس السؤال مرة أخرى، استمع جيداً"},
             {"id": "cast_voice_guide", "text": "اتبع الصوت واذهب إلى الطريق الصحيح"},
             {"id": "cast_find_letters", "text": "اسمع الحرف واختره!"},

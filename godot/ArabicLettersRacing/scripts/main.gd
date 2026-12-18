@@ -42,7 +42,6 @@ func _ready() -> void:
 	race.countdown_tick.connect(_on_countdown_tick)
 	race.level_restarted.connect(_on_level_restarted)
 	race.reward_collected.connect(_on_reward_collected)
-	race.crashed.connect(_on_crashed)
 
 	traffic = Traffic.new()
 	traffic.name = "Traffic"
@@ -71,11 +70,6 @@ func _process(_delta: float) -> void:
 	ui.hud.set_speed_fx(intensity)
 
 
-func _on_crashed() -> void:
-	ui.hud.show_crash()
-	_auto_retry_after_feedback()
-
-
 func _on_reward_collected(points: int) -> void:
 	ui.hud.show_toast("طريق المكافآت!  +%d" % points)
 
@@ -102,7 +96,7 @@ func _connect_ui() -> void:
 
 
 func _on_boost_changed(active: bool) -> void:
-	if car != null:
+	if car != null and not car.boost_locked:
 		car.boost = active
 
 
@@ -144,6 +138,7 @@ func start_level(level_id: int) -> void:
 		"alif": "cast_find_alif", "waw": "cast_find_waw", "ya": "cast_find_ya",
 		"mixed": "cast_find_mixed", "words": "cast_find_words", "letters": "cast_find_letters",
 		"hunt": "cast_find_letters", "train": "cast_find_train", "memory": "cast_find_memory",
+		"word_start": "cast_find_start", "word_end": "cast_find_end",
 	}
 	var find_line: String = String(find_lines.get(String(level.get("mode", "listen")), "cast_ready"))
 	Sound.play_voice_queue(["cast_ready", find_line])

@@ -9,7 +9,6 @@ signal countdown_tick(step: int)
 signal level_restarted
 signal reward_collected(points: int)
 signal options_revealed
-signal crashed
 
 const ROW_SPACING := 200.0
 const ROW_COUNT := 4
@@ -39,11 +38,18 @@ var _last_wrong_row: QuestionRow
 var _finish_pending := false
 var _hint_elapsed := 0.0
 var _think_timer := 0.0
+var _hold_time := 0.0
 var _crawl := THINK_CRAWL
 var companion: Companion
 var _reward_gate: RewardGate
 var _reward_pending := false
 const REWARD_STREAK := 3
+
+## Presents scattered along the road, independent of the questions.
+var _gifts: Array[Gift] = []
+var _next_gift_z := 0.0
+const GIFT_EVERY := 95.0
+const GIFT_AHEAD := 260.0
 
 
 func setup(car_ref: CarController, cam: CameraRig, world_ref: WorldBuilder) -> void:
@@ -64,6 +70,12 @@ func start_level(level: Dictionary) -> void:
 	GameState.start_level(level)
 	world.apply_environment(String(level.get("environment", "city")))
 	car.reset_to_start()
+	car.hold = false
+	for g in _gifts:
+		if is_instance_valid(g):
+			g.queue_free()
+	_gifts.clear()
+	_next_gift_z = 0.0
 	car.target_speed = 0.0
 	car.stopped = true
 	active = true
@@ -76,6 +88,7 @@ func start_level(level: Dictionary) -> void:
 	_last_wrong_row = null
 	_hint_elapsed = 0.0
 	_think_timer = 0.0
+	_hold_time = 0.0
 	_crawl = float(level.get("crawl", THINK_CRAWL))
 	_reward_pending = false
 	if is_instance_valid(_reward_gate):
@@ -136,6 +149,7 @@ func _process(delta: float) -> void:
 	var car_z := car.global_position.z
 	var car_lane := _car_lane()
 	_tick_reward_gate()
+	_tick_gifts()
 
 	for row in rows:
 		var r: QuestionRow = row
@@ -158,8 +172,11 @@ func _process(delta: float) -> void:
 		if r.hidden and not r.revealed and dist >= -REVEAL_DISTANCE:
 			r.reveal()
 			options_revealed.emit()
-		# A prompted row that the car reached (or slipped past) is judged once.
+		# A prompted row that the car reached (or slipped past) is judged once, and
+		# only after the question has been heard from beginning to end.
 		if r.prompted and dist >= -0.9:
+			if Sound.is_voice_playing() or car.hold:
+				continue
 			_resolve(r, car_lane)
 
 	if _finish_spawned and _finish_z != 0.0 and car_z < _finish_z:
@@ -212,26 +229,37 @@ func _prompt_clips(q: Dictionary) -> Array:
 func _play_prompt(row: QuestionRow) -> void:
 	var q := row.question
 	# Speaks "با ... با، أو، بو، أو، بي" instead of a long instruction sentence.
-	Sound.play_voice_queue(_prompt_clips(q))
+	var clips := _prompt_clips(q)
+	Sound.play_voice_queue(clips)
+	_hold_time = Sound.voice_queue_length(clips)
 	prompt_started.emit(q, row.index, GameState.questions.size())
 	_hint_elapsed = 0.0
 	_think_timer = THINK_STOP_TIME
 	car.speed_scale = 0.0
+	car.boost = false
+	car.boost_locked = true
+	car.hold = true
 
 
 func _tick_thinking(delta: float) -> void:
-	if _think_timer <= 0.0:
+	_hold_time = maxf(_hold_time - delta, 0.0)
+	if _think_timer <= 0.0 and _hold_time <= 0.0:
 		# A restart or a crash can leave the throttle at zero while no prompt is
 		# active; never let that survive into free driving.
+		car.hold = false
 		if car.speed_scale == 0.0:
 			car.speed_scale = _crawl
 		return
-	# Hold the car while the question is still being spoken, then crawl.
-	if Sound.is_voice_playing():
+	# The car stays frozen until the last word of the question is heard, so a
+	# child can never reach the gates before knowing what is asked. The measured
+	# clip length keeps the hold honest even when the driver reports no playback.
+	if _hold_time > 0.0 or Sound.is_voice_playing():
 		_think_timer = maxf(_think_timer, 0.3)
+		car.hold = true
 		return
 	_think_timer -= delta
 	if _think_timer <= 0.0:
+		car.hold = false
 		car.speed_scale = _crawl
 
 
@@ -263,21 +291,21 @@ func _resolve(row: QuestionRow, car_lane: int) -> void:
 		_handle_wrong(row, gate)
 
 
-func _on_car_hit_traffic(_body: Node) -> void:
+func _on_car_hit_traffic(body: Node) -> void:
 	if not active or paused:
 		return
-	paused = true
-	awaiting_continue = true
-	_last_wrong_row = null
-	car.stop_car()
-	car.speed_scale = 1.0
-	camera.add_shake(0.85)
+	# Bumping a car is a driving mistake, not a wrong answer: crash sound only,
+	# then the race carries on at a slower speed.
+	camera.add_shake(0.7)
 	Sound.play_sfx("crash", 3.0)
 	if companion != null:
 		companion.sad()
-	GameState.register_wrong("")
-	Sound.play_voice_queue(["ui_wrong", "cast_wrong_retry"])
-	crashed.emit()
+	car.current_speed *= 0.45
+	car.boost = false
+	var hitbox := body as TrafficHitbox
+	if hitbox != null and hitbox.traffic != null:
+		var shove := hitbox.get_parent() as Node3D
+		hitbox.traffic.call("shove", shove)
 
 
 func _on_car_hit_gate(gate_node: Node) -> void:
@@ -338,6 +366,7 @@ func resume_after_feedback() -> void:
 	# A traffic crash has no row to rebuild: resume the run on the open road.
 	if is_instance_valid(row):
 		_retry_row(row)
+	car.boost_locked = false
 	car.speed_scale = 1.0
 	car.resume_car(GameState.level_speed_for(GameState.question_index))
 
@@ -368,6 +397,7 @@ func _after_answer() -> void:
 		return
 	var speed := GameState.level_speed_for(answered)
 	# Full throttle again after a correct answer, with a short boost for the win.
+	car.boost_locked = false
 	car.speed_scale = 1.0
 	car.target_speed = speed + 2.5
 
@@ -404,6 +434,46 @@ func _tick_reward_gate() -> void:
 		return
 	if car.global_position.z < _reward_gate.position.z + 0.5:
 		_reward_gate.collect()
+
+
+## Keeps one present in view every GIFT_EVERY metres and collects the ones the
+## car drives into.
+func _tick_gifts() -> void:
+	if not active or paused:
+		return
+	if _next_gift_z == 0.0:
+		_next_gift_z = car.global_position.z - 60.0
+	var guard := 0
+	while _next_gift_z > car.global_position.z - GIFT_AHEAD and guard < 8:
+		guard += 1
+		var gift := Gift.new()
+		gift.name = "Gift"
+		add_child(gift)
+		var lane: int = randi() % 3
+		gift.position = Vector3(car.lane_center_x(lane), 0.0, _next_gift_z)
+		gift.collected.connect(_on_gift_collected)
+		_gifts.append(gift)
+		_next_gift_z -= GIFT_EVERY
+	var alive: Array[Gift] = []
+	for g in _gifts:
+		if not is_instance_valid(g):
+			continue
+		if g.global_position.z > car.global_position.z + 12.0:
+			g.queue_free()
+			continue
+		if absf(g.global_position.x - car.global_position.x) < 2.1 and absf(g.global_position.z - car.global_position.z) < 2.4:
+			g.collect()
+			continue
+		alive.append(g)
+	_gifts = alive
+
+
+func _on_gift_collected(points: int) -> void:
+	GameState.score += points
+	GameState.score_changed.emit(GameState.score, GameState.streak)
+	Sound.play_sfx("star", 0.0)
+	if companion != null:
+		companion.cheer()
 
 
 func _spawn_finish() -> void:

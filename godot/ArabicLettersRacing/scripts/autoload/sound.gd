@@ -7,6 +7,7 @@ const SFX_DIR := "res://assets/audio/sfx/"
 var _music: AudioStreamPlayer
 var _engine: AudioStreamPlayer
 var _voice: AudioStreamPlayer
+var _voice_gen := 0
 var _sfx_pool: Array[AudioStreamPlayer] = []
 var _sfx_next := 0
 var _stream_cache: Dictionary = {}
@@ -146,24 +147,41 @@ func play_voice(id: String, interrupt: bool = true) -> void:
 	_voice.play()
 
 
+## Total length of a voice queue in seconds, so the caller can hold the game for
+## exactly as long as the child hears words (silent audio drivers report no playback).
+func voice_queue_length(ids: Array) -> float:
+	var total := 0.0
+	for id in ids:
+		var stream := _load_stream(VOICE_DIR + String(id) + ".mp3")
+		if stream == null:
+			continue
+		total += stream.get_length() + 0.18
+	return total
+
+
 func play_voice_queue(ids: Array) -> void:
+	_voice_gen += 1
 	_voice.stop()
-	_play_sequence(ids, 0)
+	_play_sequence(ids, 0, _voice_gen)
 
 
-func _play_sequence(ids: Array, index: int) -> void:
-	if index >= ids.size():
+## A stopped sequence never gets its `finished` signal, so each run carries the
+## generation it started with and gives up as soon as a newer queue takes over.
+func _play_sequence(ids: Array, index: int, gen: int) -> void:
+	if index >= ids.size() or gen != _voice_gen:
 		return
 	var stream := _load_stream(VOICE_DIR + String(ids[index]) + ".mp3")
 	if stream == null:
-		_play_sequence(ids, index + 1)
+		_play_sequence(ids, index + 1, gen)
 		return
 	_voice.stream = stream
 	_voice.play()
 	await _voice.finished
+	if gen != _voice_gen:
+		return
 	if index + 1 < ids.size():
 		await get_tree().create_timer(0.18).timeout
-	_play_sequence(ids, index + 1)
+	_play_sequence(ids, index + 1, gen)
 
 
 var _tts_voice := ""

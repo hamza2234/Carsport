@@ -18,6 +18,10 @@ static func build(level: Dictionary, content: Dictionary, count: int, rng: Rando
 			return _build_memory(level, content, count, rng)
 		"words":
 			return _build_words(level, content, count, rng)
+		"word_start":
+			return _build_word_position(level, content, count, rng, true)
+		"word_end":
+			return _build_word_position(level, content, count, rng, false)
 		"madd":
 			return _build_mixed(level, content, count, rng)
 	if kind == "words":
@@ -201,6 +205,63 @@ static func _build_words(level: Dictionary, content: Dictionary, count: int, rng
 			"madd": String(item.get("madd", "")),
 			"options": _shuffled(options, rng),
 			"explain": _explain("word", item, content),
+		})
+	return questions
+
+
+static func _plain(text: String) -> String:
+	var out := ""
+	for c in text:
+		var code := c.unicode_at(0)
+		if code >= 0x064B and code <= 0x0652:
+			continue
+		out += c
+	return out
+
+
+## "Which book word starts (or ends) with this letter?" - the two stages that
+## follow a letter's syllables. Distractors never satisfy the rule, so the
+## answer is unambiguous.
+static func _build_word_position(level: Dictionary, content: Dictionary, count: int, rng: RandomNumberGenerator, at_start: bool) -> Array:
+	var letter := String(level.get("letter", ""))
+	var sets: Dictionary = content.get("word_sets", {}).get(letter, {})
+	var texts: Array = sets.get("start" if at_start else "end", [])
+	var by_text := {}
+	for w in content.get("words", []):
+		by_text[String(w.get("text", ""))] = w
+	var pool: Array = []
+	for t in texts:
+		if by_text.has(String(t)):
+			pool.append(by_text[String(t)])
+	if pool.size() < 3:
+		return []
+	var others: Array = []
+	for w in content.get("words", []):
+		var plain := _plain(String(w.get("text", "")))
+		if plain.is_empty():
+			continue
+		var hit := plain.begins_with(letter) if at_start else plain.ends_with(letter)
+		if not hit:
+			others.append(w)
+	if others.size() < 2:
+		return []
+	var chosen := _shuffled(pool, rng)
+	var questions: Array = []
+	for i in maxi(count, 1):
+		var item: Dictionary = chosen[i % chosen.size()]
+		var distractors := _shuffled(others, rng)
+		var options: Array = [_option_from(item, true)]
+		for d in distractors.slice(0, 2):
+			options.append(_option_from(d, false))
+		var ask := "ask_%s_%d" % ["start" if at_start else "end", letter.unicode_at(0)]
+		questions.append({
+			"kind": "word",
+			"prompt_audio": ask,
+			"target_text": String(item.get("text", "")),
+			"target_audio": String(item.get("audio", "")),
+			"madd": String(item.get("madd", "")),
+			"options": _shuffled(options, rng),
+			"explain": ("تبدأ بـ " if at_start else "تنتهي بـ ") + letter + ": " + String(item.get("text", "")),
 		})
 	return questions
 

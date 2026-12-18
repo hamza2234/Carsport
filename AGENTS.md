@@ -17,8 +17,10 @@ Repository notes for coding agents working on Arabic Letters Racing.
 
 - All content comes from `tools/curriculum.py` (كتاب القراءة — الأول الابتدائي): 6 units,
   their letters, and a word list per letter. Never add letters or words from outside the
-  book. `gen_content.py` builds one level per letter and stage, in book order:
-  `letter` (hunt) → `short` (بَ بُ بِ) → `long` (بَا بُو بِي) → `words`.
+  book. `gen_content.py` walks one letter at a time, in book order:
+  `letter` (hunt) → `short` (بَ بُ بِ) → `long` (بَا بُو بِي) → `word_start` (كلمات تبدأ بـ)
+  → `word_end` (كلمات تنتهي بـ), then the next letter. A letter with fewer than three
+  book words in either direction falls back to a single `words` stage.
 - Level ids must stay sequential from 1; the level screen and `SaveGame` unlock by id.
   The five challenge races are appended last (ids after the curriculum levels).
 - `question_builder.gd` matches the two book stages through `kind` (`short` / `long`),
@@ -53,6 +55,12 @@ plus a debug keystore configured in the editor settings (`~/.config/godot/editor
   `move_and_slide`) must stay independent of the question flow
   (`scripts/gameplay/race_manager.gd`). The race manager only emits
   `prompt_started` / `answer_resolved` / `race_completed`.
+- While a question is read the car must not move: `race_manager` sets `car.hold = true`
+  and holds it for `Sound.voice_queue_length(clips)` seconds, so the freeze matches the
+  real audio even when the driver reports no playback. Never gate the hold on
+  `Sound.is_voice_playing()` alone.
+- Star meshes come from `scripts/world/props.gd` (`Props.star`); gifts and the reward gate
+  both use it, so a star looks the same everywhere.
 - Content is data-driven: add letters, syllables, words or player names to
   `assets/data/content.json`, then regenerate voice clips with `tools/gen_audio.py`.
   Anything added to `names` also needs a `praise_<name>` and `great_<name>` clip; unknown
