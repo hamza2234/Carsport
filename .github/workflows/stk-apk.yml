@@ -28,6 +28,10 @@ jobs:
           git clone --depth 1 https://github.com/supertuxkart/stk-code.git stk-src
           ./stk/apply_to_stk.sh stk-src
 
+      - name: Fetch the game assets
+        run: |
+          git clone --depth 1 https://github.com/supertuxkart/stk-assets.git stk-assets
+
       - name: Fetch the Android library sources
         run: |
           curl -L -o deps.tar.xz \
@@ -58,6 +62,8 @@ jobs:
           NDK_PATH: ${{ github.workspace }}/stk-src/android/android-ndk
           COMPILE_ARCH: aarch64
           BUILD_TYPE: debug
+          KARTS: tux
+          TRACKS: olivermath lasdunasarena granparadisoisland
         run: |
           export JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64
           export PATH=$JAVA_HOME/bin:$PATH
