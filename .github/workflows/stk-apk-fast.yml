@@ -87,6 +87,7 @@ jobs:
           export JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64
           export PATH=$JAVA_HOME/bin:$PATH
           export CCACHE_DIR=$HOME/.ccache
+          export ANDROID_SDK_ROOT="$SDK_PATH"
           sed -i '1s|.*|#!/bin/bash|' *.sh
           chmod +x *.sh gradlew
           ./generate_assets.sh
