@@ -20,7 +20,8 @@ func _ready() -> void:
 	main.camera.attract = false
 	main.camera.set_process(true)
 	await get_tree().create_timer(0.5).timeout
-	for env_id in ["city", "city_night", "highway", "forest", "desert", "island", "mountains", "snow"]:
+	for env_id in ["city", "city_night", "highway", "forest", "desert", "island", "mountains", "snow",
+	                "olivermath", "dunas", "paradiso"]:
 		main.world.apply_environment(env_id)
 		main.camera.snap()
 		await get_tree().create_timer(0.7).timeout

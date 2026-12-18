@@ -86,18 +86,26 @@ static func _pick_distractors_same_letter(item: Dictionary, pool: Array, rng: Ra
 	return others
 
 
+## "short" and "long" are the book stages; the long stage spans all three
+## madd letters, so it cannot be matched by the madd id alone.
+static func _matches_madd(item: Dictionary, madd_id: String) -> bool:
+	if madd_id == "short" or madd_id == "long":
+		return String(item.get("kind", "")) == madd_id
+	return String(item.get("madd", "")) == madd_id
+
+
 static func _build_madd(level: Dictionary, madd_id: String, content: Dictionary, count: int, rng: RandomNumberGenerator) -> Array:
 	var allowed := _allowed_letters(level)
 	var pool: Array = []
 	for s in content.get("syllables", []):
-		if String(s.get("madd", "")) != madd_id:
+		if not _matches_madd(s, madd_id):
 			continue
 		if not allowed.is_empty() and not allowed.has(String(s.get("letter", ""))):
 			continue
 		pool.append(s)
 	if pool.is_empty():
 		for s in content.get("syllables", []):
-			if String(s.get("madd", "")) == madd_id:
+			if _matches_madd(s, madd_id):
 				pool.append(s)
 	if pool.is_empty():
 		return []
@@ -201,7 +209,16 @@ static func _build_hunt(level: Dictionary, content: Dictionary, count: int, rng:
 	var letters: Array = content.get("letters", [])
 	if letters.is_empty():
 		return []
-	var chosen := _shuffled(letters, rng)
+	var targets: Array = letters
+	var allowed := _allowed_letters(level)
+	if not allowed.is_empty():
+		var filtered: Array = []
+		for l in letters:
+			if allowed.has(String(l.get("char", ""))):
+				filtered.append(l)
+		if not filtered.is_empty():
+			targets = filtered
+	var chosen := _shuffled(targets, rng)
 	var questions: Array = []
 	for i in maxi(count, 1):
 		var item: Dictionary = chosen[i % chosen.size()]

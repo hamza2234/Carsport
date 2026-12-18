@@ -115,7 +115,7 @@ func _ready() -> void:
 	await get_tree().create_timer(0.9).timeout
 	await _shot("13_reward_gate")
 
-	for mode_level in [6, 8, 15, 16]:
+	for mode_level in _levels_with_modes(["words", "complete", "train", "memory"]):
 		main.start_level(mode_level)
 		await get_tree().create_timer(3.4).timeout
 		await _shot("14_mode_%d" % mode_level)
@@ -130,7 +130,7 @@ func _ready() -> void:
 			assert(opts.size() == 3 and correct == 1)
 	print("QUESTIONS_OK ", GameState.questions.size())
 	# memory mode must keep every label hidden until the row is close, then reveal it
-	main.start_level(16)
+	main.start_level(_level_with_mode("memory"))
 	await get_tree().create_timer(3.6).timeout
 	var mem_row: QuestionRow = null
 	for r in main.race.rows:
@@ -149,6 +149,20 @@ func _ready() -> void:
 
 	print("HARNESS_DONE")
 	get_tree().quit()
+
+
+func _level_with_mode(mode: String) -> int:
+	for lv in Content.levels:
+		if String((lv as Dictionary).get("mode", "")) == mode:
+			return int((lv as Dictionary).get("id", 1))
+	return 1
+
+
+func _levels_with_modes(modes: Array) -> Array:
+	var ids: Array = []
+	for mode in modes:
+		ids.append(_level_with_mode(String(mode)))
+	return ids
 
 
 func _steer_to_answer(correct: bool) -> void:

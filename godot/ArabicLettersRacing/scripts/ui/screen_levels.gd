@@ -70,12 +70,19 @@ func _populate() -> void:
 
 		var info := UiTheme.vbox(4)
 		info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		info.add_child(UiTheme.label(String(lv.get("title", "")), 30, UiTheme.COL_TEXT if unlocked else Color(1, 1, 1, 0.45), "bold", HORIZONTAL_ALIGNMENT_RIGHT))
+		var title := UiTheme.label(String(lv.get("title", "")), 30, UiTheme.COL_TEXT if unlocked else Color(1, 1, 1, 0.45), "bold", HORIZONTAL_ALIGNMENT_RIGHT)
+		title.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		title.clip_text = true
+		info.add_child(title)
 		var sub := String(lv.get("subtitle", ""))
 		var best := int(SaveGame.best_score.get(str(id), 0))
 		if best > 0:
 			sub += "  •  أفضل نتيجة: %d" % best
-		info.add_child(UiTheme.label(sub, 21, UiTheme.COL_MUTED, "regular", HORIZONTAL_ALIGNMENT_RIGHT))
+		var sub_label := UiTheme.label(sub, 21, UiTheme.COL_MUTED, "regular", HORIZONTAL_ALIGNMENT_RIGHT)
+		sub_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		sub_label.max_lines_visible = 2
+		sub_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		info.add_child(sub_label)
 
 		var tags := "%s  •  %s" % [Content.mode_title(String(lv.get("mode", "listen"))), Content.world_title(String(lv.get("environment", "city")))]
 		info.add_child(UiTheme.label(tags, 19, UiTheme.COL_ACCENT if unlocked else Color(1, 1, 1, 0.3), "bold", HORIZONTAL_ALIGNMENT_RIGHT))

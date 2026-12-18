@@ -117,8 +117,51 @@ static func ground(kind: String, tint: Color = Color.WHITE) -> StandardMaterial3
 			return pbr("snow_02", 16.0, 5.0, tint)
 		"rock":
 			return pbr("aerial_rocks_02", 10.0, 4.0, tint)
+		"stk_grass":
+			return stk_tex("grass3", 26.0, 8.0, tint)
+		"stk_meadow":
+			return stk_tex("grass_dark", 24.0, 7.0, tint)
+		"stk_sand":
+			return stk_tex("sand2", 22.0, 7.0, tint)
+		"stk_beach":
+			return stk_tex("sandgrass", 20.0, 6.0, tint)
+		"stk_rock":
+			return stk_tex("rock_brown", 14.0, 5.0, tint)
+		"stk_cliff":
+			return stk_tex("rock_grey", 12.0, 4.0, tint)
+		"stk_paving":
+			return stk_tex("Paving_stones_2", 18.0, 6.0, tint)
 		_:
 			return pbr("brushed_concrete", 12.0, 4.0, tint)
+
+
+## SuperTuxKart track textures are albedo only (CC BY-SA 3.0), so they get a
+## matte material instead of the Poly Haven albedo/normal/rough set.
+static func stk_tex(file: String, tiles_x: float, tiles_y: float, tint: Color = Color.WHITE) -> StandardMaterial3D:
+	var key := "stk:%s:%.2f:%.2f:%s" % [file, tiles_x, tiles_y, tint.to_html()]
+	return _cached(key, func() -> Material:
+		var m := StandardMaterial3D.new()
+		m.albedo_texture = stk_image(file)
+		m.albedo_color = tint
+		m.roughness = 0.94
+		m.metallic = 0.0
+		m.uv1_scale = Vector3(tiles_x, tiles_y, 1.0)
+		m.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
+		return m)
+
+
+static func stk_image(file: String) -> Texture2D:
+	var key := "stk_img:" + file
+	if _cache.has(key):
+		return _cache[key]
+	var t: Texture2D = null
+	for ext in ["jpg", "png"]:
+		var path := "res://assets/textures/stk/%s.%s" % [file, ext]
+		if ResourceLoader.exists(path):
+			t = load(path)
+			break
+	_cache[key] = t
+	return t
 
 
 static func concrete() -> StandardMaterial3D:

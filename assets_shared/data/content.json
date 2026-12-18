@@ -6,17 +6,6 @@
   },
   "letters": [
     {
-      "char": "ا",
-      "name": "ألف",
-      "audio": "letter_1575",
-      "forms": {
-        "isolated": "ا",
-        "initial": "اـ",
-        "medial": "ـاـ",
-        "final": "ـا"
-      }
-    },
-    {
       "char": "ب",
       "name": "باء",
       "audio": "letter_1576",
@@ -25,237 +14,6 @@
         "initial": "بـ",
         "medial": "ـبـ",
         "final": "ـب"
-      }
-    },
-    {
-      "char": "ت",
-      "name": "تاء",
-      "audio": "letter_1578",
-      "forms": {
-        "isolated": "ت",
-        "initial": "تـ",
-        "medial": "ـتـ",
-        "final": "ـت"
-      }
-    },
-    {
-      "char": "ث",
-      "name": "ثاء",
-      "audio": "letter_1579",
-      "forms": {
-        "isolated": "ث",
-        "initial": "ثـ",
-        "medial": "ـثـ",
-        "final": "ـث"
-      }
-    },
-    {
-      "char": "ج",
-      "name": "جيم",
-      "audio": "letter_1580",
-      "forms": {
-        "isolated": "ج",
-        "initial": "جـ",
-        "medial": "ـجـ",
-        "final": "ـج"
-      }
-    },
-    {
-      "char": "ح",
-      "name": "حاء",
-      "audio": "letter_1581",
-      "forms": {
-        "isolated": "ح",
-        "initial": "حـ",
-        "medial": "ـحـ",
-        "final": "ـح"
-      }
-    },
-    {
-      "char": "خ",
-      "name": "خاء",
-      "audio": "letter_1582",
-      "forms": {
-        "isolated": "خ",
-        "initial": "خـ",
-        "medial": "ـخـ",
-        "final": "ـخ"
-      }
-    },
-    {
-      "char": "د",
-      "name": "دال",
-      "audio": "letter_1583",
-      "forms": {
-        "isolated": "د",
-        "initial": "دـ",
-        "medial": "ـدـ",
-        "final": "ـد"
-      }
-    },
-    {
-      "char": "ذ",
-      "name": "ذال",
-      "audio": "letter_1584",
-      "forms": {
-        "isolated": "ذ",
-        "initial": "ذـ",
-        "medial": "ـذـ",
-        "final": "ـذ"
-      }
-    },
-    {
-      "char": "ر",
-      "name": "راء",
-      "audio": "letter_1585",
-      "forms": {
-        "isolated": "ر",
-        "initial": "رـ",
-        "medial": "ـرـ",
-        "final": "ـر"
-      }
-    },
-    {
-      "char": "ز",
-      "name": "زاي",
-      "audio": "letter_1586",
-      "forms": {
-        "isolated": "ز",
-        "initial": "زـ",
-        "medial": "ـزـ",
-        "final": "ـز"
-      }
-    },
-    {
-      "char": "س",
-      "name": "سين",
-      "audio": "letter_1587",
-      "forms": {
-        "isolated": "س",
-        "initial": "سـ",
-        "medial": "ـسـ",
-        "final": "ـس"
-      }
-    },
-    {
-      "char": "ش",
-      "name": "شين",
-      "audio": "letter_1588",
-      "forms": {
-        "isolated": "ش",
-        "initial": "شـ",
-        "medial": "ـشـ",
-        "final": "ـش"
-      }
-    },
-    {
-      "char": "ص",
-      "name": "صاد",
-      "audio": "letter_1589",
-      "forms": {
-        "isolated": "ص",
-        "initial": "صـ",
-        "medial": "ـصـ",
-        "final": "ـص"
-      }
-    },
-    {
-      "char": "ض",
-      "name": "ضاد",
-      "audio": "letter_1590",
-      "forms": {
-        "isolated": "ض",
-        "initial": "ضـ",
-        "medial": "ـضـ",
-        "final": "ـض"
-      }
-    },
-    {
-      "char": "ط",
-      "name": "طاء",
-      "audio": "letter_1591",
-      "forms": {
-        "isolated": "ط",
-        "initial": "طـ",
-        "medial": "ـطـ",
-        "final": "ـط"
-      }
-    },
-    {
-      "char": "ظ",
-      "name": "ظاء",
-      "audio": "letter_1592",
-      "forms": {
-        "isolated": "ظ",
-        "initial": "ظـ",
-        "medial": "ـظـ",
-        "final": "ـظ"
-      }
-    },
-    {
-      "char": "ع",
-      "name": "عين",
-      "audio": "letter_1593",
-      "forms": {
-        "isolated": "ع",
-        "initial": "عـ",
-        "medial": "ـعـ",
-        "final": "ـع"
-      }
-    },
-    {
-      "char": "غ",
-      "name": "غين",
-      "audio": "letter_1594",
-      "forms": {
-        "isolated": "غ",
-        "initial": "غـ",
-        "medial": "ـغـ",
-        "final": "ـغ"
-      }
-    },
-    {
-      "char": "ف",
-      "name": "فاء",
-      "audio": "letter_1601",
-      "forms": {
-        "isolated": "ف",
-        "initial": "فـ",
-        "medial": "ـفـ",
-        "final": "ـف"
-      }
-    },
-    {
-      "char": "ق",
-      "name": "قاف",
-      "audio": "letter_1602",
-      "forms": {
-        "isolated": "ق",
-        "initial": "قـ",
-        "medial": "ـقـ",
-        "final": "ـق"
-      }
-    },
-    {
-      "char": "ك",
-      "name": "كاف",
-      "audio": "letter_1603",
-      "forms": {
-        "isolated": "ك",
-        "initial": "كـ",
-        "medial": "ـكـ",
-        "final": "ـك"
-      }
-    },
-    {
-      "char": "ل",
-      "name": "لام",
-      "audio": "letter_1604",
-      "forms": {
-        "isolated": "ل",
-        "initial": "لـ",
-        "medial": "ـلـ",
-        "final": "ـل"
       }
     },
     {
@@ -270,6 +28,50 @@
       }
     },
     {
+      "char": "د",
+      "name": "دال",
+      "audio": "letter_1583",
+      "forms": {
+        "isolated": "د",
+        "initial": "دـ",
+        "medial": "ـدـ",
+        "final": "ـد"
+      }
+    },
+    {
+      "char": "ف",
+      "name": "فاء",
+      "audio": "letter_1601",
+      "forms": {
+        "isolated": "ف",
+        "initial": "فـ",
+        "medial": "ـفـ",
+        "final": "ـف"
+      }
+    },
+    {
+      "char": "ر",
+      "name": "راء",
+      "audio": "letter_1585",
+      "forms": {
+        "isolated": "ر",
+        "initial": "رـ",
+        "medial": "ـرـ",
+        "final": "ـر"
+      }
+    },
+    {
+      "char": "س",
+      "name": "سين",
+      "audio": "letter_1587",
+      "forms": {
+        "isolated": "س",
+        "initial": "سـ",
+        "medial": "ـسـ",
+        "final": "ـس"
+      }
+    },
+    {
       "char": "ن",
       "name": "نون",
       "audio": "letter_1606",
@@ -281,14 +83,25 @@
       }
     },
     {
-      "char": "ه",
-      "name": "هاء",
-      "audio": "letter_1607",
+      "char": "ت",
+      "name": "تاء",
+      "audio": "letter_1578",
       "forms": {
-        "isolated": "ه",
-        "initial": "هـ",
-        "medial": "ـهـ",
-        "final": "ـه"
+        "isolated": "ت",
+        "initial": "تـ",
+        "medial": "ـتـ",
+        "final": "ـت"
+      }
+    },
+    {
+      "char": "ة",
+      "name": "تاء مربوطة",
+      "audio": "letter_1577",
+      "forms": {
+        "isolated": "ة",
+        "initial": "ةـ",
+        "medial": "ـةـ",
+        "final": "ـة"
       }
     },
     {
@@ -311,6 +124,193 @@
         "initial": "يـ",
         "medial": "ـيـ",
         "final": "ـي"
+      }
+    },
+    {
+      "char": "ق",
+      "name": "قاف",
+      "audio": "letter_1602",
+      "forms": {
+        "isolated": "ق",
+        "initial": "قـ",
+        "medial": "ـقـ",
+        "final": "ـق"
+      }
+    },
+    {
+      "char": "ل",
+      "name": "لام",
+      "audio": "letter_1604",
+      "forms": {
+        "isolated": "ل",
+        "initial": "لـ",
+        "medial": "ـلـ",
+        "final": "ـل"
+      }
+    },
+    {
+      "char": "ع",
+      "name": "عين",
+      "audio": "letter_1593",
+      "forms": {
+        "isolated": "ع",
+        "initial": "عـ",
+        "medial": "ـعـ",
+        "final": "ـع"
+      }
+    },
+    {
+      "char": "ح",
+      "name": "حاء",
+      "audio": "letter_1581",
+      "forms": {
+        "isolated": "ح",
+        "initial": "حـ",
+        "medial": "ـحـ",
+        "final": "ـح"
+      }
+    },
+    {
+      "char": "ش",
+      "name": "شين",
+      "audio": "letter_1588",
+      "forms": {
+        "isolated": "ش",
+        "initial": "شـ",
+        "medial": "ـشـ",
+        "final": "ـش"
+      }
+    },
+    {
+      "char": "ز",
+      "name": "زاي",
+      "audio": "letter_1586",
+      "forms": {
+        "isolated": "ز",
+        "initial": "زـ",
+        "medial": "ـزـ",
+        "final": "ـز"
+      }
+    },
+    {
+      "char": "ج",
+      "name": "جيم",
+      "audio": "letter_1580",
+      "forms": {
+        "isolated": "ج",
+        "initial": "جـ",
+        "medial": "ـجـ",
+        "final": "ـج"
+      }
+    },
+    {
+      "char": "ص",
+      "name": "صاد",
+      "audio": "letter_1589",
+      "forms": {
+        "isolated": "ص",
+        "initial": "صـ",
+        "medial": "ـصـ",
+        "final": "ـص"
+      }
+    },
+    {
+      "char": "أ",
+      "name": "ألف",
+      "audio": "letter_1571",
+      "forms": {
+        "isolated": "أ",
+        "initial": "أـ",
+        "medial": "ـأـ",
+        "final": "ـأ"
+      }
+    },
+    {
+      "char": "ض",
+      "name": "ضاد",
+      "audio": "letter_1590",
+      "forms": {
+        "isolated": "ض",
+        "initial": "ضـ",
+        "medial": "ـضـ",
+        "final": "ـض"
+      }
+    },
+    {
+      "char": "خ",
+      "name": "خاء",
+      "audio": "letter_1582",
+      "forms": {
+        "isolated": "خ",
+        "initial": "خـ",
+        "medial": "ـخـ",
+        "final": "ـخ"
+      }
+    },
+    {
+      "char": "ث",
+      "name": "ثاء",
+      "audio": "letter_1579",
+      "forms": {
+        "isolated": "ث",
+        "initial": "ثـ",
+        "medial": "ـثـ",
+        "final": "ـث"
+      }
+    },
+    {
+      "char": "ك",
+      "name": "كاف",
+      "audio": "letter_1603",
+      "forms": {
+        "isolated": "ك",
+        "initial": "كـ",
+        "medial": "ـكـ",
+        "final": "ـك"
+      }
+    },
+    {
+      "char": "غ",
+      "name": "غين",
+      "audio": "letter_1594",
+      "forms": {
+        "isolated": "غ",
+        "initial": "غـ",
+        "medial": "ـغـ",
+        "final": "ـغ"
+      }
+    },
+    {
+      "char": "ه",
+      "name": "هاء",
+      "audio": "letter_1607",
+      "forms": {
+        "isolated": "ه",
+        "initial": "هـ",
+        "medial": "ـهـ",
+        "final": "ـه"
+      }
+    },
+    {
+      "char": "ذ",
+      "name": "ذال",
+      "audio": "letter_1584",
+      "forms": {
+        "isolated": "ذ",
+        "initial": "ذـ",
+        "medial": "ـذـ",
+        "final": "ـذ"
+      }
+    },
+    {
+      "char": "ظ",
+      "name": "ظاء",
+      "audio": "letter_1592",
+      "forms": {
+        "isolated": "ظ",
+        "initial": "ظـ",
+        "medial": "ـظـ",
+        "final": "ـظ"
       }
     }
   ],
@@ -341,184 +341,764 @@
       "vowel_name": "الكسرة",
       "color": "#BA68C8",
       "hint": "المد بالياء: كسرة ثم ياء ( ـِي )"
+    },
+    {
+      "id": "short",
+      "name": "الحركات القصيرة",
+      "mark": "َ",
+      "vowel": "",
+      "vowel_name": "الحركات",
+      "color": "#81C784",
+      "hint": "الحركة القصيرة: فتحة أو ضمة أو كسرة ( ـَ ـُ ـِ )"
+    },
+    {
+      "id": "long",
+      "name": "المدود الطويلة",
+      "mark": "ا",
+      "vowel": "",
+      "vowel_name": "المدود",
+      "color": "#4DD0E1",
+      "hint": "المد الطويل: بَا بُو بِي ( ـَا ـُو ـِي )"
     }
   ],
   "syllables": [
+    {
+      "id": "short_fatha_1576",
+      "text": "بَ",
+      "letter": "ب",
+      "letter_name": "باء",
+      "madd": "short",
+      "kind": "short",
+      "audio": "sh_fatha_1576"
+    },
+    {
+      "id": "short_damma_1576",
+      "text": "بُ",
+      "letter": "ب",
+      "letter_name": "باء",
+      "madd": "short",
+      "kind": "short",
+      "audio": "sh_damma_1576"
+    },
+    {
+      "id": "short_kasra_1576",
+      "text": "بِ",
+      "letter": "ب",
+      "letter_name": "باء",
+      "madd": "short",
+      "kind": "short",
+      "audio": "sh_kasra_1576"
+    },
+    {
+      "id": "short_fatha_1605",
+      "text": "مَ",
+      "letter": "م",
+      "letter_name": "ميم",
+      "madd": "short",
+      "kind": "short",
+      "audio": "sh_fatha_1605"
+    },
+    {
+      "id": "short_damma_1605",
+      "text": "مُ",
+      "letter": "م",
+      "letter_name": "ميم",
+      "madd": "short",
+      "kind": "short",
+      "audio": "sh_damma_1605"
+    },
+    {
+      "id": "short_kasra_1605",
+      "text": "مِ",
+      "letter": "م",
+      "letter_name": "ميم",
+      "madd": "short",
+      "kind": "short",
+      "audio": "sh_kasra_1605"
+    },
+    {
+      "id": "short_fatha_1583",
+      "text": "دَ",
+      "letter": "د",
+      "letter_name": "دال",
+      "madd": "short",
+      "kind": "short",
+      "audio": "sh_fatha_1583"
+    },
+    {
+      "id": "short_damma_1583",
+      "text": "دُ",
+      "letter": "د",
+      "letter_name": "دال",
+      "madd": "short",
+      "kind": "short",
+      "audio": "sh_damma_1583"
+    },
+    {
+      "id": "short_kasra_1583",
+      "text": "دِ",
+      "letter": "د",
+      "letter_name": "دال",
+      "madd": "short",
+      "kind": "short",
+      "audio": "sh_kasra_1583"
+    },
+    {
+      "id": "short_fatha_1601",
+      "text": "فَ",
+      "letter": "ف",
+      "letter_name": "فاء",
+      "madd": "short",
+      "kind": "short",
+      "audio": "sh_fatha_1601"
+    },
+    {
+      "id": "short_damma_1601",
+      "text": "فُ",
+      "letter": "ف",
+      "letter_name": "فاء",
+      "madd": "short",
+      "kind": "short",
+      "audio": "sh_damma_1601"
+    },
+    {
+      "id": "short_kasra_1601",
+      "text": "فِ",
+      "letter": "ف",
+      "letter_name": "فاء",
+      "madd": "short",
+      "kind": "short",
+      "audio": "sh_kasra_1601"
+    },
+    {
+      "id": "short_fatha_1585",
+      "text": "رَ",
+      "letter": "ر",
+      "letter_name": "راء",
+      "madd": "short",
+      "kind": "short",
+      "audio": "sh_fatha_1585"
+    },
+    {
+      "id": "short_damma_1585",
+      "text": "رُ",
+      "letter": "ر",
+      "letter_name": "راء",
+      "madd": "short",
+      "kind": "short",
+      "audio": "sh_damma_1585"
+    },
+    {
+      "id": "short_kasra_1585",
+      "text": "رِ",
+      "letter": "ر",
+      "letter_name": "راء",
+      "madd": "short",
+      "kind": "short",
+      "audio": "sh_kasra_1585"
+    },
+    {
+      "id": "short_fatha_1587",
+      "text": "سَ",
+      "letter": "س",
+      "letter_name": "سين",
+      "madd": "short",
+      "kind": "short",
+      "audio": "sh_fatha_1587"
+    },
+    {
+      "id": "short_damma_1587",
+      "text": "سُ",
+      "letter": "س",
+      "letter_name": "سين",
+      "madd": "short",
+      "kind": "short",
+      "audio": "sh_damma_1587"
+    },
+    {
+      "id": "short_kasra_1587",
+      "text": "سِ",
+      "letter": "س",
+      "letter_name": "سين",
+      "madd": "short",
+      "kind": "short",
+      "audio": "sh_kasra_1587"
+    },
+    {
+      "id": "short_fatha_1606",
+      "text": "نَ",
+      "letter": "ن",
+      "letter_name": "نون",
+      "madd": "short",
+      "kind": "short",
+      "audio": "sh_fatha_1606"
+    },
+    {
+      "id": "short_damma_1606",
+      "text": "نُ",
+      "letter": "ن",
+      "letter_name": "نون",
+      "madd": "short",
+      "kind": "short",
+      "audio": "sh_damma_1606"
+    },
+    {
+      "id": "short_kasra_1606",
+      "text": "نِ",
+      "letter": "ن",
+      "letter_name": "نون",
+      "madd": "short",
+      "kind": "short",
+      "audio": "sh_kasra_1606"
+    },
+    {
+      "id": "short_fatha_1578",
+      "text": "تَ",
+      "letter": "ت",
+      "letter_name": "تاء",
+      "madd": "short",
+      "kind": "short",
+      "audio": "sh_fatha_1578"
+    },
+    {
+      "id": "short_damma_1578",
+      "text": "تُ",
+      "letter": "ت",
+      "letter_name": "تاء",
+      "madd": "short",
+      "kind": "short",
+      "audio": "sh_damma_1578"
+    },
+    {
+      "id": "short_kasra_1578",
+      "text": "تِ",
+      "letter": "ت",
+      "letter_name": "تاء",
+      "madd": "short",
+      "kind": "short",
+      "audio": "sh_kasra_1578"
+    },
+    {
+      "id": "short_fatha_1608",
+      "text": "وَ",
+      "letter": "و",
+      "letter_name": "واو",
+      "madd": "short",
+      "kind": "short",
+      "audio": "sh_fatha_1608"
+    },
+    {
+      "id": "short_damma_1608",
+      "text": "وُ",
+      "letter": "و",
+      "letter_name": "واو",
+      "madd": "short",
+      "kind": "short",
+      "audio": "sh_damma_1608"
+    },
+    {
+      "id": "short_kasra_1608",
+      "text": "وِ",
+      "letter": "و",
+      "letter_name": "واو",
+      "madd": "short",
+      "kind": "short",
+      "audio": "sh_kasra_1608"
+    },
+    {
+      "id": "short_fatha_1610",
+      "text": "يَ",
+      "letter": "ي",
+      "letter_name": "ياء",
+      "madd": "short",
+      "kind": "short",
+      "audio": "sh_fatha_1610"
+    },
+    {
+      "id": "short_damma_1610",
+      "text": "يُ",
+      "letter": "ي",
+      "letter_name": "ياء",
+      "madd": "short",
+      "kind": "short",
+      "audio": "sh_damma_1610"
+    },
+    {
+      "id": "short_kasra_1610",
+      "text": "يِ",
+      "letter": "ي",
+      "letter_name": "ياء",
+      "madd": "short",
+      "kind": "short",
+      "audio": "sh_kasra_1610"
+    },
+    {
+      "id": "short_fatha_1602",
+      "text": "قَ",
+      "letter": "ق",
+      "letter_name": "قاف",
+      "madd": "short",
+      "kind": "short",
+      "audio": "sh_fatha_1602"
+    },
+    {
+      "id": "short_damma_1602",
+      "text": "قُ",
+      "letter": "ق",
+      "letter_name": "قاف",
+      "madd": "short",
+      "kind": "short",
+      "audio": "sh_damma_1602"
+    },
+    {
+      "id": "short_kasra_1602",
+      "text": "قِ",
+      "letter": "ق",
+      "letter_name": "قاف",
+      "madd": "short",
+      "kind": "short",
+      "audio": "sh_kasra_1602"
+    },
+    {
+      "id": "short_fatha_1604",
+      "text": "لَ",
+      "letter": "ل",
+      "letter_name": "لام",
+      "madd": "short",
+      "kind": "short",
+      "audio": "sh_fatha_1604"
+    },
+    {
+      "id": "short_damma_1604",
+      "text": "لُ",
+      "letter": "ل",
+      "letter_name": "لام",
+      "madd": "short",
+      "kind": "short",
+      "audio": "sh_damma_1604"
+    },
+    {
+      "id": "short_kasra_1604",
+      "text": "لِ",
+      "letter": "ل",
+      "letter_name": "لام",
+      "madd": "short",
+      "kind": "short",
+      "audio": "sh_kasra_1604"
+    },
+    {
+      "id": "short_fatha_1593",
+      "text": "عَ",
+      "letter": "ع",
+      "letter_name": "عين",
+      "madd": "short",
+      "kind": "short",
+      "audio": "sh_fatha_1593"
+    },
+    {
+      "id": "short_damma_1593",
+      "text": "عُ",
+      "letter": "ع",
+      "letter_name": "عين",
+      "madd": "short",
+      "kind": "short",
+      "audio": "sh_damma_1593"
+    },
+    {
+      "id": "short_kasra_1593",
+      "text": "عِ",
+      "letter": "ع",
+      "letter_name": "عين",
+      "madd": "short",
+      "kind": "short",
+      "audio": "sh_kasra_1593"
+    },
+    {
+      "id": "short_fatha_1581",
+      "text": "حَ",
+      "letter": "ح",
+      "letter_name": "حاء",
+      "madd": "short",
+      "kind": "short",
+      "audio": "sh_fatha_1581"
+    },
+    {
+      "id": "short_damma_1581",
+      "text": "حُ",
+      "letter": "ح",
+      "letter_name": "حاء",
+      "madd": "short",
+      "kind": "short",
+      "audio": "sh_damma_1581"
+    },
+    {
+      "id": "short_kasra_1581",
+      "text": "حِ",
+      "letter": "ح",
+      "letter_name": "حاء",
+      "madd": "short",
+      "kind": "short",
+      "audio": "sh_kasra_1581"
+    },
+    {
+      "id": "short_fatha_1588",
+      "text": "شَ",
+      "letter": "ش",
+      "letter_name": "شين",
+      "madd": "short",
+      "kind": "short",
+      "audio": "sh_fatha_1588"
+    },
+    {
+      "id": "short_damma_1588",
+      "text": "شُ",
+      "letter": "ش",
+      "letter_name": "شين",
+      "madd": "short",
+      "kind": "short",
+      "audio": "sh_damma_1588"
+    },
+    {
+      "id": "short_kasra_1588",
+      "text": "شِ",
+      "letter": "ش",
+      "letter_name": "شين",
+      "madd": "short",
+      "kind": "short",
+      "audio": "sh_kasra_1588"
+    },
+    {
+      "id": "short_fatha_1586",
+      "text": "زَ",
+      "letter": "ز",
+      "letter_name": "زاي",
+      "madd": "short",
+      "kind": "short",
+      "audio": "sh_fatha_1586"
+    },
+    {
+      "id": "short_damma_1586",
+      "text": "زُ",
+      "letter": "ز",
+      "letter_name": "زاي",
+      "madd": "short",
+      "kind": "short",
+      "audio": "sh_damma_1586"
+    },
+    {
+      "id": "short_kasra_1586",
+      "text": "زِ",
+      "letter": "ز",
+      "letter_name": "زاي",
+      "madd": "short",
+      "kind": "short",
+      "audio": "sh_kasra_1586"
+    },
+    {
+      "id": "short_fatha_1580",
+      "text": "جَ",
+      "letter": "ج",
+      "letter_name": "جيم",
+      "madd": "short",
+      "kind": "short",
+      "audio": "sh_fatha_1580"
+    },
+    {
+      "id": "short_damma_1580",
+      "text": "جُ",
+      "letter": "ج",
+      "letter_name": "جيم",
+      "madd": "short",
+      "kind": "short",
+      "audio": "sh_damma_1580"
+    },
+    {
+      "id": "short_kasra_1580",
+      "text": "جِ",
+      "letter": "ج",
+      "letter_name": "جيم",
+      "madd": "short",
+      "kind": "short",
+      "audio": "sh_kasra_1580"
+    },
+    {
+      "id": "short_fatha_1589",
+      "text": "صَ",
+      "letter": "ص",
+      "letter_name": "صاد",
+      "madd": "short",
+      "kind": "short",
+      "audio": "sh_fatha_1589"
+    },
+    {
+      "id": "short_damma_1589",
+      "text": "صُ",
+      "letter": "ص",
+      "letter_name": "صاد",
+      "madd": "short",
+      "kind": "short",
+      "audio": "sh_damma_1589"
+    },
+    {
+      "id": "short_kasra_1589",
+      "text": "صِ",
+      "letter": "ص",
+      "letter_name": "صاد",
+      "madd": "short",
+      "kind": "short",
+      "audio": "sh_kasra_1589"
+    },
+    {
+      "id": "short_fatha_1571",
+      "text": "أَ",
+      "letter": "أ",
+      "letter_name": "ألف",
+      "madd": "short",
+      "kind": "short",
+      "audio": "sh_fatha_1571"
+    },
+    {
+      "id": "short_damma_1571",
+      "text": "أُ",
+      "letter": "أ",
+      "letter_name": "ألف",
+      "madd": "short",
+      "kind": "short",
+      "audio": "sh_damma_1571"
+    },
+    {
+      "id": "short_kasra_1571",
+      "text": "إ",
+      "letter": "أ",
+      "letter_name": "ألف",
+      "madd": "short",
+      "kind": "short",
+      "audio": "sh_kasra_1571"
+    },
+    {
+      "id": "short_fatha_1590",
+      "text": "ضَ",
+      "letter": "ض",
+      "letter_name": "ضاد",
+      "madd": "short",
+      "kind": "short",
+      "audio": "sh_fatha_1590"
+    },
+    {
+      "id": "short_damma_1590",
+      "text": "ضُ",
+      "letter": "ض",
+      "letter_name": "ضاد",
+      "madd": "short",
+      "kind": "short",
+      "audio": "sh_damma_1590"
+    },
+    {
+      "id": "short_kasra_1590",
+      "text": "ضِ",
+      "letter": "ض",
+      "letter_name": "ضاد",
+      "madd": "short",
+      "kind": "short",
+      "audio": "sh_kasra_1590"
+    },
+    {
+      "id": "short_fatha_1582",
+      "text": "خَ",
+      "letter": "خ",
+      "letter_name": "خاء",
+      "madd": "short",
+      "kind": "short",
+      "audio": "sh_fatha_1582"
+    },
+    {
+      "id": "short_damma_1582",
+      "text": "خُ",
+      "letter": "خ",
+      "letter_name": "خاء",
+      "madd": "short",
+      "kind": "short",
+      "audio": "sh_damma_1582"
+    },
+    {
+      "id": "short_kasra_1582",
+      "text": "خِ",
+      "letter": "خ",
+      "letter_name": "خاء",
+      "madd": "short",
+      "kind": "short",
+      "audio": "sh_kasra_1582"
+    },
+    {
+      "id": "short_fatha_1579",
+      "text": "ثَ",
+      "letter": "ث",
+      "letter_name": "ثاء",
+      "madd": "short",
+      "kind": "short",
+      "audio": "sh_fatha_1579"
+    },
+    {
+      "id": "short_damma_1579",
+      "text": "ثُ",
+      "letter": "ث",
+      "letter_name": "ثاء",
+      "madd": "short",
+      "kind": "short",
+      "audio": "sh_damma_1579"
+    },
+    {
+      "id": "short_kasra_1579",
+      "text": "ثِ",
+      "letter": "ث",
+      "letter_name": "ثاء",
+      "madd": "short",
+      "kind": "short",
+      "audio": "sh_kasra_1579"
+    },
+    {
+      "id": "short_fatha_1603",
+      "text": "كَ",
+      "letter": "ك",
+      "letter_name": "كاف",
+      "madd": "short",
+      "kind": "short",
+      "audio": "sh_fatha_1603"
+    },
+    {
+      "id": "short_damma_1603",
+      "text": "كُ",
+      "letter": "ك",
+      "letter_name": "كاف",
+      "madd": "short",
+      "kind": "short",
+      "audio": "sh_damma_1603"
+    },
+    {
+      "id": "short_kasra_1603",
+      "text": "كِ",
+      "letter": "ك",
+      "letter_name": "كاف",
+      "madd": "short",
+      "kind": "short",
+      "audio": "sh_kasra_1603"
+    },
+    {
+      "id": "short_fatha_1594",
+      "text": "غَ",
+      "letter": "غ",
+      "letter_name": "غين",
+      "madd": "short",
+      "kind": "short",
+      "audio": "sh_fatha_1594"
+    },
+    {
+      "id": "short_damma_1594",
+      "text": "غُ",
+      "letter": "غ",
+      "letter_name": "غين",
+      "madd": "short",
+      "kind": "short",
+      "audio": "sh_damma_1594"
+    },
+    {
+      "id": "short_kasra_1594",
+      "text": "غِ",
+      "letter": "غ",
+      "letter_name": "غين",
+      "madd": "short",
+      "kind": "short",
+      "audio": "sh_kasra_1594"
+    },
+    {
+      "id": "short_fatha_1607",
+      "text": "هَ",
+      "letter": "ه",
+      "letter_name": "هاء",
+      "madd": "short",
+      "kind": "short",
+      "audio": "sh_fatha_1607"
+    },
+    {
+      "id": "short_damma_1607",
+      "text": "هُ",
+      "letter": "ه",
+      "letter_name": "هاء",
+      "madd": "short",
+      "kind": "short",
+      "audio": "sh_damma_1607"
+    },
+    {
+      "id": "short_kasra_1607",
+      "text": "هِ",
+      "letter": "ه",
+      "letter_name": "هاء",
+      "madd": "short",
+      "kind": "short",
+      "audio": "sh_kasra_1607"
+    },
+    {
+      "id": "short_fatha_1584",
+      "text": "ذَ",
+      "letter": "ذ",
+      "letter_name": "ذال",
+      "madd": "short",
+      "kind": "short",
+      "audio": "sh_fatha_1584"
+    },
+    {
+      "id": "short_damma_1584",
+      "text": "ذُ",
+      "letter": "ذ",
+      "letter_name": "ذال",
+      "madd": "short",
+      "kind": "short",
+      "audio": "sh_damma_1584"
+    },
+    {
+      "id": "short_kasra_1584",
+      "text": "ذِ",
+      "letter": "ذ",
+      "letter_name": "ذال",
+      "madd": "short",
+      "kind": "short",
+      "audio": "sh_kasra_1584"
+    },
+    {
+      "id": "short_fatha_1592",
+      "text": "ظَ",
+      "letter": "ظ",
+      "letter_name": "ظاء",
+      "madd": "short",
+      "kind": "short",
+      "audio": "sh_fatha_1592"
+    },
+    {
+      "id": "short_damma_1592",
+      "text": "ظُ",
+      "letter": "ظ",
+      "letter_name": "ظاء",
+      "madd": "short",
+      "kind": "short",
+      "audio": "sh_damma_1592"
+    },
+    {
+      "id": "short_kasra_1592",
+      "text": "ظِ",
+      "letter": "ظ",
+      "letter_name": "ظاء",
+      "madd": "short",
+      "kind": "short",
+      "audio": "sh_kasra_1592"
+    },
     {
       "id": "alif_ب",
       "text": "بَا",
       "letter": "ب",
       "letter_name": "باء",
       "madd": "alif",
+      "kind": "long",
       "audio": "syl_alif_1576"
-    },
-    {
-      "id": "alif_ت",
-      "text": "تَا",
-      "letter": "ت",
-      "letter_name": "تاء",
-      "madd": "alif",
-      "audio": "syl_alif_1578"
-    },
-    {
-      "id": "alif_ث",
-      "text": "ثَا",
-      "letter": "ث",
-      "letter_name": "ثاء",
-      "madd": "alif",
-      "audio": "syl_alif_1579"
-    },
-    {
-      "id": "alif_ج",
-      "text": "جَا",
-      "letter": "ج",
-      "letter_name": "جيم",
-      "madd": "alif",
-      "audio": "syl_alif_1580"
-    },
-    {
-      "id": "alif_ح",
-      "text": "حَا",
-      "letter": "ح",
-      "letter_name": "حاء",
-      "madd": "alif",
-      "audio": "syl_alif_1581"
-    },
-    {
-      "id": "alif_خ",
-      "text": "خَا",
-      "letter": "خ",
-      "letter_name": "خاء",
-      "madd": "alif",
-      "audio": "syl_alif_1582"
-    },
-    {
-      "id": "alif_د",
-      "text": "دَا",
-      "letter": "د",
-      "letter_name": "دال",
-      "madd": "alif",
-      "audio": "syl_alif_1583"
-    },
-    {
-      "id": "alif_ذ",
-      "text": "ذَا",
-      "letter": "ذ",
-      "letter_name": "ذال",
-      "madd": "alif",
-      "audio": "syl_alif_1584"
-    },
-    {
-      "id": "alif_ر",
-      "text": "رَا",
-      "letter": "ر",
-      "letter_name": "راء",
-      "madd": "alif",
-      "audio": "syl_alif_1585"
-    },
-    {
-      "id": "alif_ز",
-      "text": "زَا",
-      "letter": "ز",
-      "letter_name": "زاي",
-      "madd": "alif",
-      "audio": "syl_alif_1586"
-    },
-    {
-      "id": "alif_س",
-      "text": "سَا",
-      "letter": "س",
-      "letter_name": "سين",
-      "madd": "alif",
-      "audio": "syl_alif_1587"
-    },
-    {
-      "id": "alif_ش",
-      "text": "شَا",
-      "letter": "ش",
-      "letter_name": "شين",
-      "madd": "alif",
-      "audio": "syl_alif_1588"
-    },
-    {
-      "id": "alif_ص",
-      "text": "صَا",
-      "letter": "ص",
-      "letter_name": "صاد",
-      "madd": "alif",
-      "audio": "syl_alif_1589"
-    },
-    {
-      "id": "alif_ض",
-      "text": "ضَا",
-      "letter": "ض",
-      "letter_name": "ضاد",
-      "madd": "alif",
-      "audio": "syl_alif_1590"
-    },
-    {
-      "id": "alif_ط",
-      "text": "طَا",
-      "letter": "ط",
-      "letter_name": "طاء",
-      "madd": "alif",
-      "audio": "syl_alif_1591"
-    },
-    {
-      "id": "alif_ظ",
-      "text": "ظَا",
-      "letter": "ظ",
-      "letter_name": "ظاء",
-      "madd": "alif",
-      "audio": "syl_alif_1592"
-    },
-    {
-      "id": "alif_ع",
-      "text": "عَا",
-      "letter": "ع",
-      "letter_name": "عين",
-      "madd": "alif",
-      "audio": "syl_alif_1593"
-    },
-    {
-      "id": "alif_غ",
-      "text": "غَا",
-      "letter": "غ",
-      "letter_name": "غين",
-      "madd": "alif",
-      "audio": "syl_alif_1594"
-    },
-    {
-      "id": "alif_ف",
-      "text": "فَا",
-      "letter": "ف",
-      "letter_name": "فاء",
-      "madd": "alif",
-      "audio": "syl_alif_1601"
-    },
-    {
-      "id": "alif_ق",
-      "text": "قَا",
-      "letter": "ق",
-      "letter_name": "قاف",
-      "madd": "alif",
-      "audio": "syl_alif_1602"
-    },
-    {
-      "id": "alif_ك",
-      "text": "كَا",
-      "letter": "ك",
-      "letter_name": "كاف",
-      "madd": "alif",
-      "audio": "syl_alif_1603"
-    },
-    {
-      "id": "alif_ل",
-      "text": "لَا",
-      "letter": "ل",
-      "letter_name": "لام",
-      "madd": "alif",
-      "audio": "syl_alif_1604"
     },
     {
       "id": "alif_م",
@@ -526,7 +1106,44 @@
       "letter": "م",
       "letter_name": "ميم",
       "madd": "alif",
+      "kind": "long",
       "audio": "syl_alif_1605"
+    },
+    {
+      "id": "alif_د",
+      "text": "دَا",
+      "letter": "د",
+      "letter_name": "دال",
+      "madd": "alif",
+      "kind": "long",
+      "audio": "syl_alif_1583"
+    },
+    {
+      "id": "alif_ف",
+      "text": "فَا",
+      "letter": "ف",
+      "letter_name": "فاء",
+      "madd": "alif",
+      "kind": "long",
+      "audio": "syl_alif_1601"
+    },
+    {
+      "id": "alif_ر",
+      "text": "رَا",
+      "letter": "ر",
+      "letter_name": "راء",
+      "madd": "alif",
+      "kind": "long",
+      "audio": "syl_alif_1585"
+    },
+    {
+      "id": "alif_س",
+      "text": "سَا",
+      "letter": "س",
+      "letter_name": "سين",
+      "madd": "alif",
+      "kind": "long",
+      "audio": "syl_alif_1587"
     },
     {
       "id": "alif_ن",
@@ -534,15 +1151,17 @@
       "letter": "ن",
       "letter_name": "نون",
       "madd": "alif",
+      "kind": "long",
       "audio": "syl_alif_1606"
     },
     {
-      "id": "alif_ه",
-      "text": "هَا",
-      "letter": "ه",
-      "letter_name": "هاء",
+      "id": "alif_ت",
+      "text": "تَا",
+      "letter": "ت",
+      "letter_name": "تاء",
       "madd": "alif",
-      "audio": "syl_alif_1607"
+      "kind": "long",
+      "audio": "syl_alif_1578"
     },
     {
       "id": "alif_و",
@@ -550,6 +1169,7 @@
       "letter": "و",
       "letter_name": "واو",
       "madd": "alif",
+      "kind": "long",
       "audio": "syl_alif_1608"
     },
     {
@@ -558,15 +1178,161 @@
       "letter": "ي",
       "letter_name": "ياء",
       "madd": "alif",
+      "kind": "long",
       "audio": "syl_alif_1610"
     },
     {
-      "id": "waw_ا",
-      "text": "اُو",
-      "letter": "ا",
+      "id": "alif_ق",
+      "text": "قَا",
+      "letter": "ق",
+      "letter_name": "قاف",
+      "madd": "alif",
+      "kind": "long",
+      "audio": "syl_alif_1602"
+    },
+    {
+      "id": "alif_ل",
+      "text": "لَا",
+      "letter": "ل",
+      "letter_name": "لام",
+      "madd": "alif",
+      "kind": "long",
+      "audio": "syl_alif_1604"
+    },
+    {
+      "id": "alif_ع",
+      "text": "عَا",
+      "letter": "ع",
+      "letter_name": "عين",
+      "madd": "alif",
+      "kind": "long",
+      "audio": "syl_alif_1593"
+    },
+    {
+      "id": "alif_ح",
+      "text": "حَا",
+      "letter": "ح",
+      "letter_name": "حاء",
+      "madd": "alif",
+      "kind": "long",
+      "audio": "syl_alif_1581"
+    },
+    {
+      "id": "alif_ش",
+      "text": "شَا",
+      "letter": "ش",
+      "letter_name": "شين",
+      "madd": "alif",
+      "kind": "long",
+      "audio": "syl_alif_1588"
+    },
+    {
+      "id": "alif_ز",
+      "text": "زَا",
+      "letter": "ز",
+      "letter_name": "زاي",
+      "madd": "alif",
+      "kind": "long",
+      "audio": "syl_alif_1586"
+    },
+    {
+      "id": "alif_ج",
+      "text": "جَا",
+      "letter": "ج",
+      "letter_name": "جيم",
+      "madd": "alif",
+      "kind": "long",
+      "audio": "syl_alif_1580"
+    },
+    {
+      "id": "alif_ص",
+      "text": "صَا",
+      "letter": "ص",
+      "letter_name": "صاد",
+      "madd": "alif",
+      "kind": "long",
+      "audio": "syl_alif_1589"
+    },
+    {
+      "id": "alif_أ",
+      "text": "آ",
+      "letter": "أ",
       "letter_name": "ألف",
-      "madd": "waw",
-      "audio": "syl_waw_1575"
+      "madd": "alif",
+      "kind": "long",
+      "audio": "syl_alif_1571"
+    },
+    {
+      "id": "alif_ض",
+      "text": "ضَا",
+      "letter": "ض",
+      "letter_name": "ضاد",
+      "madd": "alif",
+      "kind": "long",
+      "audio": "syl_alif_1590"
+    },
+    {
+      "id": "alif_خ",
+      "text": "خَا",
+      "letter": "خ",
+      "letter_name": "خاء",
+      "madd": "alif",
+      "kind": "long",
+      "audio": "syl_alif_1582"
+    },
+    {
+      "id": "alif_ث",
+      "text": "ثَا",
+      "letter": "ث",
+      "letter_name": "ثاء",
+      "madd": "alif",
+      "kind": "long",
+      "audio": "syl_alif_1579"
+    },
+    {
+      "id": "alif_ك",
+      "text": "كَا",
+      "letter": "ك",
+      "letter_name": "كاف",
+      "madd": "alif",
+      "kind": "long",
+      "audio": "syl_alif_1603"
+    },
+    {
+      "id": "alif_غ",
+      "text": "غَا",
+      "letter": "غ",
+      "letter_name": "غين",
+      "madd": "alif",
+      "kind": "long",
+      "audio": "syl_alif_1594"
+    },
+    {
+      "id": "alif_ه",
+      "text": "هَا",
+      "letter": "ه",
+      "letter_name": "هاء",
+      "madd": "alif",
+      "kind": "long",
+      "audio": "syl_alif_1607"
+    },
+    {
+      "id": "alif_ذ",
+      "text": "ذَا",
+      "letter": "ذ",
+      "letter_name": "ذال",
+      "madd": "alif",
+      "kind": "long",
+      "audio": "syl_alif_1584"
+    },
+    {
+      "id": "alif_ظ",
+      "text": "ظَا",
+      "letter": "ظ",
+      "letter_name": "ظاء",
+      "madd": "alif",
+      "kind": "long",
+      "audio": "syl_alif_1592"
     },
     {
       "id": "waw_ب",
@@ -574,47 +1340,17 @@
       "letter": "ب",
       "letter_name": "باء",
       "madd": "waw",
+      "kind": "long",
       "audio": "syl_waw_1576"
     },
     {
-      "id": "waw_ت",
-      "text": "تُو",
-      "letter": "ت",
-      "letter_name": "تاء",
+      "id": "waw_م",
+      "text": "مُو",
+      "letter": "م",
+      "letter_name": "ميم",
       "madd": "waw",
-      "audio": "syl_waw_1578"
-    },
-    {
-      "id": "waw_ث",
-      "text": "ثُو",
-      "letter": "ث",
-      "letter_name": "ثاء",
-      "madd": "waw",
-      "audio": "syl_waw_1579"
-    },
-    {
-      "id": "waw_ج",
-      "text": "جُو",
-      "letter": "ج",
-      "letter_name": "جيم",
-      "madd": "waw",
-      "audio": "syl_waw_1580"
-    },
-    {
-      "id": "waw_ح",
-      "text": "حُو",
-      "letter": "ح",
-      "letter_name": "حاء",
-      "madd": "waw",
-      "audio": "syl_waw_1581"
-    },
-    {
-      "id": "waw_خ",
-      "text": "خُو",
-      "letter": "خ",
-      "letter_name": "خاء",
-      "madd": "waw",
-      "audio": "syl_waw_1582"
+      "kind": "long",
+      "audio": "syl_waw_1605"
     },
     {
       "id": "waw_د",
@@ -622,15 +1358,17 @@
       "letter": "د",
       "letter_name": "دال",
       "madd": "waw",
+      "kind": "long",
       "audio": "syl_waw_1583"
     },
     {
-      "id": "waw_ذ",
-      "text": "ذُو",
-      "letter": "ذ",
-      "letter_name": "ذال",
+      "id": "waw_ف",
+      "text": "فُو",
+      "letter": "ف",
+      "letter_name": "فاء",
       "madd": "waw",
-      "audio": "syl_waw_1584"
+      "kind": "long",
+      "audio": "syl_waw_1601"
     },
     {
       "id": "waw_ر",
@@ -638,15 +1376,8 @@
       "letter": "ر",
       "letter_name": "راء",
       "madd": "waw",
+      "kind": "long",
       "audio": "syl_waw_1585"
-    },
-    {
-      "id": "waw_ز",
-      "text": "زُو",
-      "letter": "ز",
-      "letter_name": "زاي",
-      "madd": "waw",
-      "audio": "syl_waw_1586"
     },
     {
       "id": "waw_س",
@@ -654,7 +1385,71 @@
       "letter": "س",
       "letter_name": "سين",
       "madd": "waw",
+      "kind": "long",
       "audio": "syl_waw_1587"
+    },
+    {
+      "id": "waw_ن",
+      "text": "نُو",
+      "letter": "ن",
+      "letter_name": "نون",
+      "madd": "waw",
+      "kind": "long",
+      "audio": "syl_waw_1606"
+    },
+    {
+      "id": "waw_ت",
+      "text": "تُو",
+      "letter": "ت",
+      "letter_name": "تاء",
+      "madd": "waw",
+      "kind": "long",
+      "audio": "syl_waw_1578"
+    },
+    {
+      "id": "waw_ي",
+      "text": "يُو",
+      "letter": "ي",
+      "letter_name": "ياء",
+      "madd": "waw",
+      "kind": "long",
+      "audio": "syl_waw_1610"
+    },
+    {
+      "id": "waw_ق",
+      "text": "قُو",
+      "letter": "ق",
+      "letter_name": "قاف",
+      "madd": "waw",
+      "kind": "long",
+      "audio": "syl_waw_1602"
+    },
+    {
+      "id": "waw_ل",
+      "text": "لُو",
+      "letter": "ل",
+      "letter_name": "لام",
+      "madd": "waw",
+      "kind": "long",
+      "audio": "syl_waw_1604"
+    },
+    {
+      "id": "waw_ع",
+      "text": "عُو",
+      "letter": "ع",
+      "letter_name": "عين",
+      "madd": "waw",
+      "kind": "long",
+      "audio": "syl_waw_1593"
+    },
+    {
+      "id": "waw_ح",
+      "text": "حُو",
+      "letter": "ح",
+      "letter_name": "حاء",
+      "madd": "waw",
+      "kind": "long",
+      "audio": "syl_waw_1581"
     },
     {
       "id": "waw_ش",
@@ -662,7 +1457,26 @@
       "letter": "ش",
       "letter_name": "شين",
       "madd": "waw",
+      "kind": "long",
       "audio": "syl_waw_1588"
+    },
+    {
+      "id": "waw_ز",
+      "text": "زُو",
+      "letter": "ز",
+      "letter_name": "زاي",
+      "madd": "waw",
+      "kind": "long",
+      "audio": "syl_waw_1586"
+    },
+    {
+      "id": "waw_ج",
+      "text": "جُو",
+      "letter": "ج",
+      "letter_name": "جيم",
+      "madd": "waw",
+      "kind": "long",
+      "audio": "syl_waw_1580"
     },
     {
       "id": "waw_ص",
@@ -670,6 +1484,7 @@
       "letter": "ص",
       "letter_name": "صاد",
       "madd": "waw",
+      "kind": "long",
       "audio": "syl_waw_1589"
     },
     {
@@ -678,55 +1493,26 @@
       "letter": "ض",
       "letter_name": "ضاد",
       "madd": "waw",
+      "kind": "long",
       "audio": "syl_waw_1590"
     },
     {
-      "id": "waw_ط",
-      "text": "طُو",
-      "letter": "ط",
-      "letter_name": "طاء",
+      "id": "waw_خ",
+      "text": "خُو",
+      "letter": "خ",
+      "letter_name": "خاء",
       "madd": "waw",
-      "audio": "syl_waw_1591"
+      "kind": "long",
+      "audio": "syl_waw_1582"
     },
     {
-      "id": "waw_ظ",
-      "text": "ظُو",
-      "letter": "ظ",
-      "letter_name": "ظاء",
+      "id": "waw_ث",
+      "text": "ثُو",
+      "letter": "ث",
+      "letter_name": "ثاء",
       "madd": "waw",
-      "audio": "syl_waw_1592"
-    },
-    {
-      "id": "waw_ع",
-      "text": "عُو",
-      "letter": "ع",
-      "letter_name": "عين",
-      "madd": "waw",
-      "audio": "syl_waw_1593"
-    },
-    {
-      "id": "waw_غ",
-      "text": "غُو",
-      "letter": "غ",
-      "letter_name": "غين",
-      "madd": "waw",
-      "audio": "syl_waw_1594"
-    },
-    {
-      "id": "waw_ف",
-      "text": "فُو",
-      "letter": "ف",
-      "letter_name": "فاء",
-      "madd": "waw",
-      "audio": "syl_waw_1601"
-    },
-    {
-      "id": "waw_ق",
-      "text": "قُو",
-      "letter": "ق",
-      "letter_name": "قاف",
-      "madd": "waw",
-      "audio": "syl_waw_1602"
+      "kind": "long",
+      "audio": "syl_waw_1579"
     },
     {
       "id": "waw_ك",
@@ -734,31 +1520,17 @@
       "letter": "ك",
       "letter_name": "كاف",
       "madd": "waw",
+      "kind": "long",
       "audio": "syl_waw_1603"
     },
     {
-      "id": "waw_ل",
-      "text": "لُو",
-      "letter": "ل",
-      "letter_name": "لام",
+      "id": "waw_غ",
+      "text": "غُو",
+      "letter": "غ",
+      "letter_name": "غين",
       "madd": "waw",
-      "audio": "syl_waw_1604"
-    },
-    {
-      "id": "waw_م",
-      "text": "مُو",
-      "letter": "م",
-      "letter_name": "ميم",
-      "madd": "waw",
-      "audio": "syl_waw_1605"
-    },
-    {
-      "id": "waw_ن",
-      "text": "نُو",
-      "letter": "ن",
-      "letter_name": "نون",
-      "madd": "waw",
-      "audio": "syl_waw_1606"
+      "kind": "long",
+      "audio": "syl_waw_1594"
     },
     {
       "id": "waw_ه",
@@ -766,23 +1538,26 @@
       "letter": "ه",
       "letter_name": "هاء",
       "madd": "waw",
+      "kind": "long",
       "audio": "syl_waw_1607"
     },
     {
-      "id": "waw_ي",
-      "text": "يُو",
-      "letter": "ي",
-      "letter_name": "ياء",
+      "id": "waw_ذ",
+      "text": "ذُو",
+      "letter": "ذ",
+      "letter_name": "ذال",
       "madd": "waw",
-      "audio": "syl_waw_1610"
+      "kind": "long",
+      "audio": "syl_waw_1584"
     },
     {
-      "id": "ya_ا",
-      "text": "اِي",
-      "letter": "ا",
-      "letter_name": "ألف",
-      "madd": "ya",
-      "audio": "syl_ya_1575"
+      "id": "waw_ظ",
+      "text": "ظُو",
+      "letter": "ظ",
+      "letter_name": "ظاء",
+      "madd": "waw",
+      "kind": "long",
+      "audio": "syl_waw_1592"
     },
     {
       "id": "ya_ب",
@@ -790,47 +1565,17 @@
       "letter": "ب",
       "letter_name": "باء",
       "madd": "ya",
+      "kind": "long",
       "audio": "syl_ya_1576"
     },
     {
-      "id": "ya_ت",
-      "text": "تِي",
-      "letter": "ت",
-      "letter_name": "تاء",
+      "id": "ya_م",
+      "text": "مِي",
+      "letter": "م",
+      "letter_name": "ميم",
       "madd": "ya",
-      "audio": "syl_ya_1578"
-    },
-    {
-      "id": "ya_ث",
-      "text": "ثِي",
-      "letter": "ث",
-      "letter_name": "ثاء",
-      "madd": "ya",
-      "audio": "syl_ya_1579"
-    },
-    {
-      "id": "ya_ج",
-      "text": "جِي",
-      "letter": "ج",
-      "letter_name": "جيم",
-      "madd": "ya",
-      "audio": "syl_ya_1580"
-    },
-    {
-      "id": "ya_ح",
-      "text": "حِي",
-      "letter": "ح",
-      "letter_name": "حاء",
-      "madd": "ya",
-      "audio": "syl_ya_1581"
-    },
-    {
-      "id": "ya_خ",
-      "text": "خِي",
-      "letter": "خ",
-      "letter_name": "خاء",
-      "madd": "ya",
-      "audio": "syl_ya_1582"
+      "kind": "long",
+      "audio": "syl_ya_1605"
     },
     {
       "id": "ya_د",
@@ -838,15 +1583,17 @@
       "letter": "د",
       "letter_name": "دال",
       "madd": "ya",
+      "kind": "long",
       "audio": "syl_ya_1583"
     },
     {
-      "id": "ya_ذ",
-      "text": "ذِي",
-      "letter": "ذ",
-      "letter_name": "ذال",
+      "id": "ya_ف",
+      "text": "فِي",
+      "letter": "ف",
+      "letter_name": "فاء",
       "madd": "ya",
-      "audio": "syl_ya_1584"
+      "kind": "long",
+      "audio": "syl_ya_1601"
     },
     {
       "id": "ya_ر",
@@ -854,15 +1601,8 @@
       "letter": "ر",
       "letter_name": "راء",
       "madd": "ya",
+      "kind": "long",
       "audio": "syl_ya_1585"
-    },
-    {
-      "id": "ya_ز",
-      "text": "زِي",
-      "letter": "ز",
-      "letter_name": "زاي",
-      "madd": "ya",
-      "audio": "syl_ya_1586"
     },
     {
       "id": "ya_س",
@@ -870,7 +1610,71 @@
       "letter": "س",
       "letter_name": "سين",
       "madd": "ya",
+      "kind": "long",
       "audio": "syl_ya_1587"
+    },
+    {
+      "id": "ya_ن",
+      "text": "نِي",
+      "letter": "ن",
+      "letter_name": "نون",
+      "madd": "ya",
+      "kind": "long",
+      "audio": "syl_ya_1606"
+    },
+    {
+      "id": "ya_ت",
+      "text": "تِي",
+      "letter": "ت",
+      "letter_name": "تاء",
+      "madd": "ya",
+      "kind": "long",
+      "audio": "syl_ya_1578"
+    },
+    {
+      "id": "ya_و",
+      "text": "وِي",
+      "letter": "و",
+      "letter_name": "واو",
+      "madd": "ya",
+      "kind": "long",
+      "audio": "syl_ya_1608"
+    },
+    {
+      "id": "ya_ق",
+      "text": "قِي",
+      "letter": "ق",
+      "letter_name": "قاف",
+      "madd": "ya",
+      "kind": "long",
+      "audio": "syl_ya_1602"
+    },
+    {
+      "id": "ya_ل",
+      "text": "لِي",
+      "letter": "ل",
+      "letter_name": "لام",
+      "madd": "ya",
+      "kind": "long",
+      "audio": "syl_ya_1604"
+    },
+    {
+      "id": "ya_ع",
+      "text": "عِي",
+      "letter": "ع",
+      "letter_name": "عين",
+      "madd": "ya",
+      "kind": "long",
+      "audio": "syl_ya_1593"
+    },
+    {
+      "id": "ya_ح",
+      "text": "حِي",
+      "letter": "ح",
+      "letter_name": "حاء",
+      "madd": "ya",
+      "kind": "long",
+      "audio": "syl_ya_1581"
     },
     {
       "id": "ya_ش",
@@ -878,7 +1682,26 @@
       "letter": "ش",
       "letter_name": "شين",
       "madd": "ya",
+      "kind": "long",
       "audio": "syl_ya_1588"
+    },
+    {
+      "id": "ya_ز",
+      "text": "زِي",
+      "letter": "ز",
+      "letter_name": "زاي",
+      "madd": "ya",
+      "kind": "long",
+      "audio": "syl_ya_1586"
+    },
+    {
+      "id": "ya_ج",
+      "text": "جِي",
+      "letter": "ج",
+      "letter_name": "جيم",
+      "madd": "ya",
+      "kind": "long",
+      "audio": "syl_ya_1580"
     },
     {
       "id": "ya_ص",
@@ -886,6 +1709,7 @@
       "letter": "ص",
       "letter_name": "صاد",
       "madd": "ya",
+      "kind": "long",
       "audio": "syl_ya_1589"
     },
     {
@@ -894,55 +1718,26 @@
       "letter": "ض",
       "letter_name": "ضاد",
       "madd": "ya",
+      "kind": "long",
       "audio": "syl_ya_1590"
     },
     {
-      "id": "ya_ط",
-      "text": "طِي",
-      "letter": "ط",
-      "letter_name": "طاء",
+      "id": "ya_خ",
+      "text": "خِي",
+      "letter": "خ",
+      "letter_name": "خاء",
       "madd": "ya",
-      "audio": "syl_ya_1591"
+      "kind": "long",
+      "audio": "syl_ya_1582"
     },
     {
-      "id": "ya_ظ",
-      "text": "ظِي",
-      "letter": "ظ",
-      "letter_name": "ظاء",
+      "id": "ya_ث",
+      "text": "ثِي",
+      "letter": "ث",
+      "letter_name": "ثاء",
       "madd": "ya",
-      "audio": "syl_ya_1592"
-    },
-    {
-      "id": "ya_ع",
-      "text": "عِي",
-      "letter": "ع",
-      "letter_name": "عين",
-      "madd": "ya",
-      "audio": "syl_ya_1593"
-    },
-    {
-      "id": "ya_غ",
-      "text": "غِي",
-      "letter": "غ",
-      "letter_name": "غين",
-      "madd": "ya",
-      "audio": "syl_ya_1594"
-    },
-    {
-      "id": "ya_ف",
-      "text": "فِي",
-      "letter": "ف",
-      "letter_name": "فاء",
-      "madd": "ya",
-      "audio": "syl_ya_1601"
-    },
-    {
-      "id": "ya_ق",
-      "text": "قِي",
-      "letter": "ق",
-      "letter_name": "قاف",
-      "madd": "ya",
-      "audio": "syl_ya_1602"
+      "kind": "long",
+      "audio": "syl_ya_1579"
     },
     {
       "id": "ya_ك",
@@ -950,31 +1745,17 @@
       "letter": "ك",
       "letter_name": "كاف",
       "madd": "ya",
+      "kind": "long",
       "audio": "syl_ya_1603"
     },
     {
-      "id": "ya_ل",
-      "text": "لِي",
-      "letter": "ل",
-      "letter_name": "لام",
+      "id": "ya_غ",
+      "text": "غِي",
+      "letter": "غ",
+      "letter_name": "غين",
       "madd": "ya",
-      "audio": "syl_ya_1604"
-    },
-    {
-      "id": "ya_م",
-      "text": "مِي",
-      "letter": "م",
-      "letter_name": "ميم",
-      "madd": "ya",
-      "audio": "syl_ya_1605"
-    },
-    {
-      "id": "ya_ن",
-      "text": "نِي",
-      "letter": "ن",
-      "letter_name": "نون",
-      "madd": "ya",
-      "audio": "syl_ya_1606"
+      "kind": "long",
+      "audio": "syl_ya_1594"
     },
     {
       "id": "ya_ه",
@@ -982,15 +1763,26 @@
       "letter": "ه",
       "letter_name": "هاء",
       "madd": "ya",
+      "kind": "long",
       "audio": "syl_ya_1607"
     },
     {
-      "id": "ya_و",
-      "text": "وِي",
-      "letter": "و",
-      "letter_name": "واو",
+      "id": "ya_ذ",
+      "text": "ذِي",
+      "letter": "ذ",
+      "letter_name": "ذال",
       "madd": "ya",
-      "audio": "syl_ya_1608"
+      "kind": "long",
+      "audio": "syl_ya_1584"
+    },
+    {
+      "id": "ya_ظ",
+      "text": "ظِي",
+      "letter": "ظ",
+      "letter_name": "ظاء",
+      "madd": "ya",
+      "kind": "long",
+      "audio": "syl_ya_1592"
     }
   ],
   "words": [
@@ -1031,22 +1823,13 @@
       "rest": "ر"
     },
     {
-      "id": "maa",
-      "text": "مَاء",
-      "hint": "الماء",
-      "madd": "alif",
-      "audio": "word_maa",
-      "lead": "مَا",
-      "rest": "ء"
-    },
-    {
       "id": "yad",
       "text": "يَد",
       "hint": "اليد",
       "madd": "alif",
       "audio": "word_yad",
-      "lead": "",
-      "rest": "يَد"
+      "lead": "يَ",
+      "rest": "د"
     },
     {
       "id": "bayt",
@@ -1054,8 +1837,8 @@
       "hint": "البيت",
       "madd": "ya",
       "audio": "word_bayt",
-      "lead": "",
-      "rest": "بَيْت"
+      "lead": "بَ",
+      "rest": "يْت"
     },
     {
       "id": "qalam",
@@ -1063,8 +1846,8 @@
       "hint": "القلم",
       "madd": "alif",
       "audio": "word_qalam",
-      "lead": "",
-      "rest": "قَلَم"
+      "lead": "قَ",
+      "rest": "لَم"
     },
     {
       "id": "shams",
@@ -1072,8 +1855,8 @@
       "hint": "الشمس",
       "madd": "alif",
       "audio": "word_shams",
-      "lead": "",
-      "rest": "شَمْس"
+      "lead": "شَ",
+      "rest": "مْس"
     },
     {
       "id": "qamar",
@@ -1081,8 +1864,8 @@
       "hint": "القمر",
       "madd": "alif",
       "audio": "word_qamar",
-      "lead": "",
-      "rest": "قَمَر"
+      "lead": "قَ",
+      "rest": "مَر"
     },
     {
       "id": "walad",
@@ -1090,8 +1873,8 @@
       "hint": "الولد",
       "madd": "alif",
       "audio": "word_walad",
-      "lead": "",
-      "rest": "وَلَد"
+      "lead": "وَ",
+      "rest": "لَد"
     },
     {
       "id": "samak",
@@ -1099,8 +1882,8 @@
       "hint": "السمك",
       "madd": "alif",
       "audio": "word_samak",
-      "lead": "",
-      "rest": "سَمَك"
+      "lead": "سَ",
+      "rest": "مَك"
     },
     {
       "id": "hut",
@@ -1130,15 +1913,6 @@
       "rest": "ش"
     },
     {
-      "id": "ful",
-      "text": "فُول",
-      "hint": "الفول",
-      "madd": "waw",
-      "audio": "word_ful",
-      "lead": "فُو",
-      "rest": "ل"
-    },
-    {
       "id": "tin",
       "text": "تِين",
       "hint": "التين",
@@ -1153,8 +1927,8 @@
       "hint": "الزيت",
       "madd": "ya",
       "audio": "word_zayt",
-      "lead": "",
-      "rest": "زَيْت"
+      "lead": "زَ",
+      "rest": "يْت"
     },
     {
       "id": "kitab",
@@ -1162,8 +1936,8 @@
       "hint": "الكتاب",
       "madd": "alif",
       "audio": "word_kitab",
-      "lead": "",
-      "rest": "كِتَاب"
+      "lead": "كِ",
+      "rest": "تَاب"
     },
     {
       "id": "usfur",
@@ -1171,8 +1945,8 @@
       "hint": "العصفور",
       "madd": "waw",
       "audio": "word_usfur",
-      "lead": "",
-      "rest": "عُصْفُور"
+      "lead": "عُ",
+      "rest": "صْفُور"
     },
     {
       "id": "jamal",
@@ -1180,8 +1954,8 @@
       "hint": "الجمل",
       "madd": "alif",
       "audio": "word_jamal",
-      "lead": "",
-      "rest": "جَمَل"
+      "lead": "جَ",
+      "rest": "مَل"
     },
     {
       "id": "khubz",
@@ -1189,8 +1963,8 @@
       "hint": "الخبز",
       "madd": "waw",
       "audio": "word_khubz",
-      "lead": "",
-      "rest": "خُبْز"
+      "lead": "خُ",
+      "rest": "بْز"
     },
     {
       "id": "suq",
@@ -1207,8 +1981,8 @@
       "hint": "الدب",
       "madd": "waw",
       "audio": "word_dubb",
-      "lead": "",
-      "rest": "دُبّ"
+      "lead": "دُ",
+      "rest": "بّ"
     },
     {
       "id": "rumman",
@@ -1216,8 +1990,8 @@
       "hint": "الرمان",
       "madd": "waw",
       "audio": "word_rumman",
-      "lead": "",
-      "rest": "رُمَّان"
+      "lead": "رُ",
+      "rest": "مَّان"
     },
     {
       "id": "mawz",
@@ -1225,8 +1999,8 @@
       "hint": "الموز",
       "madd": "alif",
       "audio": "word_mawz",
-      "lead": "",
-      "rest": "مَوْز"
+      "lead": "مَ",
+      "rest": "وْز"
     },
     {
       "id": "batta",
@@ -1234,8 +2008,8 @@
       "hint": "البطة",
       "madd": "alif",
       "audio": "word_batta",
-      "lead": "",
-      "rest": "بَطَّة"
+      "lead": "بَ",
+      "rest": "طَّة"
     },
     {
       "id": "halib",
@@ -1243,8 +2017,8 @@
       "hint": "الحليب",
       "madd": "ya",
       "audio": "word_halib",
-      "lead": "",
-      "rest": "حَلِيب"
+      "lead": "حَ",
+      "rest": "لِيب"
     },
     {
       "id": "arnab",
@@ -1252,338 +2026,4735 @@
       "hint": "الأرنب",
       "madd": "alif",
       "audio": "word_arnab",
-      "lead": "",
-      "rest": "أَرْنَب"
+      "lead": "أَ",
+      "rest": "رْنَب"
     },
     {
-      "id": "shajar",
-      "text": "شَجَر",
-      "hint": "الشجر",
+      "id": "1576_1",
+      "text": "بَابَا",
+      "hint": "كلمة فيها حرف باء",
       "madd": "alif",
-      "audio": "word_shajar",
+      "letter": "ب",
+      "audio": "word_1576_1",
+      "lead": "بَا",
+      "rest": "بَا"
+    },
+    {
+      "id": "1576_4",
+      "text": "بَطِّيخ",
+      "hint": "كلمة فيها حرف باء",
+      "madd": "",
+      "letter": "ب",
+      "audio": "word_1576_4",
+      "lead": "بَ",
+      "rest": "طِّيخ"
+    },
+    {
+      "id": "1576_5",
+      "text": "بُرْتُقَال",
+      "hint": "كلمة فيها حرف باء",
+      "madd": "",
+      "letter": "ب",
+      "audio": "word_1576_5",
+      "lead": "بُ",
+      "rest": "رْتُقَال"
+    },
+    {
+      "id": "1576_6",
+      "text": "بُومَة",
+      "hint": "كلمة فيها حرف باء",
+      "madd": "waw",
+      "letter": "ب",
+      "audio": "word_1576_6",
+      "lead": "بُو",
+      "rest": "مَة"
+    },
+    {
+      "id": "1576_7",
+      "text": "شِبْل",
+      "hint": "كلمة فيها حرف باء",
+      "madd": "",
+      "letter": "ب",
+      "audio": "word_1576_7",
+      "lead": "شِ",
+      "rest": "بْل"
+    },
+    {
+      "id": "1576_8",
+      "text": "جُبْ",
+      "hint": "كلمة فيها حرف باء",
+      "madd": "",
+      "letter": "ب",
+      "audio": "word_1576_8",
+      "lead": "جُ",
+      "rest": "بْ"
+    },
+    {
+      "id": "1576_9",
+      "text": "طَبْل",
+      "hint": "كلمة فيها حرف باء",
+      "madd": "",
+      "letter": "ب",
+      "audio": "word_1576_9",
       "lead": "",
-      "rest": "شَجَر"
+      "rest": "طَبْل"
+    },
+    {
+      "id": "1605_0",
+      "text": "مَامَا",
+      "hint": "كلمة فيها حرف ميم",
+      "madd": "alif",
+      "letter": "م",
+      "audio": "word_1605_0",
+      "lead": "مَا",
+      "rest": "مَا"
+    },
+    {
+      "id": "1605_2",
+      "text": "مِفْتَاح",
+      "hint": "كلمة فيها حرف ميم",
+      "madd": "",
+      "letter": "م",
+      "audio": "word_1605_2",
+      "lead": "مِ",
+      "rest": "فْتَاح"
+    },
+    {
+      "id": "1605_3",
+      "text": "مِيزَان",
+      "hint": "كلمة فيها حرف ميم",
+      "madd": "ya",
+      "letter": "م",
+      "audio": "word_1605_3",
+      "lead": "مِي",
+      "rest": "زَان"
+    },
+    {
+      "id": "1605_4",
+      "text": "مُرَبَّع",
+      "hint": "كلمة فيها حرف ميم",
+      "madd": "",
+      "letter": "م",
+      "audio": "word_1605_4",
+      "lead": "مُ",
+      "rest": "رَبَّع"
+    },
+    {
+      "id": "1605_5",
+      "text": "تَمْر",
+      "hint": "كلمة فيها حرف ميم",
+      "madd": "",
+      "letter": "م",
+      "audio": "word_1605_5",
+      "lead": "تَ",
+      "rest": "مْر"
+    },
+    {
+      "id": "1605_6",
+      "text": "قَمْح",
+      "hint": "كلمة فيها حرف ميم",
+      "madd": "",
+      "letter": "م",
+      "audio": "word_1605_6",
+      "lead": "قَ",
+      "rest": "مْح"
+    },
+    {
+      "id": "1605_7",
+      "text": "تِمْسَاح",
+      "hint": "كلمة فيها حرف ميم",
+      "madd": "",
+      "letter": "م",
+      "audio": "word_1605_7",
+      "lead": "تِ",
+      "rest": "مْسَاح"
+    },
+    {
+      "id": "1605_8",
+      "text": "مَدْرَسَة",
+      "hint": "كلمة فيها حرف ميم",
+      "madd": "",
+      "letter": "م",
+      "audio": "word_1605_8",
+      "lead": "مَ",
+      "rest": "دْرَسَة"
+    },
+    {
+      "id": "1605_9",
+      "text": "نُمُوّ",
+      "hint": "كلمة فيها حرف ميم",
+      "madd": "",
+      "letter": "م",
+      "audio": "word_1605_9",
+      "lead": "نُ",
+      "rest": "مُوّ"
+    },
+    {
+      "id": "1583_0",
+      "text": "دَار",
+      "hint": "كلمة فيها حرف دال",
+      "madd": "alif",
+      "letter": "د",
+      "audio": "word_1583_0",
+      "lead": "دَا",
+      "rest": "ر"
+    },
+    {
+      "id": "1583_3",
+      "text": "دُود",
+      "hint": "كلمة فيها حرف دال",
+      "madd": "waw",
+      "letter": "د",
+      "audio": "word_1583_3",
+      "lead": "دُو",
+      "rest": "د"
+    },
+    {
+      "id": "1583_4",
+      "text": "دَرْس",
+      "hint": "كلمة فيها حرف دال",
+      "madd": "",
+      "letter": "د",
+      "audio": "word_1583_4",
+      "lead": "دَ",
+      "rest": "رْس"
+    },
+    {
+      "id": "1583_5",
+      "text": "قِدْر",
+      "hint": "كلمة فيها حرف دال",
+      "madd": "",
+      "letter": "د",
+      "audio": "word_1583_5",
+      "lead": "قِ",
+      "rest": "دْر"
+    },
+    {
+      "id": "1583_6",
+      "text": "هُدْهُد",
+      "hint": "كلمة فيها حرف دال",
+      "madd": "",
+      "letter": "د",
+      "audio": "word_1583_6",
+      "lead": "هُ",
+      "rest": "دْهُد"
+    },
+    {
+      "id": "1583_8",
+      "text": "رَدّ",
+      "hint": "كلمة فيها حرف دال",
+      "madd": "",
+      "letter": "د",
+      "audio": "word_1583_8",
+      "lead": "رَ",
+      "rest": "دّ"
+    },
+    {
+      "id": "1601_1",
+      "text": "فَانُوس",
+      "hint": "كلمة فيها حرف فاء",
+      "madd": "alif",
+      "letter": "ف",
+      "audio": "word_1601_1",
+      "lead": "فَا",
+      "rest": "نُوس"
+    },
+    {
+      "id": "1601_2",
+      "text": "فَم",
+      "hint": "كلمة فيها حرف فاء",
+      "madd": "",
+      "letter": "ف",
+      "audio": "word_1601_2",
+      "lead": "فَ",
+      "rest": "م"
+    },
+    {
+      "id": "1601_3",
+      "text": "فَرَاشَة",
+      "hint": "كلمة فيها حرف فاء",
+      "madd": "",
+      "letter": "ف",
+      "audio": "word_1601_3",
+      "lead": "فَ",
+      "rest": "رَاشَة"
+    },
+    {
+      "id": "1601_4",
+      "text": "فَارِس",
+      "hint": "كلمة فيها حرف فاء",
+      "madd": "alif",
+      "letter": "ف",
+      "audio": "word_1601_4",
+      "lead": "فَا",
+      "rest": "رِس"
+    },
+    {
+      "id": "1601_5",
+      "text": "خُفَّاش",
+      "hint": "كلمة فيها حرف فاء",
+      "madd": "",
+      "letter": "ف",
+      "audio": "word_1601_5",
+      "lead": "خُ",
+      "rest": "فَّاش"
+    },
+    {
+      "id": "1601_6",
+      "text": "فَصْل",
+      "hint": "كلمة فيها حرف فاء",
+      "madd": "",
+      "letter": "ف",
+      "audio": "word_1601_6",
+      "lead": "فَ",
+      "rest": "صْل"
+    },
+    {
+      "id": "1601_7",
+      "text": "فَقْرَة",
+      "hint": "كلمة فيها حرف فاء",
+      "madd": "",
+      "letter": "ف",
+      "audio": "word_1601_7",
+      "lead": "فَ",
+      "rest": "قْرَة"
+    },
+    {
+      "id": "1601_8",
+      "text": "يُوسُف",
+      "hint": "كلمة فيها حرف فاء",
+      "madd": "waw",
+      "letter": "ف",
+      "audio": "word_1601_8",
+      "lead": "يُو",
+      "rest": "سُف"
+    },
+    {
+      "id": "1601_9",
+      "text": "فُلْفُل",
+      "hint": "كلمة فيها حرف فاء",
+      "madd": "",
+      "letter": "ف",
+      "audio": "word_1601_9",
+      "lead": "فُ",
+      "rest": "لْفُل"
+    },
+    {
+      "id": "1585_2",
+      "text": "رَأْس",
+      "hint": "كلمة فيها حرف راء",
+      "madd": "",
+      "letter": "ر",
+      "audio": "word_1585_2",
+      "lead": "رَ",
+      "rest": "أْس"
+    },
+    {
+      "id": "1585_3",
+      "text": "رَمْل",
+      "hint": "كلمة فيها حرف راء",
+      "madd": "",
+      "letter": "ر",
+      "audio": "word_1585_3",
+      "lead": "رَ",
+      "rest": "مْل"
+    },
+    {
+      "id": "1585_4",
+      "text": "رَسْم",
+      "hint": "كلمة فيها حرف راء",
+      "madd": "",
+      "letter": "ر",
+      "audio": "word_1585_4",
+      "lead": "رَ",
+      "rest": "سْم"
+    },
+    {
+      "id": "1585_6",
+      "text": "طَائِر",
+      "hint": "كلمة فيها حرف راء",
+      "madd": "",
+      "letter": "ر",
+      "audio": "word_1585_6",
+      "lead": "",
+      "rest": "طَائِر"
+    },
+    {
+      "id": "1585_7",
+      "text": "بَقَرَة",
+      "hint": "كلمة فيها حرف راء",
+      "madd": "",
+      "letter": "ر",
+      "audio": "word_1585_7",
+      "lead": "بَ",
+      "rest": "قَرَة"
+    },
+    {
+      "id": "1585_8",
+      "text": "رَجُل",
+      "hint": "كلمة فيها حرف راء",
+      "madd": "",
+      "letter": "ر",
+      "audio": "word_1585_8",
+      "lead": "رَ",
+      "rest": "جُل"
+    },
+    {
+      "id": "1585_9",
+      "text": "رُزّ",
+      "hint": "كلمة فيها حرف راء",
+      "madd": "",
+      "letter": "ر",
+      "audio": "word_1585_9",
+      "lead": "رُ",
+      "rest": "زّ"
+    },
+    {
+      "id": "1587_1",
+      "text": "سَحَاب",
+      "hint": "كلمة فيها حرف سين",
+      "madd": "",
+      "letter": "س",
+      "audio": "word_1587_1",
+      "lead": "سَ",
+      "rest": "حَاب"
+    },
+    {
+      "id": "1587_2",
+      "text": "سُلَّم",
+      "hint": "كلمة فيها حرف سين",
+      "madd": "",
+      "letter": "س",
+      "audio": "word_1587_2",
+      "lead": "سُ",
+      "rest": "لَّم"
+    },
+    {
+      "id": "1587_3",
+      "text": "سَرِير",
+      "hint": "كلمة فيها حرف سين",
+      "madd": "",
+      "letter": "س",
+      "audio": "word_1587_3",
+      "lead": "سَ",
+      "rest": "رِير"
+    },
+    {
+      "id": "1587_4",
+      "text": "مَسْجِد",
+      "hint": "كلمة فيها حرف سين",
+      "madd": "",
+      "letter": "س",
+      "audio": "word_1587_4",
+      "lead": "مَ",
+      "rest": "سْجِد"
+    },
+    {
+      "id": "1587_6",
+      "text": "فُسْتَان",
+      "hint": "كلمة فيها حرف سين",
+      "madd": "",
+      "letter": "س",
+      "audio": "word_1587_6",
+      "lead": "فُ",
+      "rest": "سْتَان"
+    },
+    {
+      "id": "1587_8",
+      "text": "أَسَد",
+      "hint": "كلمة فيها حرف سين",
+      "madd": "",
+      "letter": "س",
+      "audio": "word_1587_8",
+      "lead": "أَ",
+      "rest": "سَد"
+    },
+    {
+      "id": "1587_9",
+      "text": "سِنّ",
+      "hint": "كلمة فيها حرف سين",
+      "madd": "",
+      "letter": "س",
+      "audio": "word_1587_9",
+      "lead": "سِ",
+      "rest": "نّ"
+    },
+    {
+      "id": "1606_0",
+      "text": "نَار",
+      "hint": "كلمة فيها حرف نون",
+      "madd": "alif",
+      "letter": "ن",
+      "audio": "word_1606_0",
+      "lead": "نَا",
+      "rest": "ر"
+    },
+    {
+      "id": "1606_1",
+      "text": "نَحْلَة",
+      "hint": "كلمة فيها حرف نون",
+      "madd": "",
+      "letter": "ن",
+      "audio": "word_1606_1",
+      "lead": "نَ",
+      "rest": "حْلَة"
+    },
+    {
+      "id": "1606_2",
+      "text": "نَجْم",
+      "hint": "كلمة فيها حرف نون",
+      "madd": "",
+      "letter": "ن",
+      "audio": "word_1606_2",
+      "lead": "نَ",
+      "rest": "جْم"
+    },
+    {
+      "id": "1606_3",
+      "text": "نَافِذَة",
+      "hint": "كلمة فيها حرف نون",
+      "madd": "alif",
+      "letter": "ن",
+      "audio": "word_1606_3",
+      "lead": "نَا",
+      "rest": "فِذَة"
+    },
+    {
+      "id": "1606_4",
+      "text": "نَمِر",
+      "hint": "كلمة فيها حرف نون",
+      "madd": "",
+      "letter": "ن",
+      "audio": "word_1606_4",
+      "lead": "نَ",
+      "rest": "مِر"
+    },
+    {
+      "id": "1606_5",
+      "text": "لَبَن",
+      "hint": "كلمة فيها حرف نون",
+      "madd": "",
+      "letter": "ن",
+      "audio": "word_1606_5",
+      "lead": "لَ",
+      "rest": "بَن"
+    },
+    {
+      "id": "1606_6",
+      "text": "حَنِين",
+      "hint": "كلمة فيها حرف نون",
+      "madd": "",
+      "letter": "ن",
+      "audio": "word_1606_6",
+      "lead": "حَ",
+      "rest": "نِين"
+    },
+    {
+      "id": "1606_8",
+      "text": "بِنْت",
+      "hint": "كلمة فيها حرف نون",
+      "madd": "",
+      "letter": "ن",
+      "audio": "word_1606_8",
+      "lead": "بِ",
+      "rest": "نْت"
+    },
+    {
+      "id": "1606_9",
+      "text": "نَخْلَة",
+      "hint": "كلمة فيها حرف نون",
+      "madd": "",
+      "letter": "ن",
+      "audio": "word_1606_9",
+      "lead": "نَ",
+      "rest": "خْلَة"
+    },
+    {
+      "id": "1578_3",
+      "text": "تَاج",
+      "hint": "كلمة فيها حرف تاء",
+      "madd": "alif",
+      "letter": "ت",
+      "audio": "word_1578_3",
+      "lead": "تَا",
+      "rest": "ج"
+    },
+    {
+      "id": "1578_7",
+      "text": "تَمْسَاح",
+      "hint": "كلمة فيها حرف تاء",
+      "madd": "",
+      "letter": "ت",
+      "audio": "word_1578_7",
+      "lead": "تَ",
+      "rest": "مْسَاح"
+    },
+    {
+      "id": "1578_8",
+      "text": "تُفَّاح",
+      "hint": "كلمة فيها حرف تاء",
+      "madd": "",
+      "letter": "ت",
+      "audio": "word_1578_8",
+      "lead": "تُ",
+      "rest": "فَّاح"
+    },
+    {
+      "id": "1578_9",
+      "text": "تَلْمِيذ",
+      "hint": "كلمة فيها حرف تاء",
+      "madd": "",
+      "letter": "ت",
+      "audio": "word_1578_9",
+      "lead": "تَ",
+      "rest": "لْمِيذ"
+    },
+    {
+      "id": "1577_0",
+      "text": "وَرْدَة",
+      "hint": "كلمة فيها حرف تاء مربوطة",
+      "madd": "",
+      "letter": "ة",
+      "audio": "word_1577_0",
+      "lead": "وَ",
+      "rest": "رْدَة"
+    },
+    {
+      "id": "1577_3",
+      "text": "حَقِيبَة",
+      "hint": "كلمة فيها حرف تاء مربوطة",
+      "madd": "",
+      "letter": "ة",
+      "audio": "word_1577_3",
+      "lead": "حَ",
+      "rest": "قِيبَة"
+    },
+    {
+      "id": "1577_4",
+      "text": "سَمَكَة",
+      "hint": "كلمة فيها حرف تاء مربوطة",
+      "madd": "",
+      "letter": "ة",
+      "audio": "word_1577_4",
+      "lead": "سَ",
+      "rest": "مَكَة"
+    },
+    {
+      "id": "1577_5",
+      "text": "قِطَّة",
+      "hint": "كلمة فيها حرف تاء مربوطة",
+      "madd": "",
+      "letter": "ة",
+      "audio": "word_1577_5",
+      "lead": "قِ",
+      "rest": "طَّة"
+    },
+    {
+      "id": "1577_6",
+      "text": "شَجَرَة",
+      "hint": "كلمة فيها حرف تاء مربوطة",
+      "madd": "",
+      "letter": "ة",
+      "audio": "word_1577_6",
+      "lead": "شَ",
+      "rest": "جَرَة"
+    },
+    {
+      "id": "1577_8",
+      "text": "زَهْرَة",
+      "hint": "كلمة فيها حرف تاء مربوطة",
+      "madd": "",
+      "letter": "ة",
+      "audio": "word_1577_8",
+      "lead": "زَ",
+      "rest": "هْرَة"
+    },
+    {
+      "id": "1608_0",
+      "text": "وَرْد",
+      "hint": "كلمة فيها حرف واو",
+      "madd": "",
+      "letter": "و",
+      "audio": "word_1608_0",
+      "lead": "وَ",
+      "rest": "رْد"
+    },
+    {
+      "id": "1608_2",
+      "text": "وَجْه",
+      "hint": "كلمة فيها حرف واو",
+      "madd": "",
+      "letter": "و",
+      "audio": "word_1608_2",
+      "lead": "وَ",
+      "rest": "جْه"
+    },
+    {
+      "id": "1608_3",
+      "text": "وَطَن",
+      "hint": "كلمة فيها حرف واو",
+      "madd": "",
+      "letter": "و",
+      "audio": "word_1608_3",
+      "lead": "وَ",
+      "rest": "طَن"
+    },
+    {
+      "id": "1608_6",
+      "text": "جِرْو",
+      "hint": "كلمة فيها حرف واو",
+      "madd": "",
+      "letter": "و",
+      "audio": "word_1608_6",
+      "lead": "جِ",
+      "rest": "رْو"
+    },
+    {
+      "id": "1608_7",
+      "text": "وَرَق",
+      "hint": "كلمة فيها حرف واو",
+      "madd": "",
+      "letter": "و",
+      "audio": "word_1608_7",
+      "lead": "وَ",
+      "rest": "رَق"
+    },
+    {
+      "id": "1608_8",
+      "text": "وَسَام",
+      "hint": "كلمة فيها حرف واو",
+      "madd": "",
+      "letter": "و",
+      "audio": "word_1608_8",
+      "lead": "وَ",
+      "rest": "سَام"
+    },
+    {
+      "id": "1608_9",
+      "text": "دَلْو",
+      "hint": "كلمة فيها حرف واو",
+      "madd": "",
+      "letter": "و",
+      "audio": "word_1608_9",
+      "lead": "دَ",
+      "rest": "لْو"
+    },
+    {
+      "id": "1610_4",
+      "text": "عَيْن",
+      "hint": "كلمة فيها حرف ياء",
+      "madd": "",
+      "letter": "ي",
+      "audio": "word_1610_4",
+      "lead": "عَ",
+      "rest": "يْن"
+    },
+    {
+      "id": "1610_6",
+      "text": "يَاسَمِين",
+      "hint": "كلمة فيها حرف ياء",
+      "madd": "alif",
+      "letter": "ي",
+      "audio": "word_1610_6",
+      "lead": "يَا",
+      "rest": "سَمِين"
+    },
+    {
+      "id": "1610_7",
+      "text": "بِئْر",
+      "hint": "كلمة فيها حرف ياء",
+      "madd": "",
+      "letter": "ي",
+      "audio": "word_1610_7",
+      "lead": "بِ",
+      "rest": "ئْر"
+    },
+    {
+      "id": "1610_8",
+      "text": "كُرْسِيّ",
+      "hint": "كلمة فيها حرف ياء",
+      "madd": "",
+      "letter": "ي",
+      "audio": "word_1610_8",
+      "lead": "كُ",
+      "rest": "رْسِيّ"
+    },
+    {
+      "id": "1610_9",
+      "text": "نَدِيّ",
+      "hint": "كلمة فيها حرف ياء",
+      "madd": "",
+      "letter": "ي",
+      "audio": "word_1610_9",
+      "lead": "نَ",
+      "rest": "دِيّ"
+    },
+    {
+      "id": "1602_2",
+      "text": "قِرْد",
+      "hint": "كلمة فيها حرف قاف",
+      "madd": "",
+      "letter": "ق",
+      "audio": "word_1602_2",
+      "lead": "قِ",
+      "rest": "رْد"
+    },
+    {
+      "id": "1602_3",
+      "text": "قِصَّة",
+      "hint": "كلمة فيها حرف قاف",
+      "madd": "",
+      "letter": "ق",
+      "audio": "word_1602_3",
+      "lead": "قِ",
+      "rest": "صَّة"
+    },
+    {
+      "id": "1602_4",
+      "text": "قَلْب",
+      "hint": "كلمة فيها حرف قاف",
+      "madd": "",
+      "letter": "ق",
+      "audio": "word_1602_4",
+      "lead": "قَ",
+      "rest": "لْب"
+    },
+    {
+      "id": "1602_6",
+      "text": "حَدِيقَة",
+      "hint": "كلمة فيها حرف قاف",
+      "madd": "",
+      "letter": "ق",
+      "audio": "word_1602_6",
+      "lead": "حَ",
+      "rest": "دِيقَة"
+    },
+    {
+      "id": "1602_7",
+      "text": "قَافِلَة",
+      "hint": "كلمة فيها حرف قاف",
+      "madd": "alif",
+      "letter": "ق",
+      "audio": "word_1602_7",
+      "lead": "قَا",
+      "rest": "فِلَة"
+    },
+    {
+      "id": "1602_8",
+      "text": "قُطْن",
+      "hint": "كلمة فيها حرف قاف",
+      "madd": "",
+      "letter": "ق",
+      "audio": "word_1602_8",
+      "lead": "قُ",
+      "rest": "طْن"
+    },
+    {
+      "id": "1602_9",
+      "text": "قُرْآن",
+      "hint": "كلمة فيها حرف قاف",
+      "madd": "",
+      "letter": "ق",
+      "audio": "word_1602_9",
+      "lead": "قُ",
+      "rest": "رْآن"
+    },
+    {
+      "id": "1604_0",
+      "text": "لَيْمُون",
+      "hint": "كلمة فيها حرف لام",
+      "madd": "",
+      "letter": "ل",
+      "audio": "word_1604_0",
+      "lead": "لَ",
+      "rest": "يْمُون"
+    },
+    {
+      "id": "1604_2",
+      "text": "لُؤْلُؤ",
+      "hint": "كلمة فيها حرف لام",
+      "madd": "",
+      "letter": "ل",
+      "audio": "word_1604_2",
+      "lead": "لُ",
+      "rest": "ؤْلُؤ"
+    },
+    {
+      "id": "1604_3",
+      "text": "عِلْم",
+      "hint": "كلمة فيها حرف لام",
+      "madd": "",
+      "letter": "ل",
+      "audio": "word_1604_3",
+      "lead": "عِ",
+      "rest": "لْم"
+    },
+    {
+      "id": "1604_6",
+      "text": "لَيْل",
+      "hint": "كلمة فيها حرف لام",
+      "madd": "",
+      "letter": "ل",
+      "audio": "word_1604_6",
+      "lead": "لَ",
+      "rest": "يْل"
+    },
+    {
+      "id": "1604_7",
+      "text": "لَوْح",
+      "hint": "كلمة فيها حرف لام",
+      "madd": "",
+      "letter": "ل",
+      "audio": "word_1604_7",
+      "lead": "لَ",
+      "rest": "وْح"
+    },
+    {
+      "id": "1604_8",
+      "text": "لِسَان",
+      "hint": "كلمة فيها حرف لام",
+      "madd": "",
+      "letter": "ل",
+      "audio": "word_1604_8",
+      "lead": "لِ",
+      "rest": "سَان"
+    },
+    {
+      "id": "1604_9",
+      "text": "لَحْم",
+      "hint": "كلمة فيها حرف لام",
+      "madd": "",
+      "letter": "ل",
+      "audio": "word_1604_9",
+      "lead": "لَ",
+      "rest": "حْم"
+    },
+    {
+      "id": "1593_1",
+      "text": "عِنَب",
+      "hint": "كلمة فيها حرف عين",
+      "madd": "",
+      "letter": "ع",
+      "audio": "word_1593_1",
+      "lead": "عِ",
+      "rest": "نَب"
+    },
+    {
+      "id": "1593_4",
+      "text": "عَصِير",
+      "hint": "كلمة فيها حرف عين",
+      "madd": "",
+      "letter": "ع",
+      "audio": "word_1593_4",
+      "lead": "عَ",
+      "rest": "صِير"
+    },
+    {
+      "id": "1593_5",
+      "text": "نَبْع",
+      "hint": "كلمة فيها حرف عين",
+      "madd": "",
+      "letter": "ع",
+      "audio": "word_1593_5",
+      "lead": "نَ",
+      "rest": "بْع"
+    },
+    {
+      "id": "1593_6",
+      "text": "شَمْعَة",
+      "hint": "كلمة فيها حرف عين",
+      "madd": "",
+      "letter": "ع",
+      "audio": "word_1593_6",
+      "lead": "شَ",
+      "rest": "مْعَة"
+    },
+    {
+      "id": "1593_7",
+      "text": "عَسَل",
+      "hint": "كلمة فيها حرف عين",
+      "madd": "",
+      "letter": "ع",
+      "audio": "word_1593_7",
+      "lead": "عَ",
+      "rest": "سَل"
+    },
+    {
+      "id": "1593_8",
+      "text": "عَائِلَة",
+      "hint": "كلمة فيها حرف عين",
+      "madd": "alif",
+      "letter": "ع",
+      "audio": "word_1593_8",
+      "lead": "عَا",
+      "rest": "ئِلَة"
+    },
+    {
+      "id": "1593_9",
+      "text": "عَزِيز",
+      "hint": "كلمة فيها حرف عين",
+      "madd": "",
+      "letter": "ع",
+      "audio": "word_1593_9",
+      "lead": "عَ",
+      "rest": "زِيز"
+    },
+    {
+      "id": "1581_1",
+      "text": "حِصَان",
+      "hint": "كلمة فيها حرف حاء",
+      "madd": "",
+      "letter": "ح",
+      "audio": "word_1581_1",
+      "lead": "حِ",
+      "rest": "صَان"
+    },
+    {
+      "id": "1581_4",
+      "text": "حَجَر",
+      "hint": "كلمة فيها حرف حاء",
+      "madd": "",
+      "letter": "ح",
+      "audio": "word_1581_4",
+      "lead": "حَ",
+      "rest": "جَر"
+    },
+    {
+      "id": "1581_6",
+      "text": "صَبَاح",
+      "hint": "كلمة فيها حرف حاء",
+      "madd": "",
+      "letter": "ح",
+      "audio": "word_1581_6",
+      "lead": "صَ",
+      "rest": "بَاح"
+    },
+    {
+      "id": "1581_7",
+      "text": "حَبِيب",
+      "hint": "كلمة فيها حرف حاء",
+      "madd": "",
+      "letter": "ح",
+      "audio": "word_1581_7",
+      "lead": "حَ",
+      "rest": "بِيب"
+    },
+    {
+      "id": "1581_9",
+      "text": "حَجّ",
+      "hint": "كلمة فيها حرف حاء",
+      "madd": "",
+      "letter": "ح",
+      "audio": "word_1581_9",
+      "lead": "حَ",
+      "rest": "جّ"
+    },
+    {
+      "id": "1588_3",
+      "text": "شَبَكَة",
+      "hint": "كلمة فيها حرف شين",
+      "madd": "",
+      "letter": "ش",
+      "audio": "word_1588_3",
+      "lead": "شَ",
+      "rest": "بَكَة"
+    },
+    {
+      "id": "1588_4",
+      "text": "عُشْب",
+      "hint": "كلمة فيها حرف شين",
+      "madd": "",
+      "letter": "ش",
+      "audio": "word_1588_4",
+      "lead": "عُ",
+      "rest": "شْب"
+    },
+    {
+      "id": "1588_6",
+      "text": "شَاطِئ",
+      "hint": "كلمة فيها حرف شين",
+      "madd": "alif",
+      "letter": "ش",
+      "audio": "word_1588_6",
+      "lead": "شَا",
+      "rest": "طِئ"
+    },
+    {
+      "id": "1588_7",
+      "text": "شِتَاء",
+      "hint": "كلمة فيها حرف شين",
+      "madd": "",
+      "letter": "ش",
+      "audio": "word_1588_7",
+      "lead": "شِ",
+      "rest": "تَاء"
+    },
+    {
+      "id": "1588_8",
+      "text": "شَهْر",
+      "hint": "كلمة فيها حرف شين",
+      "madd": "",
+      "letter": "ش",
+      "audio": "word_1588_8",
+      "lead": "شَ",
+      "rest": "هْر"
+    },
+    {
+      "id": "1588_9",
+      "text": "شُرُوق",
+      "hint": "كلمة فيها حرف شين",
+      "madd": "",
+      "letter": "ش",
+      "audio": "word_1588_9",
+      "lead": "شُ",
+      "rest": "رُوق"
+    },
+    {
+      "id": "1586_0",
+      "text": "زَيْتُون",
+      "hint": "كلمة فيها حرف زاي",
+      "madd": "",
+      "letter": "ز",
+      "audio": "word_1586_0",
+      "lead": "زَ",
+      "rest": "يْتُون"
+    },
+    {
+      "id": "1586_1",
+      "text": "زَرَافَة",
+      "hint": "كلمة فيها حرف زاي",
+      "madd": "",
+      "letter": "ز",
+      "audio": "word_1586_1",
+      "lead": "زَ",
+      "rest": "رَافَة"
+    },
+    {
+      "id": "1586_5",
+      "text": "مَزْرَعَة",
+      "hint": "كلمة فيها حرف زاي",
+      "madd": "",
+      "letter": "ز",
+      "audio": "word_1586_5",
+      "lead": "مَ",
+      "rest": "زْرَعَة"
+    },
+    {
+      "id": "1586_6",
+      "text": "زِلْزَال",
+      "hint": "كلمة فيها حرف زاي",
+      "madd": "",
+      "letter": "ز",
+      "audio": "word_1586_6",
+      "lead": "زِ",
+      "rest": "لْزَال"
+    },
+    {
+      "id": "1586_7",
+      "text": "زُجَاج",
+      "hint": "كلمة فيها حرف زاي",
+      "madd": "",
+      "letter": "ز",
+      "audio": "word_1586_7",
+      "lead": "زُ",
+      "rest": "جَاج"
+    },
+    {
+      "id": "1586_8",
+      "text": "زَبِيب",
+      "hint": "كلمة فيها حرف زاي",
+      "madd": "",
+      "letter": "ز",
+      "audio": "word_1586_8",
+      "lead": "زَ",
+      "rest": "بِيب"
+    },
+    {
+      "id": "1586_9",
+      "text": "زَمِيل",
+      "hint": "كلمة فيها حرف زاي",
+      "madd": "",
+      "letter": "ز",
+      "audio": "word_1586_9",
+      "lead": "زَ",
+      "rest": "مِيل"
+    },
+    {
+      "id": "1580_1",
+      "text": "جَبَل",
+      "hint": "كلمة فيها حرف جيم",
+      "madd": "",
+      "letter": "ج",
+      "audio": "word_1580_1",
+      "lead": "جَ",
+      "rest": "بَل"
+    },
+    {
+      "id": "1580_2",
+      "text": "جَزَر",
+      "hint": "كلمة فيها حرف جيم",
+      "madd": "",
+      "letter": "ج",
+      "audio": "word_1580_2",
+      "lead": "جَ",
+      "rest": "زَر"
+    },
+    {
+      "id": "1580_3",
+      "text": "جَدَّة",
+      "hint": "كلمة فيها حرف جيم",
+      "madd": "",
+      "letter": "ج",
+      "audio": "word_1580_3",
+      "lead": "جَ",
+      "rest": "دَّة"
+    },
+    {
+      "id": "1580_4",
+      "text": "ثَلْج",
+      "hint": "كلمة فيها حرف جيم",
+      "madd": "",
+      "letter": "ج",
+      "audio": "word_1580_4",
+      "lead": "ثَ",
+      "rest": "لْج"
+    },
+    {
+      "id": "1580_5",
+      "text": "نَجْمَة",
+      "hint": "كلمة فيها حرف جيم",
+      "madd": "",
+      "letter": "ج",
+      "audio": "word_1580_5",
+      "lead": "نَ",
+      "rest": "جْمَة"
+    },
+    {
+      "id": "1580_6",
+      "text": "جَرَس",
+      "hint": "كلمة فيها حرف جيم",
+      "madd": "",
+      "letter": "ج",
+      "audio": "word_1580_6",
+      "lead": "جَ",
+      "rest": "رَس"
+    },
+    {
+      "id": "1580_7",
+      "text": "جِدَار",
+      "hint": "كلمة فيها حرف جيم",
+      "madd": "",
+      "letter": "ج",
+      "audio": "word_1580_7",
+      "lead": "جِ",
+      "rest": "دَار"
+    },
+    {
+      "id": "1580_8",
+      "text": "جَيْش",
+      "hint": "كلمة فيها حرف جيم",
+      "madd": "",
+      "letter": "ج",
+      "audio": "word_1580_8",
+      "lead": "جَ",
+      "rest": "يْش"
+    },
+    {
+      "id": "1580_9",
+      "text": "جَوَاب",
+      "hint": "كلمة فيها حرف جيم",
+      "madd": "",
+      "letter": "ج",
+      "audio": "word_1580_9",
+      "lead": "جَ",
+      "rest": "وَاب"
+    },
+    {
+      "id": "1589_0",
+      "text": "صَقْر",
+      "hint": "كلمة فيها حرف صاد",
+      "madd": "",
+      "letter": "ص",
+      "audio": "word_1589_0",
+      "lead": "صَ",
+      "rest": "قْر"
+    },
+    {
+      "id": "1589_1",
+      "text": "صَابُون",
+      "hint": "كلمة فيها حرف صاد",
+      "madd": "alif",
+      "letter": "ص",
+      "audio": "word_1589_1",
+      "lead": "صَا",
+      "rest": "بُون"
+    },
+    {
+      "id": "1589_2",
+      "text": "صُورَة",
+      "hint": "كلمة فيها حرف صاد",
+      "madd": "waw",
+      "letter": "ص",
+      "audio": "word_1589_2",
+      "lead": "صُو",
+      "rest": "رَة"
+    },
+    {
+      "id": "1589_3",
+      "text": "صُنْدُوق",
+      "hint": "كلمة فيها حرف صاد",
+      "madd": "",
+      "letter": "ص",
+      "audio": "word_1589_3",
+      "lead": "صُ",
+      "rest": "نْدُوق"
+    },
+    {
+      "id": "1589_5",
+      "text": "مِصْبَاح",
+      "hint": "كلمة فيها حرف صاد",
+      "madd": "",
+      "letter": "ص",
+      "audio": "word_1589_5",
+      "lead": "مِ",
+      "rest": "صْبَاح"
+    },
+    {
+      "id": "1589_6",
+      "text": "صَيْف",
+      "hint": "كلمة فيها حرف صاد",
+      "madd": "",
+      "letter": "ص",
+      "audio": "word_1589_6",
+      "lead": "صَ",
+      "rest": "يْف"
+    },
+    {
+      "id": "1589_7",
+      "text": "صَبْر",
+      "hint": "كلمة فيها حرف صاد",
+      "madd": "",
+      "letter": "ص",
+      "audio": "word_1589_7",
+      "lead": "صَ",
+      "rest": "بْر"
+    },
+    {
+      "id": "1589_8",
+      "text": "صَدِيق",
+      "hint": "كلمة فيها حرف صاد",
+      "madd": "",
+      "letter": "ص",
+      "audio": "word_1589_8",
+      "lead": "صَ",
+      "rest": "دِيق"
+    },
+    {
+      "id": "1589_9",
+      "text": "صَخْر",
+      "hint": "كلمة فيها حرف صاد",
+      "madd": "",
+      "letter": "ص",
+      "audio": "word_1589_9",
+      "lead": "صَ",
+      "rest": "خْر"
+    },
+    {
+      "id": "1571_2",
+      "text": "أَنَانَاس",
+      "hint": "كلمة فيها حرف ألف",
+      "madd": "",
+      "letter": "أ",
+      "audio": "word_1571_2",
+      "lead": "أَ",
+      "rest": "نَانَاس"
+    },
+    {
+      "id": "1571_3",
+      "text": "أُذُن",
+      "hint": "كلمة فيها حرف ألف",
+      "madd": "",
+      "letter": "أ",
+      "audio": "word_1571_3",
+      "lead": "أُ",
+      "rest": "ذُن"
+    },
+    {
+      "id": "1571_4",
+      "text": "أَرْض",
+      "hint": "كلمة فيها حرف ألف",
+      "madd": "",
+      "letter": "أ",
+      "audio": "word_1571_4",
+      "lead": "أَ",
+      "rest": "رْض"
+    },
+    {
+      "id": "1571_5",
+      "text": "أَمَل",
+      "hint": "كلمة فيها حرف ألف",
+      "madd": "",
+      "letter": "أ",
+      "audio": "word_1571_5",
+      "lead": "أَ",
+      "rest": "مَل"
+    },
+    {
+      "id": "1571_6",
+      "text": "أَب",
+      "hint": "كلمة فيها حرف ألف",
+      "madd": "",
+      "letter": "أ",
+      "audio": "word_1571_6",
+      "lead": "أَ",
+      "rest": "ب"
+    },
+    {
+      "id": "1571_7",
+      "text": "أُمّ",
+      "hint": "كلمة فيها حرف ألف",
+      "madd": "",
+      "letter": "أ",
+      "audio": "word_1571_7",
+      "lead": "أُ",
+      "rest": "مّ"
+    },
+    {
+      "id": "1571_8",
+      "text": "أَخ",
+      "hint": "كلمة فيها حرف ألف",
+      "madd": "",
+      "letter": "أ",
+      "audio": "word_1571_8",
+      "lead": "أَ",
+      "rest": "خ"
+    },
+    {
+      "id": "1571_9",
+      "text": "أُسْرَة",
+      "hint": "كلمة فيها حرف ألف",
+      "madd": "",
+      "letter": "أ",
+      "audio": "word_1571_9",
+      "lead": "أُ",
+      "rest": "سْرَة"
+    },
+    {
+      "id": "1590_0",
+      "text": "ضِفْدَع",
+      "hint": "كلمة فيها حرف ضاد",
+      "madd": "",
+      "letter": "ض",
+      "audio": "word_1590_0",
+      "lead": "ضِ",
+      "rest": "فْدَع"
+    },
+    {
+      "id": "1590_1",
+      "text": "ضِرْس",
+      "hint": "كلمة فيها حرف ضاد",
+      "madd": "",
+      "letter": "ض",
+      "audio": "word_1590_1",
+      "lead": "ضِ",
+      "rest": "رْس"
+    },
+    {
+      "id": "1590_2",
+      "text": "ضَوْء",
+      "hint": "كلمة فيها حرف ضاد",
+      "madd": "",
+      "letter": "ض",
+      "audio": "word_1590_2",
+      "lead": "ضَ",
+      "rest": "وْء"
+    },
+    {
+      "id": "1590_4",
+      "text": "بَيْضَة",
+      "hint": "كلمة فيها حرف ضاد",
+      "madd": "",
+      "letter": "ض",
+      "audio": "word_1590_4",
+      "lead": "بَ",
+      "rest": "يْضَة"
+    },
+    {
+      "id": "1590_5",
+      "text": "مَرِيض",
+      "hint": "كلمة فيها حرف ضاد",
+      "madd": "",
+      "letter": "ض",
+      "audio": "word_1590_5",
+      "lead": "مَ",
+      "rest": "رِيض"
+    },
+    {
+      "id": "1590_6",
+      "text": "ضَحِك",
+      "hint": "كلمة فيها حرف ضاد",
+      "madd": "",
+      "letter": "ض",
+      "audio": "word_1590_6",
+      "lead": "ضَ",
+      "rest": "حِك"
+    },
+    {
+      "id": "1590_7",
+      "text": "ضَبَاب",
+      "hint": "كلمة فيها حرف ضاد",
+      "madd": "",
+      "letter": "ض",
+      "audio": "word_1590_7",
+      "lead": "ضَ",
+      "rest": "بَاب"
+    },
+    {
+      "id": "1590_8",
+      "text": "ضَرْب",
+      "hint": "كلمة فيها حرف ضاد",
+      "madd": "",
+      "letter": "ض",
+      "audio": "word_1590_8",
+      "lead": "ضَ",
+      "rest": "رْب"
+    },
+    {
+      "id": "1590_9",
+      "text": "رَاضِي",
+      "hint": "كلمة فيها حرف ضاد",
+      "madd": "alif",
+      "letter": "ض",
+      "audio": "word_1590_9",
+      "lead": "رَا",
+      "rest": "ضِي"
+    },
+    {
+      "id": "1582_1",
+      "text": "خَرُوف",
+      "hint": "كلمة فيها حرف خاء",
+      "madd": "",
+      "letter": "خ",
+      "audio": "word_1582_1",
+      "lead": "خَ",
+      "rest": "رُوف"
+    },
+    {
+      "id": "1582_2",
+      "text": "خِيَار",
+      "hint": "كلمة فيها حرف خاء",
+      "madd": "ya",
+      "letter": "خ",
+      "audio": "word_1582_2",
+      "lead": "خِي",
+      "rest": "َار"
+    },
+    {
+      "id": "1582_3",
+      "text": "خَيْمَة",
+      "hint": "كلمة فيها حرف خاء",
+      "madd": "",
+      "letter": "خ",
+      "audio": "word_1582_3",
+      "lead": "خَ",
+      "rest": "يْمَة"
+    },
+    {
+      "id": "1582_5",
+      "text": "مَطْبَخ",
+      "hint": "كلمة فيها حرف خاء",
+      "madd": "",
+      "letter": "خ",
+      "audio": "word_1582_5",
+      "lead": "مَ",
+      "rest": "طْبَخ"
+    },
+    {
+      "id": "1582_6",
+      "text": "خَوْخ",
+      "hint": "كلمة فيها حرف خاء",
+      "madd": "",
+      "letter": "خ",
+      "audio": "word_1582_6",
+      "lead": "خَ",
+      "rest": "وْخ"
+    },
+    {
+      "id": "1582_7",
+      "text": "خَلِيل",
+      "hint": "كلمة فيها حرف خاء",
+      "madd": "",
+      "letter": "خ",
+      "audio": "word_1582_7",
+      "lead": "خَ",
+      "rest": "لِيل"
+    },
+    {
+      "id": "1582_8",
+      "text": "خَيْر",
+      "hint": "كلمة فيها حرف خاء",
+      "madd": "",
+      "letter": "خ",
+      "audio": "word_1582_8",
+      "lead": "خَ",
+      "rest": "يْر"
+    },
+    {
+      "id": "1582_9",
+      "text": "خُطْبَة",
+      "hint": "كلمة فيها حرف خاء",
+      "madd": "",
+      "letter": "خ",
+      "audio": "word_1582_9",
+      "lead": "خُ",
+      "rest": "طْبَة"
+    },
+    {
+      "id": "1579_0",
+      "text": "ثَعْلَب",
+      "hint": "كلمة فيها حرف ثاء",
+      "madd": "",
+      "letter": "ث",
+      "audio": "word_1579_0",
+      "lead": "ثَ",
+      "rest": "عْلَب"
+    },
+    {
+      "id": "1579_2",
+      "text": "ثَوْر",
+      "hint": "كلمة فيها حرف ثاء",
+      "madd": "",
+      "letter": "ث",
+      "audio": "word_1579_2",
+      "lead": "ثَ",
+      "rest": "وْر"
+    },
+    {
+      "id": "1579_3",
+      "text": "ثَوْب",
+      "hint": "كلمة فيها حرف ثاء",
+      "madd": "",
+      "letter": "ث",
+      "audio": "word_1579_3",
+      "lead": "ثَ",
+      "rest": "وْب"
+    },
+    {
+      "id": "1579_4",
+      "text": "ثَلَاثَة",
+      "hint": "كلمة فيها حرف ثاء",
+      "madd": "",
+      "letter": "ث",
+      "audio": "word_1579_4",
+      "lead": "ثَ",
+      "rest": "لَاثَة"
+    },
+    {
+      "id": "1579_5",
+      "text": "مُثَلَّث",
+      "hint": "كلمة فيها حرف ثاء",
+      "madd": "",
+      "letter": "ث",
+      "audio": "word_1579_5",
+      "lead": "مُ",
+      "rest": "ثَلَّث"
+    },
+    {
+      "id": "1579_6",
+      "text": "ثَمَرَة",
+      "hint": "كلمة فيها حرف ثاء",
+      "madd": "",
+      "letter": "ث",
+      "audio": "word_1579_6",
+      "lead": "ثَ",
+      "rest": "مَرَة"
+    },
+    {
+      "id": "1579_7",
+      "text": "حَدِيث",
+      "hint": "كلمة فيها حرف ثاء",
+      "madd": "",
+      "letter": "ث",
+      "audio": "word_1579_7",
+      "lead": "حَ",
+      "rest": "دِيث"
+    },
+    {
+      "id": "1579_8",
+      "text": "ثَانِيَة",
+      "hint": "كلمة فيها حرف ثاء",
+      "madd": "alif",
+      "letter": "ث",
+      "audio": "word_1579_8",
+      "lead": "ثَا",
+      "rest": "نِيَة"
+    },
+    {
+      "id": "1579_9",
+      "text": "ثِقَة",
+      "hint": "كلمة فيها حرف ثاء",
+      "madd": "",
+      "letter": "ث",
+      "audio": "word_1579_9",
+      "lead": "ثِ",
+      "rest": "قَة"
+    },
+    {
+      "id": "1603_1",
+      "text": "كَلْب",
+      "hint": "كلمة فيها حرف كاف",
+      "madd": "",
+      "letter": "ك",
+      "audio": "word_1603_1",
+      "lead": "كَ",
+      "rest": "لْب"
+    },
+    {
+      "id": "1603_2",
+      "text": "كُرَة",
+      "hint": "كلمة فيها حرف كاف",
+      "madd": "",
+      "letter": "ك",
+      "audio": "word_1603_2",
+      "lead": "كُ",
+      "rest": "رَة"
+    },
+    {
+      "id": "1603_3",
+      "text": "كَأْس",
+      "hint": "كلمة فيها حرف كاف",
+      "madd": "",
+      "letter": "ك",
+      "audio": "word_1603_3",
+      "lead": "كَ",
+      "rest": "أْس"
+    },
+    {
+      "id": "1603_5",
+      "text": "مَكْتَبَة",
+      "hint": "كلمة فيها حرف كاف",
+      "madd": "",
+      "letter": "ك",
+      "audio": "word_1603_5",
+      "lead": "مَ",
+      "rest": "كْتَبَة"
+    },
+    {
+      "id": "1603_6",
+      "text": "كَرِيم",
+      "hint": "كلمة فيها حرف كاف",
+      "madd": "",
+      "letter": "ك",
+      "audio": "word_1603_6",
+      "lead": "كَ",
+      "rest": "رِيم"
+    },
+    {
+      "id": "1603_7",
+      "text": "كَتِف",
+      "hint": "كلمة فيها حرف كاف",
+      "madd": "",
+      "letter": "ك",
+      "audio": "word_1603_7",
+      "lead": "كَ",
+      "rest": "تِف"
+    },
+    {
+      "id": "1603_8",
+      "text": "كَبِير",
+      "hint": "كلمة فيها حرف كاف",
+      "madd": "",
+      "letter": "ك",
+      "audio": "word_1603_8",
+      "lead": "كَ",
+      "rest": "بِير"
+    },
+    {
+      "id": "1603_9",
+      "text": "كَوْكَب",
+      "hint": "كلمة فيها حرف كاف",
+      "madd": "",
+      "letter": "ك",
+      "audio": "word_1603_9",
+      "lead": "كَ",
+      "rest": "وْكَب"
+    },
+    {
+      "id": "1594_0",
+      "text": "غَزَال",
+      "hint": "كلمة فيها حرف غين",
+      "madd": "",
+      "letter": "غ",
+      "audio": "word_1594_0",
+      "lead": "غَ",
+      "rest": "زَال"
+    },
+    {
+      "id": "1594_1",
+      "text": "غُرَاب",
+      "hint": "كلمة فيها حرف غين",
+      "madd": "",
+      "letter": "غ",
+      "audio": "word_1594_1",
+      "lead": "غُ",
+      "rest": "رَاب"
+    },
+    {
+      "id": "1594_2",
+      "text": "غَيْمَة",
+      "hint": "كلمة فيها حرف غين",
+      "madd": "",
+      "letter": "غ",
+      "audio": "word_1594_2",
+      "lead": "غَ",
+      "rest": "يْمَة"
+    },
+    {
+      "id": "1594_3",
+      "text": "غَوَّاص",
+      "hint": "كلمة فيها حرف غين",
+      "madd": "",
+      "letter": "غ",
+      "audio": "word_1594_3",
+      "lead": "غَ",
+      "rest": "وَّاص"
+    },
+    {
+      "id": "1594_4",
+      "text": "صَغِير",
+      "hint": "كلمة فيها حرف غين",
+      "madd": "",
+      "letter": "غ",
+      "audio": "word_1594_4",
+      "lead": "صَ",
+      "rest": "غِير"
+    },
+    {
+      "id": "1594_5",
+      "text": "بَغْل",
+      "hint": "كلمة فيها حرف غين",
+      "madd": "",
+      "letter": "غ",
+      "audio": "word_1594_5",
+      "lead": "بَ",
+      "rest": "غْل"
+    },
+    {
+      "id": "1594_6",
+      "text": "غَنَم",
+      "hint": "كلمة فيها حرف غين",
+      "madd": "",
+      "letter": "غ",
+      "audio": "word_1594_6",
+      "lead": "غَ",
+      "rest": "نَم"
+    },
+    {
+      "id": "1594_7",
+      "text": "غَرَفَة",
+      "hint": "كلمة فيها حرف غين",
+      "madd": "",
+      "letter": "غ",
+      "audio": "word_1594_7",
+      "lead": "غَ",
+      "rest": "رَفَة"
+    },
+    {
+      "id": "1594_8",
+      "text": "غَالِي",
+      "hint": "كلمة فيها حرف غين",
+      "madd": "alif",
+      "letter": "غ",
+      "audio": "word_1594_8",
+      "lead": "غَا",
+      "rest": "لِي"
+    },
+    {
+      "id": "1594_9",
+      "text": "غُصْن",
+      "hint": "كلمة فيها حرف غين",
+      "madd": "",
+      "letter": "غ",
+      "audio": "word_1594_9",
+      "lead": "غُ",
+      "rest": "صْن"
+    },
+    {
+      "id": "1607_1",
+      "text": "هِلَال",
+      "hint": "كلمة فيها حرف هاء",
+      "madd": "",
+      "letter": "ه",
+      "audio": "word_1607_1",
+      "lead": "هِ",
+      "rest": "لَال"
+    },
+    {
+      "id": "1607_2",
+      "text": "هَوَاء",
+      "hint": "كلمة فيها حرف هاء",
+      "madd": "",
+      "letter": "ه",
+      "audio": "word_1607_2",
+      "lead": "هَ",
+      "rest": "وَاء"
+    },
+    {
+      "id": "1607_3",
+      "text": "هَدِيَّة",
+      "hint": "كلمة فيها حرف هاء",
+      "madd": "",
+      "letter": "ه",
+      "audio": "word_1607_3",
+      "lead": "هَ",
+      "rest": "دِيَّة"
+    },
+    {
+      "id": "1607_4",
+      "text": "نَهْر",
+      "hint": "كلمة فيها حرف هاء",
+      "madd": "",
+      "letter": "ه",
+      "audio": "word_1607_4",
+      "lead": "نَ",
+      "rest": "هْر"
+    },
+    {
+      "id": "1607_6",
+      "text": "هَاتِف",
+      "hint": "كلمة فيها حرف هاء",
+      "madd": "alif",
+      "letter": "ه",
+      "audio": "word_1607_6",
+      "lead": "هَا",
+      "rest": "تِف"
+    },
+    {
+      "id": "1607_7",
+      "text": "هَرَم",
+      "hint": "كلمة فيها حرف هاء",
+      "madd": "",
+      "letter": "ه",
+      "audio": "word_1607_7",
+      "lead": "هَ",
+      "rest": "رَم"
+    },
+    {
+      "id": "1607_8",
+      "text": "هَوِيَّة",
+      "hint": "كلمة فيها حرف هاء",
+      "madd": "",
+      "letter": "ه",
+      "audio": "word_1607_8",
+      "lead": "هَ",
+      "rest": "وِيَّة"
+    },
+    {
+      "id": "1607_9",
+      "text": "هُبُوط",
+      "hint": "كلمة فيها حرف هاء",
+      "madd": "",
+      "letter": "ه",
+      "audio": "word_1607_9",
+      "lead": "هُ",
+      "rest": "بُوط"
+    },
+    {
+      "id": "1584_0",
+      "text": "ذِئْب",
+      "hint": "كلمة فيها حرف ذال",
+      "madd": "",
+      "letter": "ذ",
+      "audio": "word_1584_0",
+      "lead": "ذِ",
+      "rest": "ئْب"
+    },
+    {
+      "id": "1584_1",
+      "text": "ذَيْل",
+      "hint": "كلمة فيها حرف ذال",
+      "madd": "",
+      "letter": "ذ",
+      "audio": "word_1584_1",
+      "lead": "ذَ",
+      "rest": "يْل"
+    },
+    {
+      "id": "1584_2",
+      "text": "ذُرَة",
+      "hint": "كلمة فيها حرف ذال",
+      "madd": "",
+      "letter": "ذ",
+      "audio": "word_1584_2",
+      "lead": "ذُ",
+      "rest": "رَة"
+    },
+    {
+      "id": "1584_3",
+      "text": "ذَهَب",
+      "hint": "كلمة فيها حرف ذال",
+      "madd": "",
+      "letter": "ذ",
+      "audio": "word_1584_3",
+      "lead": "ذَ",
+      "rest": "هَب"
+    },
+    {
+      "id": "1584_4",
+      "text": "تِلْمِيذ",
+      "hint": "كلمة فيها حرف ذال",
+      "madd": "",
+      "letter": "ذ",
+      "audio": "word_1584_4",
+      "lead": "تِ",
+      "rest": "لْمِيذ"
+    },
+    {
+      "id": "1584_5",
+      "text": "حِذَاء",
+      "hint": "كلمة فيها حرف ذال",
+      "madd": "",
+      "letter": "ذ",
+      "audio": "word_1584_5",
+      "lead": "حِ",
+      "rest": "ذَاء"
+    },
+    {
+      "id": "1584_6",
+      "text": "ذِكْر",
+      "hint": "كلمة فيها حرف ذال",
+      "madd": "",
+      "letter": "ذ",
+      "audio": "word_1584_6",
+      "lead": "ذِ",
+      "rest": "كْر"
+    },
+    {
+      "id": "1584_7",
+      "text": "ذِكْرَى",
+      "hint": "كلمة فيها حرف ذال",
+      "madd": "",
+      "letter": "ذ",
+      "audio": "word_1584_7",
+      "lead": "ذِ",
+      "rest": "كْرَى"
+    },
+    {
+      "id": "1584_8",
+      "text": "ذَرَّة",
+      "hint": "كلمة فيها حرف ذال",
+      "madd": "",
+      "letter": "ذ",
+      "audio": "word_1584_8",
+      "lead": "ذَ",
+      "rest": "رَّة"
+    },
+    {
+      "id": "1584_9",
+      "text": "ذَلِك",
+      "hint": "كلمة فيها حرف ذال",
+      "madd": "",
+      "letter": "ذ",
+      "audio": "word_1584_9",
+      "lead": "ذَ",
+      "rest": "لِك"
+    },
+    {
+      "id": "1592_0",
+      "text": "ظَبْي",
+      "hint": "كلمة فيها حرف ظاء",
+      "madd": "",
+      "letter": "ظ",
+      "audio": "word_1592_0",
+      "lead": "ظَ",
+      "rest": "بْي"
+    },
+    {
+      "id": "1592_1",
+      "text": "ظَرْف",
+      "hint": "كلمة فيها حرف ظاء",
+      "madd": "",
+      "letter": "ظ",
+      "audio": "word_1592_1",
+      "lead": "ظَ",
+      "rest": "رْف"
+    },
+    {
+      "id": "1592_2",
+      "text": "ظِلّ",
+      "hint": "كلمة فيها حرف ظاء",
+      "madd": "",
+      "letter": "ظ",
+      "audio": "word_1592_2",
+      "lead": "ظِ",
+      "rest": "لّ"
+    },
+    {
+      "id": "1592_3",
+      "text": "نَظَّارَة",
+      "hint": "كلمة فيها حرف ظاء",
+      "madd": "",
+      "letter": "ظ",
+      "audio": "word_1592_3",
+      "lead": "نَ",
+      "rest": "ظَّارَة"
+    },
+    {
+      "id": "1592_4",
+      "text": "مِحْفَظَة",
+      "hint": "كلمة فيها حرف ظاء",
+      "madd": "",
+      "letter": "ظ",
+      "audio": "word_1592_4",
+      "lead": "مِ",
+      "rest": "حْفَظَة"
+    },
+    {
+      "id": "1592_5",
+      "text": "مِظَلَّة",
+      "hint": "كلمة فيها حرف ظاء",
+      "madd": "",
+      "letter": "ظ",
+      "audio": "word_1592_5",
+      "lead": "مِ",
+      "rest": "ظَلَّة"
+    },
+    {
+      "id": "1592_6",
+      "text": "ظَاهِر",
+      "hint": "كلمة فيها حرف ظاء",
+      "madd": "alif",
+      "letter": "ظ",
+      "audio": "word_1592_6",
+      "lead": "ظَا",
+      "rest": "هِر"
+    },
+    {
+      "id": "1592_7",
+      "text": "ظَفَر",
+      "hint": "كلمة فيها حرف ظاء",
+      "madd": "",
+      "letter": "ظ",
+      "audio": "word_1592_7",
+      "lead": "ظَ",
+      "rest": "فَر"
+    },
+    {
+      "id": "1592_8",
+      "text": "مَنْظَر",
+      "hint": "كلمة فيها حرف ظاء",
+      "madd": "",
+      "letter": "ظ",
+      "audio": "word_1592_8",
+      "lead": "مَ",
+      "rest": "نْظَر"
+    },
+    {
+      "id": "1592_9",
+      "text": "ظَلَام",
+      "hint": "كلمة فيها حرف ظاء",
+      "madd": "",
+      "letter": "ظ",
+      "audio": "word_1592_9",
+      "lead": "ظَ",
+      "rest": "لَام"
     }
   ],
   "levels": [
     {
       "id": 1,
-      "title": "الوحدة الأولى: أسرتي",
-      "subtitle": "حروف الوحدة: ب م د ف",
-      "madd": "mixed",
-      "mode": "madd",
+      "unit": 1,
+      "unit_title": "الوحدة الأولى: أسرتي",
+      "letter": "ب",
+      "letter_name": "باء",
+      "stage": "letter",
+      "title": "حَرْف باء",
+      "subtitle": "أَتَعَرَّفُ عَلَى شَكْلِ حَرْفِ باء وَأُمَيِّزُهُ بَيْنَ الْحُرُوف",
+      "madd": "letters",
+      "mode": "hunt",
       "letters": [
-        "ب",
-        "م",
-        "د",
-        "ف"
+        "ب"
       ],
       "environment": "city",
       "music": "city",
-      "questions": 12,
-      "base_speed": 9.0,
-      "speed_step": 0.35,
+      "questions": 6,
+      "base_speed": 8.61,
+      "speed_step": 0.254,
       "difficulty": 1,
-      "crawl": 0.42,
+      "crawl": 0.422,
       "hide_cards": true
     },
     {
       "id": 2,
-      "title": "الوحدة الأولى: أسرتي — كلمات",
-      "subtitle": "كلمات من دروس الوحدة",
-      "madd": "words",
-      "mode": "words",
+      "unit": 1,
+      "unit_title": "الوحدة الأولى: أسرتي",
+      "letter": "ب",
+      "letter_name": "باء",
+      "stage": "short",
+      "title": "مَدُّ باء: بَ بُ بِ",
+      "subtitle": "أَنْطِقُ باء مَعَ الْحَرَكَاتِ الْقَصِيرَة: فَتْحَة وَضَمَّة وَكَسْرَة",
+      "madd": "short",
+      "mode": "madd",
       "letters": [
-        "ب",
-        "م",
-        "د",
-        "ف"
+        "ب"
       ],
       "environment": "city",
       "music": "city",
-      "questions": 12,
-      "base_speed": 10.0,
-      "speed_step": 0.4,
-      "difficulty": 2,
-      "crawl": 0.44
+      "questions": 6,
+      "base_speed": 8.72,
+      "speed_step": 0.258,
+      "difficulty": 1,
+      "crawl": 0.423,
+      "hide_cards": true
     },
     {
       "id": 3,
-      "title": "الوحدة الثانية: مدرستي",
-      "subtitle": "حروف الوحدة: ر س ن ت",
-      "madd": "mixed",
+      "unit": 1,
+      "unit_title": "الوحدة الأولى: أسرتي",
+      "letter": "ب",
+      "letter_name": "باء",
+      "stage": "long",
+      "title": "مُدُودُ باء: بَا بُو بِي",
+      "subtitle": "أَقْرَأُ الْمَدَّ الطَّوِيلَ لِحَرْفِ باء وَأُمَيِّزُ بَيْنَ الْمَدُود",
+      "madd": "long",
       "mode": "madd",
       "letters": [
-        "ر",
-        "س",
-        "ن",
-        "ت"
+        "ب"
       ],
-      "environment": "forest",
-      "music": "forest",
-      "questions": 12,
-      "base_speed": 10.6,
-      "speed_step": 0.39999999999999997,
+      "environment": "city",
+      "music": "city",
+      "questions": 8,
+      "base_speed": 8.83,
+      "speed_step": 0.262,
       "difficulty": 1,
-      "crawl": 0.44999999999999996,
-      "hide_cards": false
+      "crawl": 0.425,
+      "hide_cards": true
     },
     {
       "id": 4,
-      "title": "الوحدة الثانية: مدرستي — كلمات",
-      "subtitle": "كلمات من دروس الوحدة",
+      "unit": 1,
+      "unit_title": "الوحدة الأولى: أسرتي",
+      "letter": "ب",
+      "letter_name": "باء",
+      "stage": "words",
+      "title": "كَلِمَاتُ باء",
+      "subtitle": "أَقْرَأُ كَلِمَاتٍ فِيهَا حَرْفُ باء",
       "madd": "words",
       "mode": "words",
       "letters": [
-        "ر",
-        "س",
-        "ن",
-        "ت"
+        "ب"
       ],
-      "environment": "forest",
-      "music": "forest",
-      "questions": 12,
-      "base_speed": 11.6,
-      "speed_step": 0.45,
-      "difficulty": 2,
-      "crawl": 0.47
+      "environment": "city",
+      "music": "city",
+      "questions": 8,
+      "base_speed": 8.94,
+      "speed_step": 0.266,
+      "difficulty": 1,
+      "crawl": 0.426,
+      "hide_cards": false
     },
     {
       "id": 5,
-      "title": "الوحدة الثالثة: وطني",
-      "subtitle": "حروف الوحدة: و ي ق ل ط ع",
-      "madd": "mixed",
-      "mode": "madd",
+      "unit": 1,
+      "unit_title": "الوحدة الأولى: أسرتي",
+      "letter": "م",
+      "letter_name": "ميم",
+      "stage": "letter",
+      "title": "حَرْف ميم",
+      "subtitle": "أَتَعَرَّفُ عَلَى شَكْلِ حَرْفِ ميم وَأُمَيِّزُهُ بَيْنَ الْحُرُوف",
+      "madd": "letters",
+      "mode": "hunt",
       "letters": [
-        "و",
-        "ي",
-        "ق",
-        "ل",
-        "ط",
-        "ع"
+        "م"
       ],
-      "environment": "desert",
-      "music": "desert",
-      "questions": 12,
-      "base_speed": 12.2,
-      "speed_step": 0.44999999999999996,
-      "difficulty": 2,
-      "crawl": 0.48,
+      "environment": "city",
+      "music": "city",
+      "questions": 6,
+      "base_speed": 9.05,
+      "speed_step": 0.27,
+      "difficulty": 1,
+      "crawl": 0.428,
       "hide_cards": false
     },
     {
       "id": 6,
-      "title": "الوحدة الثالثة: وطني — كلمات",
-      "subtitle": "كلمات من دروس الوحدة",
-      "madd": "words",
-      "mode": "words",
+      "unit": 1,
+      "unit_title": "الوحدة الأولى: أسرتي",
+      "letter": "م",
+      "letter_name": "ميم",
+      "stage": "short",
+      "title": "مَدُّ ميم: مَ مُ مِ",
+      "subtitle": "أَنْطِقُ ميم مَعَ الْحَرَكَاتِ الْقَصِيرَة: فَتْحَة وَضَمَّة وَكَسْرَة",
+      "madd": "short",
+      "mode": "madd",
       "letters": [
-        "و",
-        "ي",
-        "ق",
-        "ل",
-        "ط",
-        "ع"
+        "م"
       ],
-      "environment": "desert",
-      "music": "desert",
-      "questions": 12,
-      "base_speed": 13.2,
-      "speed_step": 0.5,
-      "difficulty": 3,
-      "crawl": 0.5
+      "environment": "city",
+      "music": "city",
+      "questions": 6,
+      "base_speed": 9.16,
+      "speed_step": 0.274,
+      "difficulty": 1,
+      "crawl": 0.43,
+      "hide_cards": false
     },
     {
       "id": 7,
-      "title": "الوحدة الرابعة: صحتي وبيئتي",
-      "subtitle": "حروف الوحدة: ح ش ز ج ص",
-      "madd": "mixed",
+      "unit": 1,
+      "unit_title": "الوحدة الأولى: أسرتي",
+      "letter": "م",
+      "letter_name": "ميم",
+      "stage": "long",
+      "title": "مُدُودُ ميم: مَا مُو مِي",
+      "subtitle": "أَقْرَأُ الْمَدَّ الطَّوِيلَ لِحَرْفِ ميم وَأُمَيِّزُ بَيْنَ الْمَدُود",
+      "madd": "long",
       "mode": "madd",
       "letters": [
-        "ح",
-        "ش",
-        "ز",
-        "ج",
-        "ص"
+        "م"
       ],
-      "environment": "island",
-      "music": "island",
-      "questions": 12,
-      "base_speed": 13.8,
-      "speed_step": 0.5,
-      "difficulty": 2,
-      "crawl": 0.51,
+      "environment": "city",
+      "music": "city",
+      "questions": 8,
+      "base_speed": 9.27,
+      "speed_step": 0.278,
+      "difficulty": 1,
+      "crawl": 0.431,
       "hide_cards": false
     },
     {
       "id": 8,
-      "title": "الوحدة الرابعة: صحتي وبيئتي — كلمات",
-      "subtitle": "كلمات من دروس الوحدة",
+      "unit": 1,
+      "unit_title": "الوحدة الأولى: أسرتي",
+      "letter": "م",
+      "letter_name": "ميم",
+      "stage": "words",
+      "title": "كَلِمَاتُ ميم",
+      "subtitle": "أَقْرَأُ كَلِمَاتٍ فِيهَا حَرْفُ ميم",
       "madd": "words",
       "mode": "words",
       "letters": [
-        "ح",
-        "ش",
-        "ز",
-        "ج",
-        "ص"
+        "م"
       ],
-      "environment": "island",
-      "music": "island",
-      "questions": 12,
-      "base_speed": 14.8,
-      "speed_step": 0.55,
-      "difficulty": 3,
-      "crawl": 0.53
+      "environment": "city",
+      "music": "city",
+      "questions": 8,
+      "base_speed": 9.38,
+      "speed_step": 0.282,
+      "difficulty": 1,
+      "crawl": 0.433,
+      "hide_cards": false
     },
     {
       "id": 9,
-      "title": "الوحدة الخامسة: هواياتي وألعابي",
-      "subtitle": "حروف الوحدة: ا ض خ ث ك",
-      "madd": "mixed",
-      "mode": "madd",
+      "unit": 1,
+      "unit_title": "الوحدة الأولى: أسرتي",
+      "letter": "د",
+      "letter_name": "دال",
+      "stage": "letter",
+      "title": "حَرْف دال",
+      "subtitle": "أَتَعَرَّفُ عَلَى شَكْلِ حَرْفِ دال وَأُمَيِّزُهُ بَيْنَ الْحُرُوف",
+      "madd": "letters",
+      "mode": "hunt",
       "letters": [
-        "ا",
-        "ض",
-        "خ",
-        "ث",
-        "ك"
+        "د"
       ],
-      "environment": "mountains",
-      "music": "snow",
-      "questions": 12,
-      "base_speed": 15.4,
-      "speed_step": 0.55,
-      "difficulty": 3,
-      "crawl": 0.54,
+      "environment": "city",
+      "music": "city",
+      "questions": 6,
+      "base_speed": 9.49,
+      "speed_step": 0.286,
+      "difficulty": 1,
+      "crawl": 0.434,
       "hide_cards": false
     },
     {
       "id": 10,
-      "title": "الوحدة الخامسة: هواياتي وألعابي — كلمات",
-      "subtitle": "كلمات من دروس الوحدة",
-      "madd": "words",
-      "mode": "words",
+      "unit": 1,
+      "unit_title": "الوحدة الأولى: أسرتي",
+      "letter": "د",
+      "letter_name": "دال",
+      "stage": "short",
+      "title": "مَدُّ دال: دَ دُ دِ",
+      "subtitle": "أَنْطِقُ دال مَعَ الْحَرَكَاتِ الْقَصِيرَة: فَتْحَة وَضَمَّة وَكَسْرَة",
+      "madd": "short",
+      "mode": "madd",
       "letters": [
-        "ا",
-        "ض",
-        "خ",
-        "ث",
-        "ك"
+        "د"
       ],
-      "environment": "mountains",
-      "music": "snow",
-      "questions": 12,
-      "base_speed": 16.4,
-      "speed_step": 0.6000000000000001,
-      "difficulty": 4,
-      "crawl": 0.56
+      "environment": "city",
+      "music": "city",
+      "questions": 6,
+      "base_speed": 9.6,
+      "speed_step": 0.29,
+      "difficulty": 1,
+      "crawl": 0.436,
+      "hide_cards": false
     },
     {
       "id": 11,
-      "title": "الوحدة السادسة: العالم من حولي",
-      "subtitle": "حروف الوحدة: غ ه ذ ظ",
-      "madd": "mixed",
+      "unit": 1,
+      "unit_title": "الوحدة الأولى: أسرتي",
+      "letter": "د",
+      "letter_name": "دال",
+      "stage": "long",
+      "title": "مُدُودُ دال: دَا دُو دِي",
+      "subtitle": "أَقْرَأُ الْمَدَّ الطَّوِيلَ لِحَرْفِ دال وَأُمَيِّزُ بَيْنَ الْمَدُود",
+      "madd": "long",
       "mode": "madd",
       "letters": [
-        "غ",
-        "ه",
-        "ذ",
-        "ظ"
+        "د"
       ],
-      "environment": "city_night",
+      "environment": "city",
       "music": "city",
-      "questions": 12,
-      "base_speed": 17.0,
-      "speed_step": 0.6,
-      "difficulty": 3,
-      "crawl": 0.57,
+      "questions": 8,
+      "base_speed": 9.71,
+      "speed_step": 0.294,
+      "difficulty": 1,
+      "crawl": 0.438,
       "hide_cards": false
     },
     {
       "id": 12,
-      "title": "الوحدة السادسة: العالم من حولي — كلمات",
-      "subtitle": "كلمات من دروس الوحدة",
+      "unit": 1,
+      "unit_title": "الوحدة الأولى: أسرتي",
+      "letter": "د",
+      "letter_name": "دال",
+      "stage": "words",
+      "title": "كَلِمَاتُ دال",
+      "subtitle": "أَقْرَأُ كَلِمَاتٍ فِيهَا حَرْفُ دال",
       "madd": "words",
       "mode": "words",
       "letters": [
-        "غ",
-        "ه",
-        "ذ",
+        "د"
+      ],
+      "environment": "city",
+      "music": "city",
+      "questions": 8,
+      "base_speed": 9.82,
+      "speed_step": 0.298,
+      "difficulty": 1,
+      "crawl": 0.439,
+      "hide_cards": false
+    },
+    {
+      "id": 13,
+      "unit": 1,
+      "unit_title": "الوحدة الأولى: أسرتي",
+      "letter": "ف",
+      "letter_name": "فاء",
+      "stage": "letter",
+      "title": "حَرْف فاء",
+      "subtitle": "أَتَعَرَّفُ عَلَى شَكْلِ حَرْفِ فاء وَأُمَيِّزُهُ بَيْنَ الْحُرُوف",
+      "madd": "letters",
+      "mode": "hunt",
+      "letters": [
+        "ف"
+      ],
+      "environment": "city",
+      "music": "city",
+      "questions": 6,
+      "base_speed": 9.93,
+      "speed_step": 0.302,
+      "difficulty": 1,
+      "crawl": 0.441,
+      "hide_cards": false
+    },
+    {
+      "id": 14,
+      "unit": 1,
+      "unit_title": "الوحدة الأولى: أسرتي",
+      "letter": "ف",
+      "letter_name": "فاء",
+      "stage": "short",
+      "title": "مَدُّ فاء: فَ فُ فِ",
+      "subtitle": "أَنْطِقُ فاء مَعَ الْحَرَكَاتِ الْقَصِيرَة: فَتْحَة وَضَمَّة وَكَسْرَة",
+      "madd": "short",
+      "mode": "madd",
+      "letters": [
+        "ف"
+      ],
+      "environment": "city",
+      "music": "city",
+      "questions": 6,
+      "base_speed": 10.04,
+      "speed_step": 0.306,
+      "difficulty": 1,
+      "crawl": 0.442,
+      "hide_cards": false
+    },
+    {
+      "id": 15,
+      "unit": 1,
+      "unit_title": "الوحدة الأولى: أسرتي",
+      "letter": "ف",
+      "letter_name": "فاء",
+      "stage": "long",
+      "title": "مُدُودُ فاء: فَا فُو فِي",
+      "subtitle": "أَقْرَأُ الْمَدَّ الطَّوِيلَ لِحَرْفِ فاء وَأُمَيِّزُ بَيْنَ الْمَدُود",
+      "madd": "long",
+      "mode": "madd",
+      "letters": [
+        "ف"
+      ],
+      "environment": "city",
+      "music": "city",
+      "questions": 8,
+      "base_speed": 10.15,
+      "speed_step": 0.31,
+      "difficulty": 1,
+      "crawl": 0.444,
+      "hide_cards": false
+    },
+    {
+      "id": 16,
+      "unit": 1,
+      "unit_title": "الوحدة الأولى: أسرتي",
+      "letter": "ف",
+      "letter_name": "فاء",
+      "stage": "words",
+      "title": "كَلِمَاتُ فاء",
+      "subtitle": "أَقْرَأُ كَلِمَاتٍ فِيهَا حَرْفُ فاء",
+      "madd": "words",
+      "mode": "words",
+      "letters": [
+        "ف"
+      ],
+      "environment": "city",
+      "music": "city",
+      "questions": 8,
+      "base_speed": 10.26,
+      "speed_step": 0.314,
+      "difficulty": 1,
+      "crawl": 0.446,
+      "hide_cards": false
+    },
+    {
+      "id": 17,
+      "unit": 2,
+      "unit_title": "الوحدة الثانية: مدرستي",
+      "letter": "ر",
+      "letter_name": "راء",
+      "stage": "letter",
+      "title": "حَرْف راء",
+      "subtitle": "أَتَعَرَّفُ عَلَى شَكْلِ حَرْفِ راء وَأُمَيِّزُهُ بَيْنَ الْحُرُوف",
+      "madd": "letters",
+      "mode": "hunt",
+      "letters": [
+        "ر"
+      ],
+      "environment": "olivermath",
+      "music": "forest",
+      "questions": 6,
+      "base_speed": 10.37,
+      "speed_step": 0.318,
+      "difficulty": 1,
+      "crawl": 0.447,
+      "hide_cards": false
+    },
+    {
+      "id": 18,
+      "unit": 2,
+      "unit_title": "الوحدة الثانية: مدرستي",
+      "letter": "ر",
+      "letter_name": "راء",
+      "stage": "short",
+      "title": "مَدُّ راء: رَ رُ رِ",
+      "subtitle": "أَنْطِقُ راء مَعَ الْحَرَكَاتِ الْقَصِيرَة: فَتْحَة وَضَمَّة وَكَسْرَة",
+      "madd": "short",
+      "mode": "madd",
+      "letters": [
+        "ر"
+      ],
+      "environment": "olivermath",
+      "music": "forest",
+      "questions": 6,
+      "base_speed": 10.48,
+      "speed_step": 0.322,
+      "difficulty": 1,
+      "crawl": 0.449,
+      "hide_cards": false
+    },
+    {
+      "id": 19,
+      "unit": 2,
+      "unit_title": "الوحدة الثانية: مدرستي",
+      "letter": "ر",
+      "letter_name": "راء",
+      "stage": "long",
+      "title": "مُدُودُ راء: رَا رُو رِي",
+      "subtitle": "أَقْرَأُ الْمَدَّ الطَّوِيلَ لِحَرْفِ راء وَأُمَيِّزُ بَيْنَ الْمَدُود",
+      "madd": "long",
+      "mode": "madd",
+      "letters": [
+        "ر"
+      ],
+      "environment": "olivermath",
+      "music": "forest",
+      "questions": 8,
+      "base_speed": 10.59,
+      "speed_step": 0.326,
+      "difficulty": 1,
+      "crawl": 0.45,
+      "hide_cards": false
+    },
+    {
+      "id": 20,
+      "unit": 2,
+      "unit_title": "الوحدة الثانية: مدرستي",
+      "letter": "ر",
+      "letter_name": "راء",
+      "stage": "words",
+      "title": "كَلِمَاتُ راء",
+      "subtitle": "أَقْرَأُ كَلِمَاتٍ فِيهَا حَرْفُ راء",
+      "madd": "words",
+      "mode": "words",
+      "letters": [
+        "ر"
+      ],
+      "environment": "olivermath",
+      "music": "forest",
+      "questions": 8,
+      "base_speed": 10.7,
+      "speed_step": 0.33,
+      "difficulty": 1,
+      "crawl": 0.452,
+      "hide_cards": false
+    },
+    {
+      "id": 21,
+      "unit": 2,
+      "unit_title": "الوحدة الثانية: مدرستي",
+      "letter": "س",
+      "letter_name": "سين",
+      "stage": "letter",
+      "title": "حَرْف سين",
+      "subtitle": "أَتَعَرَّفُ عَلَى شَكْلِ حَرْفِ سين وَأُمَيِّزُهُ بَيْنَ الْحُرُوف",
+      "madd": "letters",
+      "mode": "hunt",
+      "letters": [
+        "س"
+      ],
+      "environment": "olivermath",
+      "music": "forest",
+      "questions": 6,
+      "base_speed": 10.81,
+      "speed_step": 0.334,
+      "difficulty": 1,
+      "crawl": 0.454,
+      "hide_cards": false
+    },
+    {
+      "id": 22,
+      "unit": 2,
+      "unit_title": "الوحدة الثانية: مدرستي",
+      "letter": "س",
+      "letter_name": "سين",
+      "stage": "short",
+      "title": "مَدُّ سين: سَ سُ سِ",
+      "subtitle": "أَنْطِقُ سين مَعَ الْحَرَكَاتِ الْقَصِيرَة: فَتْحَة وَضَمَّة وَكَسْرَة",
+      "madd": "short",
+      "mode": "madd",
+      "letters": [
+        "س"
+      ],
+      "environment": "olivermath",
+      "music": "forest",
+      "questions": 6,
+      "base_speed": 10.92,
+      "speed_step": 0.338,
+      "difficulty": 1,
+      "crawl": 0.455,
+      "hide_cards": false
+    },
+    {
+      "id": 23,
+      "unit": 2,
+      "unit_title": "الوحدة الثانية: مدرستي",
+      "letter": "س",
+      "letter_name": "سين",
+      "stage": "long",
+      "title": "مُدُودُ سين: سَا سُو سِي",
+      "subtitle": "أَقْرَأُ الْمَدَّ الطَّوِيلَ لِحَرْفِ سين وَأُمَيِّزُ بَيْنَ الْمَدُود",
+      "madd": "long",
+      "mode": "madd",
+      "letters": [
+        "س"
+      ],
+      "environment": "olivermath",
+      "music": "forest",
+      "questions": 8,
+      "base_speed": 11.03,
+      "speed_step": 0.342,
+      "difficulty": 1,
+      "crawl": 0.457,
+      "hide_cards": false
+    },
+    {
+      "id": 24,
+      "unit": 2,
+      "unit_title": "الوحدة الثانية: مدرستي",
+      "letter": "س",
+      "letter_name": "سين",
+      "stage": "words",
+      "title": "كَلِمَاتُ سين",
+      "subtitle": "أَقْرَأُ كَلِمَاتٍ فِيهَا حَرْفُ سين",
+      "madd": "words",
+      "mode": "words",
+      "letters": [
+        "س"
+      ],
+      "environment": "olivermath",
+      "music": "forest",
+      "questions": 8,
+      "base_speed": 11.14,
+      "speed_step": 0.346,
+      "difficulty": 2,
+      "crawl": 0.458,
+      "hide_cards": false
+    },
+    {
+      "id": 25,
+      "unit": 2,
+      "unit_title": "الوحدة الثانية: مدرستي",
+      "letter": "ن",
+      "letter_name": "نون",
+      "stage": "letter",
+      "title": "حَرْف نون",
+      "subtitle": "أَتَعَرَّفُ عَلَى شَكْلِ حَرْفِ نون وَأُمَيِّزُهُ بَيْنَ الْحُرُوف",
+      "madd": "letters",
+      "mode": "hunt",
+      "letters": [
+        "ن"
+      ],
+      "environment": "olivermath",
+      "music": "forest",
+      "questions": 6,
+      "base_speed": 11.25,
+      "speed_step": 0.35,
+      "difficulty": 2,
+      "crawl": 0.46,
+      "hide_cards": false
+    },
+    {
+      "id": 26,
+      "unit": 2,
+      "unit_title": "الوحدة الثانية: مدرستي",
+      "letter": "ن",
+      "letter_name": "نون",
+      "stage": "short",
+      "title": "مَدُّ نون: نَ نُ نِ",
+      "subtitle": "أَنْطِقُ نون مَعَ الْحَرَكَاتِ الْقَصِيرَة: فَتْحَة وَضَمَّة وَكَسْرَة",
+      "madd": "short",
+      "mode": "madd",
+      "letters": [
+        "ن"
+      ],
+      "environment": "olivermath",
+      "music": "forest",
+      "questions": 6,
+      "base_speed": 11.36,
+      "speed_step": 0.354,
+      "difficulty": 2,
+      "crawl": 0.462,
+      "hide_cards": false
+    },
+    {
+      "id": 27,
+      "unit": 2,
+      "unit_title": "الوحدة الثانية: مدرستي",
+      "letter": "ن",
+      "letter_name": "نون",
+      "stage": "long",
+      "title": "مُدُودُ نون: نَا نُو نِي",
+      "subtitle": "أَقْرَأُ الْمَدَّ الطَّوِيلَ لِحَرْفِ نون وَأُمَيِّزُ بَيْنَ الْمَدُود",
+      "madd": "long",
+      "mode": "madd",
+      "letters": [
+        "ن"
+      ],
+      "environment": "olivermath",
+      "music": "forest",
+      "questions": 8,
+      "base_speed": 11.47,
+      "speed_step": 0.358,
+      "difficulty": 2,
+      "crawl": 0.463,
+      "hide_cards": false
+    },
+    {
+      "id": 28,
+      "unit": 2,
+      "unit_title": "الوحدة الثانية: مدرستي",
+      "letter": "ن",
+      "letter_name": "نون",
+      "stage": "words",
+      "title": "كَلِمَاتُ نون",
+      "subtitle": "أَقْرَأُ كَلِمَاتٍ فِيهَا حَرْفُ نون",
+      "madd": "words",
+      "mode": "words",
+      "letters": [
+        "ن"
+      ],
+      "environment": "olivermath",
+      "music": "forest",
+      "questions": 8,
+      "base_speed": 11.58,
+      "speed_step": 0.362,
+      "difficulty": 2,
+      "crawl": 0.465,
+      "hide_cards": false
+    },
+    {
+      "id": 29,
+      "unit": 2,
+      "unit_title": "الوحدة الثانية: مدرستي",
+      "letter": "ت",
+      "letter_name": "تاء",
+      "stage": "letter",
+      "title": "حَرْف تاء",
+      "subtitle": "أَتَعَرَّفُ عَلَى شَكْلِ حَرْفِ تاء وَأُمَيِّزُهُ بَيْنَ الْحُرُوف",
+      "madd": "letters",
+      "mode": "hunt",
+      "letters": [
+        "ت"
+      ],
+      "environment": "olivermath",
+      "music": "forest",
+      "questions": 6,
+      "base_speed": 11.69,
+      "speed_step": 0.366,
+      "difficulty": 2,
+      "crawl": 0.466,
+      "hide_cards": false
+    },
+    {
+      "id": 30,
+      "unit": 2,
+      "unit_title": "الوحدة الثانية: مدرستي",
+      "letter": "ت",
+      "letter_name": "تاء",
+      "stage": "short",
+      "title": "مَدُّ تاء: تَ تُ تِ",
+      "subtitle": "أَنْطِقُ تاء مَعَ الْحَرَكَاتِ الْقَصِيرَة: فَتْحَة وَضَمَّة وَكَسْرَة",
+      "madd": "short",
+      "mode": "madd",
+      "letters": [
+        "ت"
+      ],
+      "environment": "olivermath",
+      "music": "forest",
+      "questions": 6,
+      "base_speed": 11.8,
+      "speed_step": 0.37,
+      "difficulty": 2,
+      "crawl": 0.468,
+      "hide_cards": false
+    },
+    {
+      "id": 31,
+      "unit": 2,
+      "unit_title": "الوحدة الثانية: مدرستي",
+      "letter": "ت",
+      "letter_name": "تاء",
+      "stage": "long",
+      "title": "مُدُودُ تاء: تَا تُو تِي",
+      "subtitle": "أَقْرَأُ الْمَدَّ الطَّوِيلَ لِحَرْفِ تاء وَأُمَيِّزُ بَيْنَ الْمَدُود",
+      "madd": "long",
+      "mode": "madd",
+      "letters": [
+        "ت"
+      ],
+      "environment": "olivermath",
+      "music": "forest",
+      "questions": 8,
+      "base_speed": 11.91,
+      "speed_step": 0.374,
+      "difficulty": 2,
+      "crawl": 0.47,
+      "hide_cards": false
+    },
+    {
+      "id": 32,
+      "unit": 2,
+      "unit_title": "الوحدة الثانية: مدرستي",
+      "letter": "ت",
+      "letter_name": "تاء",
+      "stage": "words",
+      "title": "كَلِمَاتُ تاء",
+      "subtitle": "أَقْرَأُ كَلِمَاتٍ فِيهَا حَرْفُ تاء",
+      "madd": "words",
+      "mode": "words",
+      "letters": [
+        "ت"
+      ],
+      "environment": "olivermath",
+      "music": "forest",
+      "questions": 8,
+      "base_speed": 12.02,
+      "speed_step": 0.378,
+      "difficulty": 2,
+      "crawl": 0.471,
+      "hide_cards": false
+    },
+    {
+      "id": 33,
+      "unit": 2,
+      "unit_title": "الوحدة الثانية: مدرستي",
+      "letter": "ة",
+      "letter_name": "تاء مربوطة",
+      "stage": "letter",
+      "title": "حَرْف تاء مربوطة",
+      "subtitle": "أَتَعَرَّفُ عَلَى شَكْلِ حَرْفِ تاء مربوطة وَأُمَيِّزُهُ بَيْنَ الْحُرُوف",
+      "madd": "letters",
+      "mode": "hunt",
+      "letters": [
+        "ة"
+      ],
+      "environment": "olivermath",
+      "music": "forest",
+      "questions": 6,
+      "base_speed": 12.13,
+      "speed_step": 0.382,
+      "difficulty": 2,
+      "crawl": 0.473,
+      "hide_cards": false
+    },
+    {
+      "id": 34,
+      "unit": 2,
+      "unit_title": "الوحدة الثانية: مدرستي",
+      "letter": "ة",
+      "letter_name": "تاء مربوطة",
+      "stage": "words",
+      "title": "كَلِمَاتُ تاء مربوطة",
+      "subtitle": "أَقْرَأُ كَلِمَاتٍ فِيهَا حَرْفُ تاء مربوطة",
+      "madd": "words",
+      "mode": "words",
+      "letters": [
+        "ة"
+      ],
+      "environment": "olivermath",
+      "music": "forest",
+      "questions": 8,
+      "base_speed": 12.24,
+      "speed_step": 0.386,
+      "difficulty": 2,
+      "crawl": 0.474,
+      "hide_cards": false
+    },
+    {
+      "id": 35,
+      "unit": 3,
+      "unit_title": "الوحدة الثالثة: وطني",
+      "letter": "و",
+      "letter_name": "واو",
+      "stage": "letter",
+      "title": "حَرْف واو",
+      "subtitle": "أَتَعَرَّفُ عَلَى شَكْلِ حَرْفِ واو وَأُمَيِّزُهُ بَيْنَ الْحُرُوف",
+      "madd": "letters",
+      "mode": "hunt",
+      "letters": [
+        "و"
+      ],
+      "environment": "dunas",
+      "music": "desert",
+      "questions": 6,
+      "base_speed": 12.35,
+      "speed_step": 0.39,
+      "difficulty": 2,
+      "crawl": 0.476,
+      "hide_cards": false
+    },
+    {
+      "id": 36,
+      "unit": 3,
+      "unit_title": "الوحدة الثالثة: وطني",
+      "letter": "و",
+      "letter_name": "واو",
+      "stage": "short",
+      "title": "مَدُّ واو: وَ وُ وِ",
+      "subtitle": "أَنْطِقُ واو مَعَ الْحَرَكَاتِ الْقَصِيرَة: فَتْحَة وَضَمَّة وَكَسْرَة",
+      "madd": "short",
+      "mode": "madd",
+      "letters": [
+        "و"
+      ],
+      "environment": "dunas",
+      "music": "desert",
+      "questions": 6,
+      "base_speed": 12.46,
+      "speed_step": 0.394,
+      "difficulty": 2,
+      "crawl": 0.478,
+      "hide_cards": false
+    },
+    {
+      "id": 37,
+      "unit": 3,
+      "unit_title": "الوحدة الثالثة: وطني",
+      "letter": "و",
+      "letter_name": "واو",
+      "stage": "long",
+      "title": "مُدُودُ واو: وَا وِي",
+      "subtitle": "أَقْرَأُ الْمَدَّ الطَّوِيلَ لِحَرْفِ واو وَأُمَيِّزُ بَيْنَ الْمَدُود",
+      "madd": "long",
+      "mode": "madd",
+      "letters": [
+        "و"
+      ],
+      "environment": "dunas",
+      "music": "desert",
+      "questions": 8,
+      "base_speed": 12.57,
+      "speed_step": 0.398,
+      "difficulty": 2,
+      "crawl": 0.479,
+      "hide_cards": false
+    },
+    {
+      "id": 38,
+      "unit": 3,
+      "unit_title": "الوحدة الثالثة: وطني",
+      "letter": "و",
+      "letter_name": "واو",
+      "stage": "words",
+      "title": "كَلِمَاتُ واو",
+      "subtitle": "أَقْرَأُ كَلِمَاتٍ فِيهَا حَرْفُ واو",
+      "madd": "words",
+      "mode": "words",
+      "letters": [
+        "و"
+      ],
+      "environment": "dunas",
+      "music": "desert",
+      "questions": 8,
+      "base_speed": 12.68,
+      "speed_step": 0.402,
+      "difficulty": 2,
+      "crawl": 0.481,
+      "hide_cards": false
+    },
+    {
+      "id": 39,
+      "unit": 3,
+      "unit_title": "الوحدة الثالثة: وطني",
+      "letter": "ي",
+      "letter_name": "ياء",
+      "stage": "letter",
+      "title": "حَرْف ياء",
+      "subtitle": "أَتَعَرَّفُ عَلَى شَكْلِ حَرْفِ ياء وَأُمَيِّزُهُ بَيْنَ الْحُرُوف",
+      "madd": "letters",
+      "mode": "hunt",
+      "letters": [
+        "ي"
+      ],
+      "environment": "dunas",
+      "music": "desert",
+      "questions": 6,
+      "base_speed": 12.79,
+      "speed_step": 0.406,
+      "difficulty": 2,
+      "crawl": 0.482,
+      "hide_cards": false
+    },
+    {
+      "id": 40,
+      "unit": 3,
+      "unit_title": "الوحدة الثالثة: وطني",
+      "letter": "ي",
+      "letter_name": "ياء",
+      "stage": "short",
+      "title": "مَدُّ ياء: يَ يُ يِ",
+      "subtitle": "أَنْطِقُ ياء مَعَ الْحَرَكَاتِ الْقَصِيرَة: فَتْحَة وَضَمَّة وَكَسْرَة",
+      "madd": "short",
+      "mode": "madd",
+      "letters": [
+        "ي"
+      ],
+      "environment": "dunas",
+      "music": "desert",
+      "questions": 6,
+      "base_speed": 12.9,
+      "speed_step": 0.41,
+      "difficulty": 2,
+      "crawl": 0.484,
+      "hide_cards": false
+    },
+    {
+      "id": 41,
+      "unit": 3,
+      "unit_title": "الوحدة الثالثة: وطني",
+      "letter": "ي",
+      "letter_name": "ياء",
+      "stage": "long",
+      "title": "مُدُودُ ياء: يَا يُو",
+      "subtitle": "أَقْرَأُ الْمَدَّ الطَّوِيلَ لِحَرْفِ ياء وَأُمَيِّزُ بَيْنَ الْمَدُود",
+      "madd": "long",
+      "mode": "madd",
+      "letters": [
+        "ي"
+      ],
+      "environment": "dunas",
+      "music": "desert",
+      "questions": 8,
+      "base_speed": 13.01,
+      "speed_step": 0.414,
+      "difficulty": 2,
+      "crawl": 0.486,
+      "hide_cards": false
+    },
+    {
+      "id": 42,
+      "unit": 3,
+      "unit_title": "الوحدة الثالثة: وطني",
+      "letter": "ي",
+      "letter_name": "ياء",
+      "stage": "words",
+      "title": "كَلِمَاتُ ياء",
+      "subtitle": "أَقْرَأُ كَلِمَاتٍ فِيهَا حَرْفُ ياء",
+      "madd": "words",
+      "mode": "words",
+      "letters": [
+        "ي"
+      ],
+      "environment": "dunas",
+      "music": "desert",
+      "questions": 8,
+      "base_speed": 13.12,
+      "speed_step": 0.418,
+      "difficulty": 2,
+      "crawl": 0.487,
+      "hide_cards": false
+    },
+    {
+      "id": 43,
+      "unit": 3,
+      "unit_title": "الوحدة الثالثة: وطني",
+      "letter": "ق",
+      "letter_name": "قاف",
+      "stage": "letter",
+      "title": "حَرْف قاف",
+      "subtitle": "أَتَعَرَّفُ عَلَى شَكْلِ حَرْفِ قاف وَأُمَيِّزُهُ بَيْنَ الْحُرُوف",
+      "madd": "letters",
+      "mode": "hunt",
+      "letters": [
+        "ق"
+      ],
+      "environment": "dunas",
+      "music": "desert",
+      "questions": 6,
+      "base_speed": 13.23,
+      "speed_step": 0.422,
+      "difficulty": 2,
+      "crawl": 0.489,
+      "hide_cards": false
+    },
+    {
+      "id": 44,
+      "unit": 3,
+      "unit_title": "الوحدة الثالثة: وطني",
+      "letter": "ق",
+      "letter_name": "قاف",
+      "stage": "short",
+      "title": "مَدُّ قاف: قَ قُ قِ",
+      "subtitle": "أَنْطِقُ قاف مَعَ الْحَرَكَاتِ الْقَصِيرَة: فَتْحَة وَضَمَّة وَكَسْرَة",
+      "madd": "short",
+      "mode": "madd",
+      "letters": [
+        "ق"
+      ],
+      "environment": "dunas",
+      "music": "desert",
+      "questions": 6,
+      "base_speed": 13.34,
+      "speed_step": 0.426,
+      "difficulty": 2,
+      "crawl": 0.49,
+      "hide_cards": false
+    },
+    {
+      "id": 45,
+      "unit": 3,
+      "unit_title": "الوحدة الثالثة: وطني",
+      "letter": "ق",
+      "letter_name": "قاف",
+      "stage": "long",
+      "title": "مُدُودُ قاف: قَا قُو قِي",
+      "subtitle": "أَقْرَأُ الْمَدَّ الطَّوِيلَ لِحَرْفِ قاف وَأُمَيِّزُ بَيْنَ الْمَدُود",
+      "madd": "long",
+      "mode": "madd",
+      "letters": [
+        "ق"
+      ],
+      "environment": "dunas",
+      "music": "desert",
+      "questions": 8,
+      "base_speed": 13.45,
+      "speed_step": 0.43,
+      "difficulty": 2,
+      "crawl": 0.492,
+      "hide_cards": false
+    },
+    {
+      "id": 46,
+      "unit": 3,
+      "unit_title": "الوحدة الثالثة: وطني",
+      "letter": "ق",
+      "letter_name": "قاف",
+      "stage": "words",
+      "title": "كَلِمَاتُ قاف",
+      "subtitle": "أَقْرَأُ كَلِمَاتٍ فِيهَا حَرْفُ قاف",
+      "madd": "words",
+      "mode": "words",
+      "letters": [
+        "ق"
+      ],
+      "environment": "dunas",
+      "music": "desert",
+      "questions": 8,
+      "base_speed": 13.56,
+      "speed_step": 0.434,
+      "difficulty": 2,
+      "crawl": 0.494,
+      "hide_cards": false
+    },
+    {
+      "id": 47,
+      "unit": 3,
+      "unit_title": "الوحدة الثالثة: وطني",
+      "letter": "ل",
+      "letter_name": "لام",
+      "stage": "letter",
+      "title": "حَرْف لام",
+      "subtitle": "أَتَعَرَّفُ عَلَى شَكْلِ حَرْفِ لام وَأُمَيِّزُهُ بَيْنَ الْحُرُوف",
+      "madd": "letters",
+      "mode": "hunt",
+      "letters": [
+        "ل"
+      ],
+      "environment": "dunas",
+      "music": "desert",
+      "questions": 6,
+      "base_speed": 13.67,
+      "speed_step": 0.438,
+      "difficulty": 2,
+      "crawl": 0.495,
+      "hide_cards": false
+    },
+    {
+      "id": 48,
+      "unit": 3,
+      "unit_title": "الوحدة الثالثة: وطني",
+      "letter": "ل",
+      "letter_name": "لام",
+      "stage": "short",
+      "title": "مَدُّ لام: لَ لُ لِ",
+      "subtitle": "أَنْطِقُ لام مَعَ الْحَرَكَاتِ الْقَصِيرَة: فَتْحَة وَضَمَّة وَكَسْرَة",
+      "madd": "short",
+      "mode": "madd",
+      "letters": [
+        "ل"
+      ],
+      "environment": "dunas",
+      "music": "desert",
+      "questions": 6,
+      "base_speed": 13.78,
+      "speed_step": 0.442,
+      "difficulty": 3,
+      "crawl": 0.497,
+      "hide_cards": false
+    },
+    {
+      "id": 49,
+      "unit": 3,
+      "unit_title": "الوحدة الثالثة: وطني",
+      "letter": "ل",
+      "letter_name": "لام",
+      "stage": "long",
+      "title": "مُدُودُ لام: لَا لُو لِي",
+      "subtitle": "أَقْرَأُ الْمَدَّ الطَّوِيلَ لِحَرْفِ لام وَأُمَيِّزُ بَيْنَ الْمَدُود",
+      "madd": "long",
+      "mode": "madd",
+      "letters": [
+        "ل"
+      ],
+      "environment": "dunas",
+      "music": "desert",
+      "questions": 8,
+      "base_speed": 13.89,
+      "speed_step": 0.446,
+      "difficulty": 3,
+      "crawl": 0.498,
+      "hide_cards": false
+    },
+    {
+      "id": 50,
+      "unit": 3,
+      "unit_title": "الوحدة الثالثة: وطني",
+      "letter": "ل",
+      "letter_name": "لام",
+      "stage": "words",
+      "title": "كَلِمَاتُ لام",
+      "subtitle": "أَقْرَأُ كَلِمَاتٍ فِيهَا حَرْفُ لام",
+      "madd": "words",
+      "mode": "words",
+      "letters": [
+        "ل"
+      ],
+      "environment": "dunas",
+      "music": "desert",
+      "questions": 8,
+      "base_speed": 14.0,
+      "speed_step": 0.45,
+      "difficulty": 3,
+      "crawl": 0.5,
+      "hide_cards": false
+    },
+    {
+      "id": 51,
+      "unit": 3,
+      "unit_title": "الوحدة الثالثة: وطني",
+      "letter": "ع",
+      "letter_name": "عين",
+      "stage": "letter",
+      "title": "حَرْف عين",
+      "subtitle": "أَتَعَرَّفُ عَلَى شَكْلِ حَرْفِ عين وَأُمَيِّزُهُ بَيْنَ الْحُرُوف",
+      "madd": "letters",
+      "mode": "hunt",
+      "letters": [
+        "ع"
+      ],
+      "environment": "dunas",
+      "music": "desert",
+      "questions": 6,
+      "base_speed": 14.11,
+      "speed_step": 0.454,
+      "difficulty": 3,
+      "crawl": 0.502,
+      "hide_cards": false
+    },
+    {
+      "id": 52,
+      "unit": 3,
+      "unit_title": "الوحدة الثالثة: وطني",
+      "letter": "ع",
+      "letter_name": "عين",
+      "stage": "short",
+      "title": "مَدُّ عين: عَ عُ عِ",
+      "subtitle": "أَنْطِقُ عين مَعَ الْحَرَكَاتِ الْقَصِيرَة: فَتْحَة وَضَمَّة وَكَسْرَة",
+      "madd": "short",
+      "mode": "madd",
+      "letters": [
+        "ع"
+      ],
+      "environment": "dunas",
+      "music": "desert",
+      "questions": 6,
+      "base_speed": 14.22,
+      "speed_step": 0.458,
+      "difficulty": 3,
+      "crawl": 0.503,
+      "hide_cards": false
+    },
+    {
+      "id": 53,
+      "unit": 3,
+      "unit_title": "الوحدة الثالثة: وطني",
+      "letter": "ع",
+      "letter_name": "عين",
+      "stage": "long",
+      "title": "مُدُودُ عين: عَا عُو عِي",
+      "subtitle": "أَقْرَأُ الْمَدَّ الطَّوِيلَ لِحَرْفِ عين وَأُمَيِّزُ بَيْنَ الْمَدُود",
+      "madd": "long",
+      "mode": "madd",
+      "letters": [
+        "ع"
+      ],
+      "environment": "dunas",
+      "music": "desert",
+      "questions": 8,
+      "base_speed": 14.33,
+      "speed_step": 0.462,
+      "difficulty": 3,
+      "crawl": 0.505,
+      "hide_cards": false
+    },
+    {
+      "id": 54,
+      "unit": 3,
+      "unit_title": "الوحدة الثالثة: وطني",
+      "letter": "ع",
+      "letter_name": "عين",
+      "stage": "words",
+      "title": "كَلِمَاتُ عين",
+      "subtitle": "أَقْرَأُ كَلِمَاتٍ فِيهَا حَرْفُ عين",
+      "madd": "words",
+      "mode": "words",
+      "letters": [
+        "ع"
+      ],
+      "environment": "dunas",
+      "music": "desert",
+      "questions": 8,
+      "base_speed": 14.44,
+      "speed_step": 0.466,
+      "difficulty": 3,
+      "crawl": 0.506,
+      "hide_cards": false
+    },
+    {
+      "id": 55,
+      "unit": 4,
+      "unit_title": "الوحدة الرابعة: صحتي وبيئتي",
+      "letter": "ح",
+      "letter_name": "حاء",
+      "stage": "letter",
+      "title": "حَرْف حاء",
+      "subtitle": "أَتَعَرَّفُ عَلَى شَكْلِ حَرْفِ حاء وَأُمَيِّزُهُ بَيْنَ الْحُرُوف",
+      "madd": "letters",
+      "mode": "hunt",
+      "letters": [
+        "ح"
+      ],
+      "environment": "paradiso",
+      "music": "island",
+      "questions": 6,
+      "base_speed": 14.55,
+      "speed_step": 0.47,
+      "difficulty": 3,
+      "crawl": 0.508,
+      "hide_cards": false
+    },
+    {
+      "id": 56,
+      "unit": 4,
+      "unit_title": "الوحدة الرابعة: صحتي وبيئتي",
+      "letter": "ح",
+      "letter_name": "حاء",
+      "stage": "short",
+      "title": "مَدُّ حاء: حَ حُ حِ",
+      "subtitle": "أَنْطِقُ حاء مَعَ الْحَرَكَاتِ الْقَصِيرَة: فَتْحَة وَضَمَّة وَكَسْرَة",
+      "madd": "short",
+      "mode": "madd",
+      "letters": [
+        "ح"
+      ],
+      "environment": "paradiso",
+      "music": "island",
+      "questions": 6,
+      "base_speed": 14.66,
+      "speed_step": 0.474,
+      "difficulty": 3,
+      "crawl": 0.51,
+      "hide_cards": false
+    },
+    {
+      "id": 57,
+      "unit": 4,
+      "unit_title": "الوحدة الرابعة: صحتي وبيئتي",
+      "letter": "ح",
+      "letter_name": "حاء",
+      "stage": "long",
+      "title": "مُدُودُ حاء: حَا حُو حِي",
+      "subtitle": "أَقْرَأُ الْمَدَّ الطَّوِيلَ لِحَرْفِ حاء وَأُمَيِّزُ بَيْنَ الْمَدُود",
+      "madd": "long",
+      "mode": "madd",
+      "letters": [
+        "ح"
+      ],
+      "environment": "paradiso",
+      "music": "island",
+      "questions": 8,
+      "base_speed": 14.77,
+      "speed_step": 0.478,
+      "difficulty": 3,
+      "crawl": 0.511,
+      "hide_cards": false
+    },
+    {
+      "id": 58,
+      "unit": 4,
+      "unit_title": "الوحدة الرابعة: صحتي وبيئتي",
+      "letter": "ح",
+      "letter_name": "حاء",
+      "stage": "words",
+      "title": "كَلِمَاتُ حاء",
+      "subtitle": "أَقْرَأُ كَلِمَاتٍ فِيهَا حَرْفُ حاء",
+      "madd": "words",
+      "mode": "words",
+      "letters": [
+        "ح"
+      ],
+      "environment": "paradiso",
+      "music": "island",
+      "questions": 8,
+      "base_speed": 14.88,
+      "speed_step": 0.482,
+      "difficulty": 3,
+      "crawl": 0.513,
+      "hide_cards": false
+    },
+    {
+      "id": 59,
+      "unit": 4,
+      "unit_title": "الوحدة الرابعة: صحتي وبيئتي",
+      "letter": "ش",
+      "letter_name": "شين",
+      "stage": "letter",
+      "title": "حَرْف شين",
+      "subtitle": "أَتَعَرَّفُ عَلَى شَكْلِ حَرْفِ شين وَأُمَيِّزُهُ بَيْنَ الْحُرُوف",
+      "madd": "letters",
+      "mode": "hunt",
+      "letters": [
+        "ش"
+      ],
+      "environment": "paradiso",
+      "music": "island",
+      "questions": 6,
+      "base_speed": 14.99,
+      "speed_step": 0.486,
+      "difficulty": 3,
+      "crawl": 0.514,
+      "hide_cards": false
+    },
+    {
+      "id": 60,
+      "unit": 4,
+      "unit_title": "الوحدة الرابعة: صحتي وبيئتي",
+      "letter": "ش",
+      "letter_name": "شين",
+      "stage": "short",
+      "title": "مَدُّ شين: شَ شُ شِ",
+      "subtitle": "أَنْطِقُ شين مَعَ الْحَرَكَاتِ الْقَصِيرَة: فَتْحَة وَضَمَّة وَكَسْرَة",
+      "madd": "short",
+      "mode": "madd",
+      "letters": [
+        "ش"
+      ],
+      "environment": "paradiso",
+      "music": "island",
+      "questions": 6,
+      "base_speed": 15.1,
+      "speed_step": 0.49,
+      "difficulty": 3,
+      "crawl": 0.516,
+      "hide_cards": false
+    },
+    {
+      "id": 61,
+      "unit": 4,
+      "unit_title": "الوحدة الرابعة: صحتي وبيئتي",
+      "letter": "ش",
+      "letter_name": "شين",
+      "stage": "long",
+      "title": "مُدُودُ شين: شَا شُو شِي",
+      "subtitle": "أَقْرَأُ الْمَدَّ الطَّوِيلَ لِحَرْفِ شين وَأُمَيِّزُ بَيْنَ الْمَدُود",
+      "madd": "long",
+      "mode": "madd",
+      "letters": [
+        "ش"
+      ],
+      "environment": "paradiso",
+      "music": "island",
+      "questions": 8,
+      "base_speed": 15.21,
+      "speed_step": 0.494,
+      "difficulty": 3,
+      "crawl": 0.518,
+      "hide_cards": false
+    },
+    {
+      "id": 62,
+      "unit": 4,
+      "unit_title": "الوحدة الرابعة: صحتي وبيئتي",
+      "letter": "ش",
+      "letter_name": "شين",
+      "stage": "words",
+      "title": "كَلِمَاتُ شين",
+      "subtitle": "أَقْرَأُ كَلِمَاتٍ فِيهَا حَرْفُ شين",
+      "madd": "words",
+      "mode": "words",
+      "letters": [
+        "ش"
+      ],
+      "environment": "paradiso",
+      "music": "island",
+      "questions": 8,
+      "base_speed": 15.32,
+      "speed_step": 0.498,
+      "difficulty": 3,
+      "crawl": 0.519,
+      "hide_cards": false
+    },
+    {
+      "id": 63,
+      "unit": 4,
+      "unit_title": "الوحدة الرابعة: صحتي وبيئتي",
+      "letter": "ز",
+      "letter_name": "زاي",
+      "stage": "letter",
+      "title": "حَرْف زاي",
+      "subtitle": "أَتَعَرَّفُ عَلَى شَكْلِ حَرْفِ زاي وَأُمَيِّزُهُ بَيْنَ الْحُرُوف",
+      "madd": "letters",
+      "mode": "hunt",
+      "letters": [
+        "ز"
+      ],
+      "environment": "paradiso",
+      "music": "island",
+      "questions": 6,
+      "base_speed": 15.43,
+      "speed_step": 0.502,
+      "difficulty": 3,
+      "crawl": 0.521,
+      "hide_cards": false
+    },
+    {
+      "id": 64,
+      "unit": 4,
+      "unit_title": "الوحدة الرابعة: صحتي وبيئتي",
+      "letter": "ز",
+      "letter_name": "زاي",
+      "stage": "short",
+      "title": "مَدُّ زاي: زَ زُ زِ",
+      "subtitle": "أَنْطِقُ زاي مَعَ الْحَرَكَاتِ الْقَصِيرَة: فَتْحَة وَضَمَّة وَكَسْرَة",
+      "madd": "short",
+      "mode": "madd",
+      "letters": [
+        "ز"
+      ],
+      "environment": "paradiso",
+      "music": "island",
+      "questions": 6,
+      "base_speed": 15.54,
+      "speed_step": 0.506,
+      "difficulty": 3,
+      "crawl": 0.522,
+      "hide_cards": false
+    },
+    {
+      "id": 65,
+      "unit": 4,
+      "unit_title": "الوحدة الرابعة: صحتي وبيئتي",
+      "letter": "ز",
+      "letter_name": "زاي",
+      "stage": "long",
+      "title": "مُدُودُ زاي: زَا زُو زِي",
+      "subtitle": "أَقْرَأُ الْمَدَّ الطَّوِيلَ لِحَرْفِ زاي وَأُمَيِّزُ بَيْنَ الْمَدُود",
+      "madd": "long",
+      "mode": "madd",
+      "letters": [
+        "ز"
+      ],
+      "environment": "paradiso",
+      "music": "island",
+      "questions": 8,
+      "base_speed": 15.65,
+      "speed_step": 0.51,
+      "difficulty": 3,
+      "crawl": 0.524,
+      "hide_cards": false
+    },
+    {
+      "id": 66,
+      "unit": 4,
+      "unit_title": "الوحدة الرابعة: صحتي وبيئتي",
+      "letter": "ز",
+      "letter_name": "زاي",
+      "stage": "words",
+      "title": "كَلِمَاتُ زاي",
+      "subtitle": "أَقْرَأُ كَلِمَاتٍ فِيهَا حَرْفُ زاي",
+      "madd": "words",
+      "mode": "words",
+      "letters": [
+        "ز"
+      ],
+      "environment": "paradiso",
+      "music": "island",
+      "questions": 8,
+      "base_speed": 15.76,
+      "speed_step": 0.514,
+      "difficulty": 3,
+      "crawl": 0.526,
+      "hide_cards": false
+    },
+    {
+      "id": 67,
+      "unit": 4,
+      "unit_title": "الوحدة الرابعة: صحتي وبيئتي",
+      "letter": "ج",
+      "letter_name": "جيم",
+      "stage": "letter",
+      "title": "حَرْف جيم",
+      "subtitle": "أَتَعَرَّفُ عَلَى شَكْلِ حَرْفِ جيم وَأُمَيِّزُهُ بَيْنَ الْحُرُوف",
+      "madd": "letters",
+      "mode": "hunt",
+      "letters": [
+        "ج"
+      ],
+      "environment": "paradiso",
+      "music": "island",
+      "questions": 6,
+      "base_speed": 15.87,
+      "speed_step": 0.518,
+      "difficulty": 3,
+      "crawl": 0.527,
+      "hide_cards": false
+    },
+    {
+      "id": 68,
+      "unit": 4,
+      "unit_title": "الوحدة الرابعة: صحتي وبيئتي",
+      "letter": "ج",
+      "letter_name": "جيم",
+      "stage": "short",
+      "title": "مَدُّ جيم: جَ جُ جِ",
+      "subtitle": "أَنْطِقُ جيم مَعَ الْحَرَكَاتِ الْقَصِيرَة: فَتْحَة وَضَمَّة وَكَسْرَة",
+      "madd": "short",
+      "mode": "madd",
+      "letters": [
+        "ج"
+      ],
+      "environment": "paradiso",
+      "music": "island",
+      "questions": 6,
+      "base_speed": 15.98,
+      "speed_step": 0.522,
+      "difficulty": 3,
+      "crawl": 0.529,
+      "hide_cards": false
+    },
+    {
+      "id": 69,
+      "unit": 4,
+      "unit_title": "الوحدة الرابعة: صحتي وبيئتي",
+      "letter": "ج",
+      "letter_name": "جيم",
+      "stage": "long",
+      "title": "مُدُودُ جيم: جَا جُو جِي",
+      "subtitle": "أَقْرَأُ الْمَدَّ الطَّوِيلَ لِحَرْفِ جيم وَأُمَيِّزُ بَيْنَ الْمَدُود",
+      "madd": "long",
+      "mode": "madd",
+      "letters": [
+        "ج"
+      ],
+      "environment": "paradiso",
+      "music": "island",
+      "questions": 8,
+      "base_speed": 16.09,
+      "speed_step": 0.526,
+      "difficulty": 3,
+      "crawl": 0.53,
+      "hide_cards": false
+    },
+    {
+      "id": 70,
+      "unit": 4,
+      "unit_title": "الوحدة الرابعة: صحتي وبيئتي",
+      "letter": "ج",
+      "letter_name": "جيم",
+      "stage": "words",
+      "title": "كَلِمَاتُ جيم",
+      "subtitle": "أَقْرَأُ كَلِمَاتٍ فِيهَا حَرْفُ جيم",
+      "madd": "words",
+      "mode": "words",
+      "letters": [
+        "ج"
+      ],
+      "environment": "paradiso",
+      "music": "island",
+      "questions": 8,
+      "base_speed": 16.2,
+      "speed_step": 0.53,
+      "difficulty": 3,
+      "crawl": 0.532,
+      "hide_cards": false
+    },
+    {
+      "id": 71,
+      "unit": 4,
+      "unit_title": "الوحدة الرابعة: صحتي وبيئتي",
+      "letter": "ص",
+      "letter_name": "صاد",
+      "stage": "letter",
+      "title": "حَرْف صاد",
+      "subtitle": "أَتَعَرَّفُ عَلَى شَكْلِ حَرْفِ صاد وَأُمَيِّزُهُ بَيْنَ الْحُرُوف",
+      "madd": "letters",
+      "mode": "hunt",
+      "letters": [
+        "ص"
+      ],
+      "environment": "paradiso",
+      "music": "island",
+      "questions": 6,
+      "base_speed": 16.31,
+      "speed_step": 0.534,
+      "difficulty": 3,
+      "crawl": 0.534,
+      "hide_cards": false
+    },
+    {
+      "id": 72,
+      "unit": 4,
+      "unit_title": "الوحدة الرابعة: صحتي وبيئتي",
+      "letter": "ص",
+      "letter_name": "صاد",
+      "stage": "short",
+      "title": "مَدُّ صاد: صَ صُ صِ",
+      "subtitle": "أَنْطِقُ صاد مَعَ الْحَرَكَاتِ الْقَصِيرَة: فَتْحَة وَضَمَّة وَكَسْرَة",
+      "madd": "short",
+      "mode": "madd",
+      "letters": [
+        "ص"
+      ],
+      "environment": "paradiso",
+      "music": "island",
+      "questions": 6,
+      "base_speed": 16.42,
+      "speed_step": 0.538,
+      "difficulty": 4,
+      "crawl": 0.535,
+      "hide_cards": false
+    },
+    {
+      "id": 73,
+      "unit": 4,
+      "unit_title": "الوحدة الرابعة: صحتي وبيئتي",
+      "letter": "ص",
+      "letter_name": "صاد",
+      "stage": "long",
+      "title": "مُدُودُ صاد: صَا صُو صِي",
+      "subtitle": "أَقْرَأُ الْمَدَّ الطَّوِيلَ لِحَرْفِ صاد وَأُمَيِّزُ بَيْنَ الْمَدُود",
+      "madd": "long",
+      "mode": "madd",
+      "letters": [
+        "ص"
+      ],
+      "environment": "paradiso",
+      "music": "island",
+      "questions": 8,
+      "base_speed": 16.53,
+      "speed_step": 0.542,
+      "difficulty": 4,
+      "crawl": 0.537,
+      "hide_cards": false
+    },
+    {
+      "id": 74,
+      "unit": 4,
+      "unit_title": "الوحدة الرابعة: صحتي وبيئتي",
+      "letter": "ص",
+      "letter_name": "صاد",
+      "stage": "words",
+      "title": "كَلِمَاتُ صاد",
+      "subtitle": "أَقْرَأُ كَلِمَاتٍ فِيهَا حَرْفُ صاد",
+      "madd": "words",
+      "mode": "words",
+      "letters": [
+        "ص"
+      ],
+      "environment": "paradiso",
+      "music": "island",
+      "questions": 8,
+      "base_speed": 16.64,
+      "speed_step": 0.546,
+      "difficulty": 4,
+      "crawl": 0.538,
+      "hide_cards": false
+    },
+    {
+      "id": 75,
+      "unit": 5,
+      "unit_title": "الوحدة الخامسة: هواياتي وألعابي",
+      "letter": "أ",
+      "letter_name": "ألف",
+      "stage": "letter",
+      "title": "حَرْف ألف",
+      "subtitle": "أَتَعَرَّفُ عَلَى شَكْلِ حَرْفِ ألف وَأُمَيِّزُهُ بَيْنَ الْحُرُوف",
+      "madd": "letters",
+      "mode": "hunt",
+      "letters": [
+        "أ"
+      ],
+      "environment": "mountains",
+      "music": "snow",
+      "questions": 6,
+      "base_speed": 16.75,
+      "speed_step": 0.55,
+      "difficulty": 4,
+      "crawl": 0.54,
+      "hide_cards": false
+    },
+    {
+      "id": 76,
+      "unit": 5,
+      "unit_title": "الوحدة الخامسة: هواياتي وألعابي",
+      "letter": "أ",
+      "letter_name": "ألف",
+      "stage": "short",
+      "title": "مَدُّ ألف: أَ أُ إِ",
+      "subtitle": "أَنْطِقُ ألف مَعَ الْحَرَكَاتِ الْقَصِيرَة: فَتْحَة وَضَمَّة وَكَسْرَة",
+      "madd": "short",
+      "mode": "madd",
+      "letters": [
+        "أ"
+      ],
+      "environment": "mountains",
+      "music": "snow",
+      "questions": 6,
+      "base_speed": 16.86,
+      "speed_step": 0.554,
+      "difficulty": 4,
+      "crawl": 0.542,
+      "hide_cards": false
+    },
+    {
+      "id": 77,
+      "unit": 5,
+      "unit_title": "الوحدة الخامسة: هواياتي وألعابي",
+      "letter": "أ",
+      "letter_name": "ألف",
+      "stage": "long",
+      "title": "مُدُودُ ألف: آ",
+      "subtitle": "أَقْرَأُ الْمَدَّ الطَّوِيلَ لِحَرْفِ ألف وَأُمَيِّزُ بَيْنَ الْمَدُود",
+      "madd": "long",
+      "mode": "madd",
+      "letters": [
+        "أ"
+      ],
+      "environment": "mountains",
+      "music": "snow",
+      "questions": 8,
+      "base_speed": 16.97,
+      "speed_step": 0.558,
+      "difficulty": 4,
+      "crawl": 0.543,
+      "hide_cards": false
+    },
+    {
+      "id": 78,
+      "unit": 5,
+      "unit_title": "الوحدة الخامسة: هواياتي وألعابي",
+      "letter": "أ",
+      "letter_name": "ألف",
+      "stage": "words",
+      "title": "كَلِمَاتُ ألف",
+      "subtitle": "أَقْرَأُ كَلِمَاتٍ فِيهَا حَرْفُ ألف",
+      "madd": "words",
+      "mode": "words",
+      "letters": [
+        "أ"
+      ],
+      "environment": "mountains",
+      "music": "snow",
+      "questions": 8,
+      "base_speed": 17.08,
+      "speed_step": 0.562,
+      "difficulty": 4,
+      "crawl": 0.545,
+      "hide_cards": false
+    },
+    {
+      "id": 79,
+      "unit": 5,
+      "unit_title": "الوحدة الخامسة: هواياتي وألعابي",
+      "letter": "ض",
+      "letter_name": "ضاد",
+      "stage": "letter",
+      "title": "حَرْف ضاد",
+      "subtitle": "أَتَعَرَّفُ عَلَى شَكْلِ حَرْفِ ضاد وَأُمَيِّزُهُ بَيْنَ الْحُرُوف",
+      "madd": "letters",
+      "mode": "hunt",
+      "letters": [
+        "ض"
+      ],
+      "environment": "mountains",
+      "music": "snow",
+      "questions": 6,
+      "base_speed": 17.19,
+      "speed_step": 0.566,
+      "difficulty": 4,
+      "crawl": 0.546,
+      "hide_cards": false
+    },
+    {
+      "id": 80,
+      "unit": 5,
+      "unit_title": "الوحدة الخامسة: هواياتي وألعابي",
+      "letter": "ض",
+      "letter_name": "ضاد",
+      "stage": "short",
+      "title": "مَدُّ ضاد: ضَ ضُ ضِ",
+      "subtitle": "أَنْطِقُ ضاد مَعَ الْحَرَكَاتِ الْقَصِيرَة: فَتْحَة وَضَمَّة وَكَسْرَة",
+      "madd": "short",
+      "mode": "madd",
+      "letters": [
+        "ض"
+      ],
+      "environment": "mountains",
+      "music": "snow",
+      "questions": 6,
+      "base_speed": 17.3,
+      "speed_step": 0.57,
+      "difficulty": 4,
+      "crawl": 0.548,
+      "hide_cards": false
+    },
+    {
+      "id": 81,
+      "unit": 5,
+      "unit_title": "الوحدة الخامسة: هواياتي وألعابي",
+      "letter": "ض",
+      "letter_name": "ضاد",
+      "stage": "long",
+      "title": "مُدُودُ ضاد: ضَا ضُو ضِي",
+      "subtitle": "أَقْرَأُ الْمَدَّ الطَّوِيلَ لِحَرْفِ ضاد وَأُمَيِّزُ بَيْنَ الْمَدُود",
+      "madd": "long",
+      "mode": "madd",
+      "letters": [
+        "ض"
+      ],
+      "environment": "mountains",
+      "music": "snow",
+      "questions": 8,
+      "base_speed": 17.41,
+      "speed_step": 0.574,
+      "difficulty": 4,
+      "crawl": 0.55,
+      "hide_cards": false
+    },
+    {
+      "id": 82,
+      "unit": 5,
+      "unit_title": "الوحدة الخامسة: هواياتي وألعابي",
+      "letter": "ض",
+      "letter_name": "ضاد",
+      "stage": "words",
+      "title": "كَلِمَاتُ ضاد",
+      "subtitle": "أَقْرَأُ كَلِمَاتٍ فِيهَا حَرْفُ ضاد",
+      "madd": "words",
+      "mode": "words",
+      "letters": [
+        "ض"
+      ],
+      "environment": "mountains",
+      "music": "snow",
+      "questions": 8,
+      "base_speed": 17.52,
+      "speed_step": 0.578,
+      "difficulty": 4,
+      "crawl": 0.551,
+      "hide_cards": false
+    },
+    {
+      "id": 83,
+      "unit": 5,
+      "unit_title": "الوحدة الخامسة: هواياتي وألعابي",
+      "letter": "خ",
+      "letter_name": "خاء",
+      "stage": "letter",
+      "title": "حَرْف خاء",
+      "subtitle": "أَتَعَرَّفُ عَلَى شَكْلِ حَرْفِ خاء وَأُمَيِّزُهُ بَيْنَ الْحُرُوف",
+      "madd": "letters",
+      "mode": "hunt",
+      "letters": [
+        "خ"
+      ],
+      "environment": "mountains",
+      "music": "snow",
+      "questions": 6,
+      "base_speed": 17.63,
+      "speed_step": 0.582,
+      "difficulty": 4,
+      "crawl": 0.553,
+      "hide_cards": false
+    },
+    {
+      "id": 84,
+      "unit": 5,
+      "unit_title": "الوحدة الخامسة: هواياتي وألعابي",
+      "letter": "خ",
+      "letter_name": "خاء",
+      "stage": "short",
+      "title": "مَدُّ خاء: خَ خُ خِ",
+      "subtitle": "أَنْطِقُ خاء مَعَ الْحَرَكَاتِ الْقَصِيرَة: فَتْحَة وَضَمَّة وَكَسْرَة",
+      "madd": "short",
+      "mode": "madd",
+      "letters": [
+        "خ"
+      ],
+      "environment": "mountains",
+      "music": "snow",
+      "questions": 6,
+      "base_speed": 17.74,
+      "speed_step": 0.586,
+      "difficulty": 4,
+      "crawl": 0.554,
+      "hide_cards": false
+    },
+    {
+      "id": 85,
+      "unit": 5,
+      "unit_title": "الوحدة الخامسة: هواياتي وألعابي",
+      "letter": "خ",
+      "letter_name": "خاء",
+      "stage": "long",
+      "title": "مُدُودُ خاء: خَا خُو خِي",
+      "subtitle": "أَقْرَأُ الْمَدَّ الطَّوِيلَ لِحَرْفِ خاء وَأُمَيِّزُ بَيْنَ الْمَدُود",
+      "madd": "long",
+      "mode": "madd",
+      "letters": [
+        "خ"
+      ],
+      "environment": "mountains",
+      "music": "snow",
+      "questions": 8,
+      "base_speed": 17.85,
+      "speed_step": 0.59,
+      "difficulty": 4,
+      "crawl": 0.556,
+      "hide_cards": false
+    },
+    {
+      "id": 86,
+      "unit": 5,
+      "unit_title": "الوحدة الخامسة: هواياتي وألعابي",
+      "letter": "خ",
+      "letter_name": "خاء",
+      "stage": "words",
+      "title": "كَلِمَاتُ خاء",
+      "subtitle": "أَقْرَأُ كَلِمَاتٍ فِيهَا حَرْفُ خاء",
+      "madd": "words",
+      "mode": "words",
+      "letters": [
+        "خ"
+      ],
+      "environment": "mountains",
+      "music": "snow",
+      "questions": 8,
+      "base_speed": 17.96,
+      "speed_step": 0.594,
+      "difficulty": 4,
+      "crawl": 0.558,
+      "hide_cards": false
+    },
+    {
+      "id": 87,
+      "unit": 5,
+      "unit_title": "الوحدة الخامسة: هواياتي وألعابي",
+      "letter": "ث",
+      "letter_name": "ثاء",
+      "stage": "letter",
+      "title": "حَرْف ثاء",
+      "subtitle": "أَتَعَرَّفُ عَلَى شَكْلِ حَرْفِ ثاء وَأُمَيِّزُهُ بَيْنَ الْحُرُوف",
+      "madd": "letters",
+      "mode": "hunt",
+      "letters": [
+        "ث"
+      ],
+      "environment": "mountains",
+      "music": "snow",
+      "questions": 6,
+      "base_speed": 18.07,
+      "speed_step": 0.598,
+      "difficulty": 4,
+      "crawl": 0.559,
+      "hide_cards": false
+    },
+    {
+      "id": 88,
+      "unit": 5,
+      "unit_title": "الوحدة الخامسة: هواياتي وألعابي",
+      "letter": "ث",
+      "letter_name": "ثاء",
+      "stage": "short",
+      "title": "مَدُّ ثاء: ثَ ثُ ثِ",
+      "subtitle": "أَنْطِقُ ثاء مَعَ الْحَرَكَاتِ الْقَصِيرَة: فَتْحَة وَضَمَّة وَكَسْرَة",
+      "madd": "short",
+      "mode": "madd",
+      "letters": [
+        "ث"
+      ],
+      "environment": "mountains",
+      "music": "snow",
+      "questions": 6,
+      "base_speed": 18.18,
+      "speed_step": 0.602,
+      "difficulty": 4,
+      "crawl": 0.561,
+      "hide_cards": false
+    },
+    {
+      "id": 89,
+      "unit": 5,
+      "unit_title": "الوحدة الخامسة: هواياتي وألعابي",
+      "letter": "ث",
+      "letter_name": "ثاء",
+      "stage": "long",
+      "title": "مُدُودُ ثاء: ثَا ثُو ثِي",
+      "subtitle": "أَقْرَأُ الْمَدَّ الطَّوِيلَ لِحَرْفِ ثاء وَأُمَيِّزُ بَيْنَ الْمَدُود",
+      "madd": "long",
+      "mode": "madd",
+      "letters": [
+        "ث"
+      ],
+      "environment": "mountains",
+      "music": "snow",
+      "questions": 8,
+      "base_speed": 18.29,
+      "speed_step": 0.606,
+      "difficulty": 4,
+      "crawl": 0.562,
+      "hide_cards": false
+    },
+    {
+      "id": 90,
+      "unit": 5,
+      "unit_title": "الوحدة الخامسة: هواياتي وألعابي",
+      "letter": "ث",
+      "letter_name": "ثاء",
+      "stage": "words",
+      "title": "كَلِمَاتُ ثاء",
+      "subtitle": "أَقْرَأُ كَلِمَاتٍ فِيهَا حَرْفُ ثاء",
+      "madd": "words",
+      "mode": "words",
+      "letters": [
+        "ث"
+      ],
+      "environment": "mountains",
+      "music": "snow",
+      "questions": 8,
+      "base_speed": 18.4,
+      "speed_step": 0.61,
+      "difficulty": 4,
+      "crawl": 0.564,
+      "hide_cards": false
+    },
+    {
+      "id": 91,
+      "unit": 5,
+      "unit_title": "الوحدة الخامسة: هواياتي وألعابي",
+      "letter": "ك",
+      "letter_name": "كاف",
+      "stage": "letter",
+      "title": "حَرْف كاف",
+      "subtitle": "أَتَعَرَّفُ عَلَى شَكْلِ حَرْفِ كاف وَأُمَيِّزُهُ بَيْنَ الْحُرُوف",
+      "madd": "letters",
+      "mode": "hunt",
+      "letters": [
+        "ك"
+      ],
+      "environment": "mountains",
+      "music": "snow",
+      "questions": 6,
+      "base_speed": 18.51,
+      "speed_step": 0.614,
+      "difficulty": 4,
+      "crawl": 0.566,
+      "hide_cards": false
+    },
+    {
+      "id": 92,
+      "unit": 5,
+      "unit_title": "الوحدة الخامسة: هواياتي وألعابي",
+      "letter": "ك",
+      "letter_name": "كاف",
+      "stage": "short",
+      "title": "مَدُّ كاف: كَ كُ كِ",
+      "subtitle": "أَنْطِقُ كاف مَعَ الْحَرَكَاتِ الْقَصِيرَة: فَتْحَة وَضَمَّة وَكَسْرَة",
+      "madd": "short",
+      "mode": "madd",
+      "letters": [
+        "ك"
+      ],
+      "environment": "mountains",
+      "music": "snow",
+      "questions": 6,
+      "base_speed": 18.62,
+      "speed_step": 0.618,
+      "difficulty": 4,
+      "crawl": 0.567,
+      "hide_cards": false
+    },
+    {
+      "id": 93,
+      "unit": 5,
+      "unit_title": "الوحدة الخامسة: هواياتي وألعابي",
+      "letter": "ك",
+      "letter_name": "كاف",
+      "stage": "long",
+      "title": "مُدُودُ كاف: كَا كُو كِي",
+      "subtitle": "أَقْرَأُ الْمَدَّ الطَّوِيلَ لِحَرْفِ كاف وَأُمَيِّزُ بَيْنَ الْمَدُود",
+      "madd": "long",
+      "mode": "madd",
+      "letters": [
+        "ك"
+      ],
+      "environment": "mountains",
+      "music": "snow",
+      "questions": 8,
+      "base_speed": 18.73,
+      "speed_step": 0.622,
+      "difficulty": 4,
+      "crawl": 0.569,
+      "hide_cards": false
+    },
+    {
+      "id": 94,
+      "unit": 5,
+      "unit_title": "الوحدة الخامسة: هواياتي وألعابي",
+      "letter": "ك",
+      "letter_name": "كاف",
+      "stage": "words",
+      "title": "كَلِمَاتُ كاف",
+      "subtitle": "أَقْرَأُ كَلِمَاتٍ فِيهَا حَرْفُ كاف",
+      "madd": "words",
+      "mode": "words",
+      "letters": [
+        "ك"
+      ],
+      "environment": "mountains",
+      "music": "snow",
+      "questions": 8,
+      "base_speed": 18.84,
+      "speed_step": 0.626,
+      "difficulty": 4,
+      "crawl": 0.57,
+      "hide_cards": false
+    },
+    {
+      "id": 95,
+      "unit": 6,
+      "unit_title": "الوحدة السادسة: العالم من حولي",
+      "letter": "غ",
+      "letter_name": "غين",
+      "stage": "letter",
+      "title": "حَرْف غين",
+      "subtitle": "أَتَعَرَّفُ عَلَى شَكْلِ حَرْفِ غين وَأُمَيِّزُهُ بَيْنَ الْحُرُوف",
+      "madd": "letters",
+      "mode": "hunt",
+      "letters": [
+        "غ"
+      ],
+      "environment": "city_night",
+      "music": "city",
+      "questions": 6,
+      "base_speed": 18.95,
+      "speed_step": 0.63,
+      "difficulty": 4,
+      "crawl": 0.572,
+      "hide_cards": false
+    },
+    {
+      "id": 96,
+      "unit": 6,
+      "unit_title": "الوحدة السادسة: العالم من حولي",
+      "letter": "غ",
+      "letter_name": "غين",
+      "stage": "short",
+      "title": "مَدُّ غين: غَ غُ غِ",
+      "subtitle": "أَنْطِقُ غين مَعَ الْحَرَكَاتِ الْقَصِيرَة: فَتْحَة وَضَمَّة وَكَسْرَة",
+      "madd": "short",
+      "mode": "madd",
+      "letters": [
+        "غ"
+      ],
+      "environment": "city_night",
+      "music": "city",
+      "questions": 6,
+      "base_speed": 19.06,
+      "speed_step": 0.634,
+      "difficulty": 5,
+      "crawl": 0.574,
+      "hide_cards": false
+    },
+    {
+      "id": 97,
+      "unit": 6,
+      "unit_title": "الوحدة السادسة: العالم من حولي",
+      "letter": "غ",
+      "letter_name": "غين",
+      "stage": "long",
+      "title": "مُدُودُ غين: غَا غُو غِي",
+      "subtitle": "أَقْرَأُ الْمَدَّ الطَّوِيلَ لِحَرْفِ غين وَأُمَيِّزُ بَيْنَ الْمَدُود",
+      "madd": "long",
+      "mode": "madd",
+      "letters": [
+        "غ"
+      ],
+      "environment": "city_night",
+      "music": "city",
+      "questions": 8,
+      "base_speed": 19.17,
+      "speed_step": 0.638,
+      "difficulty": 5,
+      "crawl": 0.575,
+      "hide_cards": false
+    },
+    {
+      "id": 98,
+      "unit": 6,
+      "unit_title": "الوحدة السادسة: العالم من حولي",
+      "letter": "غ",
+      "letter_name": "غين",
+      "stage": "words",
+      "title": "كَلِمَاتُ غين",
+      "subtitle": "أَقْرَأُ كَلِمَاتٍ فِيهَا حَرْفُ غين",
+      "madd": "words",
+      "mode": "words",
+      "letters": [
+        "غ"
+      ],
+      "environment": "city_night",
+      "music": "city",
+      "questions": 8,
+      "base_speed": 19.28,
+      "speed_step": 0.642,
+      "difficulty": 5,
+      "crawl": 0.577,
+      "hide_cards": false
+    },
+    {
+      "id": 99,
+      "unit": 6,
+      "unit_title": "الوحدة السادسة: العالم من حولي",
+      "letter": "ه",
+      "letter_name": "هاء",
+      "stage": "letter",
+      "title": "حَرْف هاء",
+      "subtitle": "أَتَعَرَّفُ عَلَى شَكْلِ حَرْفِ هاء وَأُمَيِّزُهُ بَيْنَ الْحُرُوف",
+      "madd": "letters",
+      "mode": "hunt",
+      "letters": [
+        "ه"
+      ],
+      "environment": "city_night",
+      "music": "city",
+      "questions": 6,
+      "base_speed": 19.39,
+      "speed_step": 0.646,
+      "difficulty": 5,
+      "crawl": 0.578,
+      "hide_cards": false
+    },
+    {
+      "id": 100,
+      "unit": 6,
+      "unit_title": "الوحدة السادسة: العالم من حولي",
+      "letter": "ه",
+      "letter_name": "هاء",
+      "stage": "short",
+      "title": "مَدُّ هاء: هَ هُ هِ",
+      "subtitle": "أَنْطِقُ هاء مَعَ الْحَرَكَاتِ الْقَصِيرَة: فَتْحَة وَضَمَّة وَكَسْرَة",
+      "madd": "short",
+      "mode": "madd",
+      "letters": [
+        "ه"
+      ],
+      "environment": "city_night",
+      "music": "city",
+      "questions": 6,
+      "base_speed": 19.5,
+      "speed_step": 0.65,
+      "difficulty": 5,
+      "crawl": 0.58,
+      "hide_cards": false
+    },
+    {
+      "id": 101,
+      "unit": 6,
+      "unit_title": "الوحدة السادسة: العالم من حولي",
+      "letter": "ه",
+      "letter_name": "هاء",
+      "stage": "long",
+      "title": "مُدُودُ هاء: هَا هُو هِي",
+      "subtitle": "أَقْرَأُ الْمَدَّ الطَّوِيلَ لِحَرْفِ هاء وَأُمَيِّزُ بَيْنَ الْمَدُود",
+      "madd": "long",
+      "mode": "madd",
+      "letters": [
+        "ه"
+      ],
+      "environment": "city_night",
+      "music": "city",
+      "questions": 8,
+      "base_speed": 19.61,
+      "speed_step": 0.654,
+      "difficulty": 5,
+      "crawl": 0.582,
+      "hide_cards": false
+    },
+    {
+      "id": 102,
+      "unit": 6,
+      "unit_title": "الوحدة السادسة: العالم من حولي",
+      "letter": "ه",
+      "letter_name": "هاء",
+      "stage": "words",
+      "title": "كَلِمَاتُ هاء",
+      "subtitle": "أَقْرَأُ كَلِمَاتٍ فِيهَا حَرْفُ هاء",
+      "madd": "words",
+      "mode": "words",
+      "letters": [
+        "ه"
+      ],
+      "environment": "city_night",
+      "music": "city",
+      "questions": 8,
+      "base_speed": 19.72,
+      "speed_step": 0.658,
+      "difficulty": 5,
+      "crawl": 0.583,
+      "hide_cards": false
+    },
+    {
+      "id": 103,
+      "unit": 6,
+      "unit_title": "الوحدة السادسة: العالم من حولي",
+      "letter": "ذ",
+      "letter_name": "ذال",
+      "stage": "letter",
+      "title": "حَرْف ذال",
+      "subtitle": "أَتَعَرَّفُ عَلَى شَكْلِ حَرْفِ ذال وَأُمَيِّزُهُ بَيْنَ الْحُرُوف",
+      "madd": "letters",
+      "mode": "hunt",
+      "letters": [
+        "ذ"
+      ],
+      "environment": "city_night",
+      "music": "city",
+      "questions": 6,
+      "base_speed": 19.83,
+      "speed_step": 0.662,
+      "difficulty": 5,
+      "crawl": 0.585,
+      "hide_cards": false
+    },
+    {
+      "id": 104,
+      "unit": 6,
+      "unit_title": "الوحدة السادسة: العالم من حولي",
+      "letter": "ذ",
+      "letter_name": "ذال",
+      "stage": "short",
+      "title": "مَدُّ ذال: ذَ ذُ ذِ",
+      "subtitle": "أَنْطِقُ ذال مَعَ الْحَرَكَاتِ الْقَصِيرَة: فَتْحَة وَضَمَّة وَكَسْرَة",
+      "madd": "short",
+      "mode": "madd",
+      "letters": [
+        "ذ"
+      ],
+      "environment": "city_night",
+      "music": "city",
+      "questions": 6,
+      "base_speed": 19.94,
+      "speed_step": 0.666,
+      "difficulty": 5,
+      "crawl": 0.586,
+      "hide_cards": false
+    },
+    {
+      "id": 105,
+      "unit": 6,
+      "unit_title": "الوحدة السادسة: العالم من حولي",
+      "letter": "ذ",
+      "letter_name": "ذال",
+      "stage": "long",
+      "title": "مُدُودُ ذال: ذَا ذُو ذِي",
+      "subtitle": "أَقْرَأُ الْمَدَّ الطَّوِيلَ لِحَرْفِ ذال وَأُمَيِّزُ بَيْنَ الْمَدُود",
+      "madd": "long",
+      "mode": "madd",
+      "letters": [
+        "ذ"
+      ],
+      "environment": "city_night",
+      "music": "city",
+      "questions": 8,
+      "base_speed": 20.05,
+      "speed_step": 0.67,
+      "difficulty": 5,
+      "crawl": 0.588,
+      "hide_cards": false
+    },
+    {
+      "id": 106,
+      "unit": 6,
+      "unit_title": "الوحدة السادسة: العالم من حولي",
+      "letter": "ذ",
+      "letter_name": "ذال",
+      "stage": "words",
+      "title": "كَلِمَاتُ ذال",
+      "subtitle": "أَقْرَأُ كَلِمَاتٍ فِيهَا حَرْفُ ذال",
+      "madd": "words",
+      "mode": "words",
+      "letters": [
+        "ذ"
+      ],
+      "environment": "city_night",
+      "music": "city",
+      "questions": 8,
+      "base_speed": 20.16,
+      "speed_step": 0.674,
+      "difficulty": 5,
+      "crawl": 0.59,
+      "hide_cards": false
+    },
+    {
+      "id": 107,
+      "unit": 6,
+      "unit_title": "الوحدة السادسة: العالم من حولي",
+      "letter": "ظ",
+      "letter_name": "ظاء",
+      "stage": "letter",
+      "title": "حَرْف ظاء",
+      "subtitle": "أَتَعَرَّفُ عَلَى شَكْلِ حَرْفِ ظاء وَأُمَيِّزُهُ بَيْنَ الْحُرُوف",
+      "madd": "letters",
+      "mode": "hunt",
+      "letters": [
         "ظ"
       ],
       "environment": "city_night",
       "music": "city",
-      "questions": 12,
-      "base_speed": 18.0,
-      "speed_step": 0.65,
-      "difficulty": 4,
-      "crawl": 0.59
+      "questions": 6,
+      "base_speed": 20.27,
+      "speed_step": 0.678,
+      "difficulty": 5,
+      "crawl": 0.591,
+      "hide_cards": false
     },
     {
-      "id": 13,
-      "title": "صيد الحروف",
-      "subtitle": "اسمع الحرف واختره",
-      "madd": "letters",
-      "mode": "hunt",
-      "environment": "mountains",
-      "music": "snow",
-      "questions": 14,
-      "base_speed": 17.0,
-      "speed_step": 0.6,
-      "difficulty": 3,
-      "crawl": 0.52
-    },
-    {
-      "id": 14,
-      "title": "أكمل الكلمة",
-      "subtitle": "المقطع الناقص",
-      "madd": "complete",
-      "mode": "complete",
-      "environment": "island",
-      "music": "island",
-      "questions": 16,
-      "base_speed": 18.5,
-      "speed_step": 0.65,
-      "difficulty": 4,
-      "crawl": 0.54
-    },
-    {
-      "id": 15,
-      "title": "قطار الحروف",
-      "subtitle": "أول مقطع في الكلمة",
-      "madd": "words",
-      "mode": "train",
-      "environment": "forest",
-      "music": "forest",
-      "questions": 16,
-      "base_speed": 19.5,
-      "speed_step": 0.7,
-      "difficulty": 4,
-      "crawl": 0.54
-    },
-    {
-      "id": 16,
-      "title": "ذاكرة الحروف",
-      "subtitle": "تذكّر الصوت واختر",
-      "madd": "mixed",
-      "mode": "memory",
+      "id": 108,
+      "unit": 6,
+      "unit_title": "الوحدة السادسة: العالم من حولي",
+      "letter": "ظ",
+      "letter_name": "ظاء",
+      "stage": "short",
+      "title": "مَدُّ ظاء: ظَ ظُ ظِ",
+      "subtitle": "أَنْطِقُ ظاء مَعَ الْحَرَكَاتِ الْقَصِيرَة: فَتْحَة وَضَمَّة وَكَسْرَة",
+      "madd": "short",
+      "mode": "madd",
+      "letters": [
+        "ظ"
+      ],
       "environment": "city_night",
       "music": "city",
+      "questions": 6,
+      "base_speed": 20.38,
+      "speed_step": 0.682,
+      "difficulty": 5,
+      "crawl": 0.593,
+      "hide_cards": false
+    },
+    {
+      "id": 109,
+      "unit": 6,
+      "unit_title": "الوحدة السادسة: العالم من حولي",
+      "letter": "ظ",
+      "letter_name": "ظاء",
+      "stage": "long",
+      "title": "مُدُودُ ظاء: ظَا ظُو ظِي",
+      "subtitle": "أَقْرَأُ الْمَدَّ الطَّوِيلَ لِحَرْفِ ظاء وَأُمَيِّزُ بَيْنَ الْمَدُود",
+      "madd": "long",
+      "mode": "madd",
+      "letters": [
+        "ظ"
+      ],
+      "environment": "city_night",
+      "music": "city",
+      "questions": 8,
+      "base_speed": 20.49,
+      "speed_step": 0.686,
+      "difficulty": 5,
+      "crawl": 0.594,
+      "hide_cards": false
+    },
+    {
+      "id": 110,
+      "unit": 6,
+      "unit_title": "الوحدة السادسة: العالم من حولي",
+      "letter": "ظ",
+      "letter_name": "ظاء",
+      "stage": "words",
+      "title": "كَلِمَاتُ ظاء",
+      "subtitle": "أَقْرَأُ كَلِمَاتٍ فِيهَا حَرْفُ ظاء",
+      "madd": "words",
+      "mode": "words",
+      "letters": [
+        "ظ"
+      ],
+      "environment": "city_night",
+      "music": "city",
+      "questions": 8,
+      "base_speed": 20.6,
+      "speed_step": 0.69,
+      "difficulty": 5,
+      "crawl": 0.596,
+      "hide_cards": false
+    },
+    {
+      "id": 111,
+      "title": "وادي الزيتون",
+      "subtitle": "صيد الحروف في الوادي",
+      "madd": "letters",
+      "mode": "hunt",
+      "environment": "olivermath",
+      "music": "forest",
+      "questions": 14,
+      "base_speed": 19.0,
+      "speed_step": 0.6,
+      "difficulty": 4,
+      "crawl": 0.55
+    },
+    {
+      "id": 112,
+      "title": "كثبان الصحراء",
+      "subtitle": "أكمل الكلمة على الكثبان",
+      "madd": "complete",
+      "mode": "complete",
+      "environment": "dunas",
+      "music": "desert",
       "questions": 16,
-      "base_speed": 21.0,
-      "speed_step": 0.8,
+      "base_speed": 20.5,
+      "speed_step": 0.65,
+      "difficulty": 4,
+      "crawl": 0.57
+    },
+    {
+      "id": 113,
+      "title": "جزيرة الفردوس",
+      "subtitle": "قطار الحروف على الشاطئ",
+      "madd": "words",
+      "mode": "train",
+      "environment": "paradiso",
+      "music": "island",
+      "questions": 16,
+      "base_speed": 21.5,
+      "speed_step": 0.7,
       "difficulty": 5,
       "crawl": 0.58
     },
     {
-      "id": 17,
+      "id": 114,
+      "title": "ذاكرة الوادي",
+      "subtitle": "تذكّر الصوت واختر",
+      "madd": "mixed",
+      "mode": "memory",
+      "environment": "olivermath",
+      "music": "forest",
+      "questions": 16,
+      "base_speed": 22.5,
+      "speed_step": 0.8,
+      "difficulty": 5,
+      "crawl": 0.6
+    },
+    {
+      "id": 115,
       "title": "بطل الحروف",
-      "subtitle": "المرحلة الأخيرة",
+      "subtitle": "المرحلة الأخيرة في الصحراء",
       "madd": "words",
       "mode": "words",
-      "environment": "city_night",
-      "music": "city",
+      "environment": "dunas",
+      "music": "desert",
       "questions": 20,
       "base_speed": 24.0,
       "speed_step": 1.0,
@@ -1670,6 +6841,27 @@
       "environment": "mountains",
       "music": "snow",
       "sky": "#9FB8D8"
+    },
+    {
+      "id": "olivermath",
+      "title": "وادي الزيتون",
+      "environment": "olivermath",
+      "music": "forest",
+      "sky": "#6E9E7C"
+    },
+    {
+      "id": "dunas",
+      "title": "كثبان الصحراء",
+      "environment": "dunas",
+      "music": "desert",
+      "sky": "#E4B978"
+    },
+    {
+      "id": "paradiso",
+      "title": "جزيرة الفردوس",
+      "environment": "paradiso",
+      "music": "island",
+      "sky": "#39A6C8"
     }
   ],
   "cars": [

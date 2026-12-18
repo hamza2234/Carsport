@@ -1,9 +1,14 @@
 #!/usr/bin/env python3
 """Builds the shared Arabic content database used by both the Unity and Godot builds."""
-import json, os, unicodedata
+import json, os, sys, unicodedata
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "assets_shared", "data", "content.json")
+
+sys_path_added = os.path.dirname(os.path.abspath(__file__))
+if sys_path_added not in sys.path:
+    sys.path.insert(0, sys_path_added)
+from curriculum import UNITS as BOOK_LETTER_UNITS, WORDS as BOOK_WORDS  # noqa: E402
 
 FATHA, DAMMA, KASRA = "\u064e", "\u064f", "\u0650"
 ALIF, WAW, YA = "\u0627", "\u0648", "\u064a"
@@ -17,6 +22,12 @@ LETTER_NAMES = {
     "غ": "غين", "ف": "فاء", "ق": "قاف", "ك": "كاف", "ل": "لام", "م": "ميم",
     "ن": "نون", "ه": "هاء", "و": "واو", "ي": "ياء",
 }
+
+LETTER_NAMES.update({"ة": "تاء مربوطة", "أ": "ألف"})
+
+# Every letter the book teaches, including the ones without their own madd form.
+BOOK_LETTERS = [l for _unit_name, _unit_letters in BOOK_LETTER_UNITS for l in _unit_letters]
+SYLLABLE_LETTERS = [l for l in BOOK_LETTERS if l != "ة"]
 
 # letters taught in the first three levels (short, easy to hear)
 EARLY_LETTERS = ["ب", "ت", "ث", "ج", "ح", "خ", "د", "ر", "س", "م", "ن", "ل"]
@@ -36,6 +47,15 @@ MADDS = [
 
 MADD_LETTER = {"alif": ALIF, "waw": WAW, "ya": YA}
 MADD_VOWEL = {"alif": FATHA, "waw": DAMMA, "ya": KASRA}
+
+STAGE_MADDS = [
+    {"id": "short", "name": "الحركات القصيرة", "mark": FATHA, "vowel": "",
+     "vowel_name": "الحركات", "color": "#81C784",
+     "hint": "الحركة القصيرة: فتحة أو ضمة أو كسرة ( ـَ ـُ ـِ )"},
+    {"id": "long", "name": "المدود الطويلة", "mark": ALIF, "vowel": "",
+     "vowel_name": "المدود", "color": "#4DD0E1",
+     "hint": "المد الطويل: بَا بُو بِي ( ـَا ـُو ـِي )"},
+]
 
 WORDS = [
     ("bab", "بَاب", "الباب", "alif"),
@@ -264,6 +284,9 @@ WORLDS = [
     {"id": "desert", "title": "الصحراء", "environment": "desert", "music": "desert", "sky": "#E0B978"},
     {"id": "island", "title": "الجزيرة", "environment": "island", "music": "island", "sky": "#39A6C8"},
     {"id": "mountains", "title": "جبال ثلجية", "environment": "mountains", "music": "snow", "sky": "#9FB8D8"},
+    {"id": "olivermath", "title": "وادي الزيتون", "environment": "olivermath", "music": "forest", "sky": "#6E9E7C"},
+    {"id": "dunas", "title": "كثبان الصحراء", "environment": "dunas", "music": "desert", "sky": "#E4B978"},
+    {"id": "paradiso", "title": "جزيرة الفردوس", "environment": "paradiso", "music": "island", "sky": "#39A6C8"},
 ]
 
 # The game follows the first-grade reading book (قراءتي الجديدة 2026) unit by
@@ -272,58 +295,100 @@ WORLDS = [
 BOOK_UNITS = [
     {"title": "الوحدة الأولى: أسرتي", "letters": ["ب", "م", "د", "ف"],
      "environment": "city", "music": "city"},
-    {"title": "الوحدة الثانية: مدرستي", "letters": ["ر", "س", "ن", "ت"],
-     "environment": "forest", "music": "forest"},
-    {"title": "الوحدة الثالثة: وطني", "letters": ["و", "ي", "ق", "ل", "ط", "ع"],
-     "environment": "desert", "music": "desert"},
+    {"title": "الوحدة الثانية: مدرستي", "letters": ["ر", "س", "ن", "ت", "ة"],
+     "environment": "olivermath", "music": "forest"},
+    {"title": "الوحدة الثالثة: وطني", "letters": ["و", "ي", "ق", "ل", "ع"],
+     "environment": "dunas", "music": "desert"},
     {"title": "الوحدة الرابعة: صحتي وبيئتي", "letters": ["ح", "ش", "ز", "ج", "ص"],
-     "environment": "island", "music": "island"},
-    {"title": "الوحدة الخامسة: هواياتي وألعابي", "letters": ["ا", "ض", "خ", "ث", "ك"],
+     "environment": "paradiso", "music": "island"},
+    {"title": "الوحدة الخامسة: هواياتي وألعابي", "letters": ["أ", "ض", "خ", "ث", "ك"],
      "environment": "mountains", "music": "snow"},
     {"title": "الوحدة السادسة: العالم من حولي", "letters": ["غ", "ه", "ذ", "ظ"],
      "environment": "city_night", "music": "city"},
 ]
 
-LEVELS = []
-for _i, _unit in enumerate(BOOK_UNITS):
-    _letters = _unit["letters"]
-    LEVELS.append({
-        "id": 2 * _i + 1,
-        "title": _unit["title"],
-        "subtitle": "حروف الوحدة: " + " ".join(_letters),
-        "madd": "mixed", "mode": "madd", "letters": _letters,
-        "environment": _unit["environment"], "music": _unit["music"],
-        "questions": 12, "base_speed": 9.0 + _i * 1.6,
-        "speed_step": 0.35 + _i * 0.05, "difficulty": 1 + _i // 2,
-        "crawl": 0.42 + _i * 0.03, "hide_cards": _i == 0,
-    })
-    LEVELS.append({
-        "id": 2 * _i + 2,
-        "title": _unit["title"] + " — كلمات",
-        "subtitle": "كلمات من دروس الوحدة",
-        "madd": "words", "mode": "words", "letters": _letters,
-        "environment": _unit["environment"], "music": _unit["music"],
-        "questions": 12, "base_speed": 10.0 + _i * 1.6,
-        "speed_step": 0.40 + _i * 0.05, "difficulty": 2 + _i // 2,
-        "crawl": 0.44 + _i * 0.03,
-    })
+# Every letter of the book is taught in four graded stages, exactly like the
+# lesson order in "كتاب القراءة - الأول الابتدائي": shape, short vowels, the
+# three long madds, then words. Level ids stay sequential so the save file and
+# the level screen can keep unlocking them in order.
+STAGES = [
+    ("letter", "hunt", "letters", "حَرْف {name}",
+     "أَتَعَرَّفُ عَلَى شَكْلِ حَرْفِ {name} وَأُمَيِّزُهُ بَيْنَ الْحُرُوف", 6),
+    ("short", "madd", "short", "مَدُّ {name}: {shorts}",
+     "أَنْطِقُ {name} مَعَ الْحَرَكَاتِ الْقَصِيرَة: فَتْحَة وَضَمَّة وَكَسْرَة", 6),
+    ("long", "madd", "long", "مُدُودُ {name}: {longs}",
+     "أَقْرَأُ الْمَدَّ الطَّوِيلَ لِحَرْفِ {name} وَأُمَيِّزُ بَيْنَ الْمَدُود", 8),
+    ("words", "words", "words", "كَلِمَاتُ {name}",
+     "أَقْرَأُ كَلِمَاتٍ فِيهَا حَرْفُ {name}", 8),
+]
 
+
+def _stage_texts(letter):
+    short = " ".join(letter + mark for mark in (FATHA, DAMMA, KASRA))
+    if letter == "أ":
+        short = "أَ أُ إِ"
+    longs = []
+    for m in MADDS:
+        if letter == MADD_LETTER[m["id"]]:
+            continue
+        longs.append(letter + MADD_VOWEL[m["id"]] + MADD_LETTER[m["id"]])
+    if letter == "أ":
+        longs = ["آ"]
+    return short, " ".join(longs)
+
+
+LEVELS = []
+_lid = 0
+for _ui, _unit in enumerate(BOOK_UNITS):
+    for _letter in _unit["letters"]:
+        _name = LETTER_NAMES[_letter]
+        _short, _long = _stage_texts(_letter)
+        for _stage, _mode, _madd, _title, _objective, _q in STAGES:
+            if _stage in ("short", "long") and not (_short if _stage == "short" else _long):
+                continue
+            if _stage in ("short", "long") and _letter == "ة":
+                continue
+            _lid += 1
+            _t = _title.format(name=_name, shorts=_short, longs=_long)
+            LEVELS.append({
+                "id": _lid,
+                "unit": _ui + 1,
+                "unit_title": _unit["title"],
+                "letter": _letter,
+                "letter_name": _name,
+                "stage": _stage,
+                "title": _t,
+                "subtitle": _objective.format(name=_name),
+                "madd": _madd,
+                "mode": _mode,
+                "letters": [_letter],
+                "environment": _unit["environment"],
+                "music": _unit["music"],
+                "questions": _q,
+                "base_speed": round(8.5 + _lid * 0.11, 2),
+                "speed_step": round(0.25 + _lid * 0.004, 3),
+                "difficulty": min(5, 1 + _lid // 24),
+                "crawl": round(0.42 + _lid * 0.0016, 3),
+                "hide_cards": _lid <= 3,
+            })
+
+# Stage races on the three imported SuperTuxKart-style tracks.
 LEVELS += [
-    {"id": 13, "title": "صيد الحروف", "subtitle": "اسمع الحرف واختره", "madd": "letters", "mode": "hunt",
-     "environment": "mountains", "music": "snow", "questions": 14, "base_speed": 17.0, "speed_step": 0.60,
-     "difficulty": 3, "crawl": 0.52},
-    {"id": 14, "title": "أكمل الكلمة", "subtitle": "المقطع الناقص", "madd": "complete", "mode": "complete",
-     "environment": "island", "music": "island", "questions": 16, "base_speed": 18.5, "speed_step": 0.65,
-     "difficulty": 4, "crawl": 0.54},
-    {"id": 15, "title": "قطار الحروف", "subtitle": "أول مقطع في الكلمة", "madd": "words", "mode": "train",
-     "environment": "forest", "music": "forest", "questions": 16, "base_speed": 19.5, "speed_step": 0.70,
-     "difficulty": 4, "crawl": 0.54},
-    {"id": 16, "title": "ذاكرة الحروف", "subtitle": "تذكّر الصوت واختر", "madd": "mixed", "mode": "memory",
-     "environment": "city_night", "music": "city", "questions": 16, "base_speed": 21.0, "speed_step": 0.80,
-     "difficulty": 5, "crawl": 0.58},
-    {"id": 17, "title": "بطل الحروف", "subtitle": "المرحلة الأخيرة", "madd": "words", "mode": "words",
-     "environment": "city_night", "music": "city", "questions": 20, "base_speed": 24.0, "speed_step": 1.00,
-     "difficulty": 5, "crawl": 0.64},
+    {"id": _lid + 1, "title": "وادي الزيتون", "subtitle": "صيد الحروف في الوادي",
+     "madd": "letters", "mode": "hunt", "environment": "olivermath", "music": "forest",
+     "questions": 14, "base_speed": 19.0, "speed_step": 0.6, "difficulty": 4, "crawl": 0.55},
+    {"id": _lid + 2, "title": "كثبان الصحراء", "subtitle": "أكمل الكلمة على الكثبان",
+     "madd": "complete", "mode": "complete", "environment": "dunas", "music": "desert",
+     "questions": 16, "base_speed": 20.5, "speed_step": 0.65, "difficulty": 4, "crawl": 0.57},
+    {"id": _lid + 3, "title": "جزيرة الفردوس", "subtitle": "قطار الحروف على الشاطئ",
+     "madd": "words", "mode": "train", "environment": "paradiso", "music": "island",
+     "questions": 16, "base_speed": 21.5, "speed_step": 0.7, "difficulty": 5, "crawl": 0.58},
+    {"id": _lid + 4, "title": "ذاكرة الوادي", "subtitle": "تذكّر الصوت واختر",
+     "madd": "mixed", "mode": "memory", "environment": "olivermath", "music": "forest",
+     "questions": 16, "base_speed": 22.5, "speed_step": 0.8, "difficulty": 5, "crawl": 0.6},
+    {"id": _lid + 5, "title": "بطل الحروف", "subtitle": "المرحلة الأخيرة في الصحراء",
+     "madd": "words", "mode": "words", "environment": "dunas", "music": "desert",
+     "questions": 20, "base_speed": 24.0, "speed_step": 1.0, "difficulty": 5, "crawl": 0.64},
 ]
 
 
@@ -348,17 +413,37 @@ def letter_forms(ch: str) -> dict:
 
 def build():
     syllables = []
+    for letter in SYLLABLE_LETTERS:
+        for vid, mark in (("fatha", FATHA), ("damma", DAMMA), ("kasra", KASRA)):
+            text = letter + mark
+            if letter == "أ" and vid == "kasra":
+                text = "إ"
+            syllables.append({
+                "id": f"short_{vid}_{ord(letter)}",
+                "text": text,
+                "letter": letter,
+                "letter_name": LETTER_NAMES[letter],
+                "madd": "short",
+                "kind": "short",
+                "audio": f"sh_{vid}_{ord(letter)}",
+            })
     for m in MADDS:
-        for letter in LETTERS:
+        for letter in SYLLABLE_LETTERS:
             if letter == MADD_LETTER[m["id"]]:
                 continue
-            text = letter + MADD_VOWEL[m["id"]] + MADD_LETTER[m["id"]]
+            if letter == "أ":
+                if m["id"] != "alif":
+                    continue
+                text = "آ"
+            else:
+                text = letter + MADD_VOWEL[m["id"]] + MADD_LETTER[m["id"]]
             syllables.append({
                 "id": f"{m['id']}_{letter}",
                 "text": text,
                 "letter": letter,
                 "letter_name": LETTER_NAMES[letter],
                 "madd": m["id"],
+                "kind": "long",
                 "audio": f"syl_{m['id']}_{ord(letter)}",
             })
 
@@ -371,18 +456,45 @@ def build():
                 return st, word[len(st):]
         return "", word
 
+    book_words = set()
+    for texts in BOOK_WORDS.values():
+        book_words.update(texts)
+
     words = []
+    seen_words = set()
     for w in WORDS:
+        if w[1] not in book_words:
+            continue
         lead, rest = split_lead(w[1])
+        seen_words.add(w[1])
         words.append({"id": w[0], "text": w[1], "hint": w[2], "madd": w[3],
                       "audio": f"word_{w[0]}", "lead": lead, "rest": rest})
+
+    # One vocabulary set per letter, straight from the book lessons, so a
+    # single-letter level only ever shows words that letter appears in.
+    for letter, texts in BOOK_WORDS.items():
+        for i, text in enumerate(texts):
+            if text in seen_words:
+                continue
+            seen_words.add(text)
+            lead, rest = split_lead(text)
+            madd = ""
+            for sy in syllables:
+                if sy["text"] == lead and sy["kind"] == "long":
+                    madd = sy["madd"]
+                    break
+            wid = f"{ord(letter)}_{i}"
+            words.append({"id": wid, "text": text,
+                          "hint": "كلمة فيها حرف " + LETTER_NAMES.get(letter, letter),
+                          "madd": madd, "letter": letter,
+                          "audio": f"word_{wid}", "lead": lead, "rest": rest})
 
     data = {
         "meta": {"version": 2, "title": "سباق الحروف العربية", "author": "Arabic Letters Racing"},
         "letters": [{"char": l, "name": LETTER_NAMES[l],
                      "audio": f"letter_{ord(l)}",
-                     "forms": letter_forms(l)} for l in LETTERS],
-        "madds": MADDS,
+                     "forms": letter_forms(l)} for l in BOOK_LETTERS],
+        "madds": MADDS + STAGE_MADDS,
         "syllables": syllables,
         "words": words,
         "levels": LEVELS,

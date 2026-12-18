@@ -13,6 +13,18 @@ Repository notes for coding agents working on Arabic Letters Racing.
 - `.github/workflows/android.yml` — builds a debug APK on every push and uploads it to the
   `apk-latest` GitHub release.
 
+## Curriculum rules
+
+- All content comes from `tools/curriculum.py` (كتاب القراءة — الأول الابتدائي): 6 units,
+  their letters, and a word list per letter. Never add letters or words from outside the
+  book. `gen_content.py` builds one level per letter and stage, in book order:
+  `letter` (hunt) → `short` (بَ بُ بِ) → `long` (بَا بُو بِي) → `words`.
+- Level ids must stay sequential from 1; the level screen and `SaveGame` unlock by id.
+  The five challenge races are appended last (ids after the curriculum levels).
+- `question_builder.gd` matches the two book stages through `kind` (`short` / `long`),
+  not through the madd id, and a single-letter hunt level draws its distractors from all
+  letters.
+
 ## Commands
 
 ```bash
@@ -23,6 +35,9 @@ godot --path godot/ArabicLettersRacing
 # question sets (3 options, exactly 1 correct) plus the memory-mode reveal
 xvfb-run -a godot --path godot/ArabicLettersRacing --rendering-driver opengl3 \
   --audio-driver Dummy res://tests/dev_harness.tscn
+
+# every level must build a valid question set (run after touching content/levels)
+godot --headless --path godot/ArabicLettersRacing --script res://tests/check_levels.gd
 
 # Android debug APK
 cd godot/ArabicLettersRacing
