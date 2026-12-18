@@ -673,7 +673,7 @@ func _add_signs(holder: Node3D, count: int, cfg: Dictionary) -> void:
 
 func _add_cones(holder: Node3D, count: int, cfg: Dictionary) -> void:
 	for i in count:
-		var x := _side_x(5.4, 6.6)
+		var x := _side_x(6.2, 7.4)
 		var z := -_rng.randf_range(0.0, CHUNK_LEN)
 		if _rng.randf() < 0.6:
 			_no_shadow(ModelKit.spawn(holder, "roads", "construction-cone", Vector3(x, -0.05, z), 0.0, 0.9))
@@ -794,7 +794,7 @@ func _add_grass(holder: Node3D, count: int, cfg: Dictionary) -> void:
 	var xf: Transform3D = entry.get("xform", Transform3D.IDENTITY)
 	var t: Array = []
 	for i in count:
-		var x := _side_x(5.2, 30.0)
+		var x := _side_x(6.0, 30.0)
 		var z := -_rng.randf_range(0.0, CHUNK_LEN)
 		var sc := _rng.randf_range(0.8, 1.8)
 		var basis := Basis(Vector3.UP, _rng.randf_range(0.0, TAU)).scaled(Vector3(sc, sc, sc))
@@ -813,7 +813,7 @@ func _add_flowers(holder: Node3D, count: int, cfg: Dictionary) -> void:
 		var xf: Transform3D = entry.get("xform", Transform3D.IDENTITY)
 		var t: Array = []
 		for i in per:
-			var x := _side_x(5.0, 20.0)
+			var x := _side_x(6.0, 20.0)
 			var z := -_rng.randf_range(0.0, CHUNK_LEN)
 			var sc := _rng.randf_range(0.9, 1.7)
 			var basis := Basis(Vector3.UP, _rng.randf_range(0.0, TAU)).scaled(Vector3(sc, sc, sc))

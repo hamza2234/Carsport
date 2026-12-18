@@ -41,6 +41,11 @@ xvfb-run -a godot --path godot/ArabicLettersRacing --rendering-driver opengl3 \
 # every level must build a valid question set (run after touching content/levels)
 godot --headless --path godot/ArabicLettersRacing --script res://tests/check_levels.gd
 
+# one word stage played to the end (pass "word_end" for the other stage); asserts
+# six correct answers, the finish arch and three stars
+xvfb-run -a godot --path godot/ArabicLettersRacing --rendering-driver opengl3 \
+  --audio-driver Dummy res://tests/word_level_check.tscn -- word_start
+
 # Android debug APK
 cd godot/ArabicLettersRacing
 godot --headless --export-debug "Android" build/android/ArabicLettersRacing.apk
