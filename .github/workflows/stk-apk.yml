@@ -94,7 +94,7 @@ jobs:
           echo "sdk.dir=$HOME/android-sdk" > local.properties
           chmod +x gradlew
           ./gradlew --no-daemon --stacktrace assembleDebug \
-            -Pcompile_arch=aarch64 -Pndk_version=28.1.13356709 \
+            -Pcompile_arch=arm64-v8a -Pndk_version=28.1.13356709 \
             -Pcompile_sdk_version=35 -Ptarget_sdk_version=35 -Pmin_sdk_version=21 \
             -Pversion_name=git -Pversion_code=1 \
             -Ppackage_name=org.supertuxkart.stk_dbg \
