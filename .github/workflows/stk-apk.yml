@@ -25,7 +25,7 @@ jobs:
 
       - name: Fetch SuperTuxKart and apply the learning mode
         run: |
-          git clone --depth 1 https://github.com/supertuxkart/stk-code.git stk-src
+          git clone --depth 1 --branch 1.5 https://github.com/supertuxkart/stk-code.git stk-src
           ./stk/apply_to_stk.sh stk-src
           python3 stk/patch_android.py stk-src
 
