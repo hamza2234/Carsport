@@ -1,0 +1,75 @@
+name: Build Android APK (SuperTuxKart + Arabic learning)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [feature/stk-arabic-learning]
+    paths: ['stk/**', '.github/workflows/stk-apk.yml']
+
+jobs:
+  apk:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install build tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            build-essential autoconf automake libtool pkg-config git curl unzip xz-utils \
+            flex bison python3 python3-pip imagemagick cmake meson ninja-build \
+            vorbis-tools pngquant advancecomp optipng libjpeg-turbo-progs gettext \
+            default-jdk
+          sudo pip3 install mako packaging
+
+      - name: Fetch SuperTuxKart and apply the learning mode
+        run: |
+          git clone --depth 1 https://github.com/supertuxkart/stk-code.git stk-src
+          ./stk/apply_to_stk.sh stk-src
+
+      - name: Fetch the Android library sources
+        run: |
+          curl -L -o deps.tar.xz \
+            https://github.com/supertuxkart/dependencies/releases/download/1.5/dependencies-android-src.tar.xz
+          mkdir -p stk-src/lib
+          tar -xJf deps.tar.xz -C stk-src/lib
+
+      - name: Install Android SDK and NDK
+        run: |
+          export ANDROID_HOME=$HOME/android-sdk
+          export ANDROID_SDK_ROOT=$ANDROID_HOME
+          mkdir -p "$ANDROID_HOME/cmdline-tools"
+          curl -sL -o tools.zip https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip
+          unzip -q tools.zip -d "$ANDROID_HOME/cmdline-tools"
+          mv "$ANDROID_HOME/cmdline-tools/cmdline-tools" "$ANDROID_HOME/cmdline-tools/latest"
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" \
+            "platform-tools" "platforms;android-35" "build-tools;35.0.0" "ndk;28.1.13356709"
+          ln -sfn "$ANDROID_HOME" stk-src/android/android-sdk
+          ln -sfn "$ANDROID_HOME/ndk/28.1.13356709" stk-src/android/android-ndk
+
+      - name: Build the APK
+        working-directory: stk-src/android
+        env:
+          SDK_PATH: ${{ github.workspace }}/stk-src/android/android-sdk
+          NDK_PATH: ${{ github.workspace }}/stk-src/android/android-ndk
+          COMPILE_ARCH: aarch64
+          BUILD_TYPE: debug
+        run: |
+          chmod +x *.sh gradlew
+          ./generate_assets.sh
+          ./make_deps.sh
+          ./make.sh -j"$(nproc)"
+
+      - name: Collect the APK
+        run: |
+          find stk-src -name "*.apk" -print
+          mkdir -p out
+          find stk-src -name "*.apk" -exec cp {} out/ \;
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stk-arabic-learning-apk
+          path: out/*.apk
+          if-no-files-found: error
