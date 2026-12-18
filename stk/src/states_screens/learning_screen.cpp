@@ -18,6 +18,8 @@
 #include "guiengine/widgets/progress_bar_widget.hpp"
 #include "learning/curriculum_data.hpp"
 #include "learning/learning_progress.hpp"
+#include "learning/learning_session.hpp"
+#include "race/race_manager.hpp"
 #include "states_screens/state_manager.hpp"
 #include "utils/string_utils.hpp"
 #include "utils/translation.hpp"
@@ -34,9 +36,10 @@ LearningScreen::LearningScreen() : Screen("learning.stkgui")
     m_question = 0;
     m_correct  = 0;
     m_wrong    = 0;
-    m_answered = false;
-    m_finished = false;
-    m_next_in  = 0.0f;
+    m_answered  = false;
+    m_finished  = false;
+    m_race_mode = false;
+    m_next_in   = 0.0f;
 }   // LearningScreen
 
 // ----------------------------------------------------------------------------
@@ -53,6 +56,20 @@ void LearningScreen::select_level(int level_index)
     m_finished = false;
     m_next_in  = 0.0f;
 }   // select_level
+
+// ----------------------------------------------------------------------------
+void LearningScreen::ask_race_question()
+{
+    LearningSession* session = LearningSession::get();
+    m_race_mode = true;
+    m_level     = session->get_level();
+    m_finished  = false;
+    m_correct   = 0;
+    m_wrong     = 0;
+    const LearningLevel& level = LearningData::g_levels[m_level];
+    m_question  = session->next_question(level.m_question_count);
+    push();
+}   // ask_race_question
 
 // ----------------------------------------------------------------------------
 void LearningScreen::init()
@@ -151,6 +168,30 @@ void LearningScreen::answer(int chosen)
     m_answered = true;
     LabelWidget* feedback = getWidget<LabelWidget>("feedback");
 
+    if (m_race_mode)
+    {
+        bool ok = (chosen == q.m_answer);
+        LearningSession::get()->record_answer(ok);
+        if (feedback)
+        {
+            if (ok)
+                feedback->setText(_("Well done! Take the boost."), true);
+            else
+            {
+                stringw wrong = _("Try again. The answer is: ");
+                wrong += StringUtils::utf8ToWide(q.m_options[q.m_answer]);
+                feedback->setText(wrong, true);
+            }
+        }
+        m_next_in = ok ? 0.9f : 1.6f;
+        for (int i = 0; i < 3; i++)
+        {
+            ButtonWidget* b = getWidget<ButtonWidget>(OPTION_IDS[i]);
+            if (b) b->setActive(false);
+        }
+        return;
+    }
+
     if (chosen == q.m_answer)
     {
         m_correct++;
@@ -233,6 +274,19 @@ void LearningScreen::finish_level()
 void LearningScreen::onUpdate(float dt)
 {
     Screen::onUpdate(dt);
+    if (m_race_mode)
+    {
+        if (!m_answered) return;
+        m_next_in -= dt;
+        if (m_next_in <= 0.0f)
+        {
+            m_answered  = false;
+            m_race_mode = false;
+            LearningSession::get()->finish_question();
+            StateManager::get()->escapePressed();
+        }
+        return;
+    }
     if (m_finished || !m_answered) return;
     m_next_in -= dt;
     if (m_next_in <= 0.0f)
@@ -267,6 +321,22 @@ void LearningScreen::eventCallback(Widget* widget, const std::string& name,
     if (name == "opt0") { answer(0); return; }
     if (name == "opt1") { answer(1); return; }
     if (name == "opt2") { answer(2); return; }
+    if (name == "start_race")
+    {
+        LearningSession::get()->start_level(m_level);
+        StateManager::get()->enterGameState();
+        RaceManager::get()->startSingleRace("olivermath", 2, false);
+        return;
+    }
+    for (int u = 0; u < 6; u++)
+    {
+        if (name == "unit" + StringUtils::toString(u))
+        {
+            select_level(LearningData::g_unit_first_level[u]);
+            refresh();
+            return;
+        }
+    }
     if (name == "replay")
     {
         select_level(m_level);

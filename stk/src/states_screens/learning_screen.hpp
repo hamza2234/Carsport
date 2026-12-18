@@ -31,6 +31,7 @@ class LearningScreen : public GUIEngine::Screen,
     int   m_wrong;
     bool  m_answered;
     bool  m_finished;
+    bool  m_race_mode;
     float m_next_in;
 
     LearningScreen();
@@ -42,6 +43,8 @@ class LearningScreen : public GUIEngine::Screen,
 
 public:
     void select_level(int level_index);
+    /** Asked by LearningSession when a gift box is collected during a race. */
+    void ask_race_question();
     int  get_level() const { return m_level; }
 
     void init() OVERRIDE;

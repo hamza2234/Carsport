@@ -42,6 +42,24 @@ if "LearningScreen" not in s:
 
     if(name=="user-id")''', 1)
     open(p, "w", encoding="utf-8").write(s)
-print("patched main menu")
+# 3. gift boxes become questions
+p = stk + "/src/karts/kart.cpp"
+s = open(p, encoding="utf-8").read()
+if "LearningSession" not in s:
+    s = s.replace('#include "karts/kart.hpp"',
+                  '#include "karts/kart.hpp"\n#include "learning/learning_session.hpp"', 1)
+    s = s.replace('''    case Item::ITEM_BONUS_BOX  :
+        {
+            m_powerup->hitBonusBox(*item_state);
+            break;
+        }''','''    case Item::ITEM_BONUS_BOX  :
+        {
+            if (LearningSession::get()->on_gift_box(this))
+                break;
+            m_powerup->hitBonusBox(*item_state);
+            break;
+        }''', 1)
+    open(p, "w", encoding="utf-8").write(s)
+print("patched main menu and gift boxes")
 PY
 echo "learning mode applied to $STK"

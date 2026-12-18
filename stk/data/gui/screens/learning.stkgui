@@ -17,9 +17,21 @@
         <label id="score" height="fit" text_align="center" text="" />
     </div>
 
-    <div x="4%" y="94%" width="92%" height="6%" layout="horizontal-row">
-        <icon-button id="prev_level" width="48" height="48" icon="gui/icons/back.png" />
-        <button id="replay" width="fit" text="Replay" I18N="Learning screen" />
-        <button id="next_level" width="fit" text="Next level" I18N="Learning screen" />
+    <div x="4%" y="90%" width="92%" height="10%" layout="vertical-row">
+        <div width="100%" height="5%" layout="horizontal-row">
+            <button id="unit0" width="fit" text="Unit 1" I18N="Learning screen" />
+            <button id="unit1" width="fit" text="Unit 2" I18N="Learning screen" />
+            <button id="unit2" width="fit" text="Unit 3" I18N="Learning screen" />
+            <button id="unit3" width="fit" text="Unit 4" I18N="Learning screen" />
+            <button id="unit4" width="fit" text="Unit 5" I18N="Learning screen" />
+            <button id="unit5" width="fit" text="Unit 6" I18N="Learning screen" />
+        </div>
+        <div width="100%" height="5%" layout="horizontal-row">
+            <icon-button id="prev_level" width="48" height="48" icon="gui/icons/back.png" />
+            <button id="replay" width="fit" text="Replay" I18N="Learning screen" />
+            <button id="next_level" width="fit" text="Next level" I18N="Learning screen" />
+            <button id="start_race" width="fit" text="Race with this lesson"
+                    I18N="Learning screen" />
+        </div>
     </div>
 </stkgui>

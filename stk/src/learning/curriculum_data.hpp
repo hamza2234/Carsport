@@ -17,6 +17,7 @@ struct LearningLevel
     const char*             m_objective;
     const char*             m_letter;
     const char*             m_stage;
+    int                     m_unit;
     int                     m_question_count;
     const LearningQuestion* m_questions;
 };
@@ -25,6 +26,8 @@ namespace LearningData
 {
     extern const LearningLevel g_levels[];
     extern const int          g_level_count;
+    /** Index of the first level of each of the six units. */
+    extern const int          g_unit_first_level[6];
 }
 
 #endif
