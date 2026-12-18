@@ -45,6 +45,7 @@ jobs:
             https://github.com/supertuxkart/dependencies/releases/download/1.5/dependencies-android-src.tar.xz
           mkdir -p stk-src/lib
           tar -xJf deps.tar.xz -C stk-src/lib
+          python3 stk/patch_android.py stk-src
 
       - name: Install Android SDK and NDK
         run: |
