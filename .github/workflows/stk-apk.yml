@@ -6,6 +6,9 @@ on:
     branches: [feature/stk-arabic-learning]
     paths: ['stk/**', '.github/workflows/stk-apk.yml']
 
+permissions:
+  contents: write
+
 jobs:
   apk:
     runs-on: ubuntu-22.04

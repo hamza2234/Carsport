@@ -3,6 +3,9 @@ name: APK fast (cached native libs)
 on:
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   apk:
     runs-on: ubuntu-22.04
