@@ -1,36 +1,50 @@
 #!/usr/bin/env python3
-"""Adapt the SuperTuxKart Android build to the released dependency tarball.
+"""Build SuperTuxKart for Android without the optional custom-driver support.
 
-The tarball ships the library sources without a .git directory, so the
-`git clone`/`git submodule` calls in make_deps.sh fail silently and leave an
-empty build dir.  Copy the sources instead.  Mesa is skipped: it only provides
-software GL for x86 emulators and takes a very long time to build.
+The released dependency tarball ships libadrenotools without its
+linkernsbypass submodule, so it cannot be compiled.  adrenotools is only used
+to load user-supplied Vulkan drivers (and by mesa, which only matters for x86
+emulators); phones fall back to the system GLES driver.  Drop both from the
+build instead of failing.
 
 Usage: python3 patch_android.py <path-to-stk-code>
 """
 import sys
 
+ADRENO_MARKER = "    # libadrenotools (for custom vulkan driver(s))"
+MESA_MARKER = '        if [ ! -f "$DIRNAME/deps-$ARCH_OPTION/mesa.stamp" ]; then'
 
-def patch_make_deps(path):
+
+def drop_make_deps_blocks(path):
     s = open(path, encoding="utf-8").read()
+    start = s.find(ADRENO_MARKER)
+    if start < 0:
+        return
+    # The adrenotools and mesa blocks sit inside the same arm64-v8a guard.
+    end = s.find("\n    fi\n", s.find('touch "$DIRNAME/deps-$ARCH_OPTION/mesa.stamp"',
+                                      s.find(MESA_MARKER, start)))
+    if end < 0:
+        return
+    open(path, "w", encoding="utf-8").write(s[:start] + s[end + len("\n    fi\n"):])
+
+
+def drop_android_mk_modules(path):
+    s = open(path, encoding="utf-8").read()
+    for block in ("# libadrenotools\n", "# liblinkernsbypass\n"):
+        i = s.find(block)
+        if i < 0:
+            continue
+        j = s.find("endif\n\n", i)
+        s = s[:i] + s[j + len("endif\n\n"):]
     s = s.replace(
-        'git clone "$DIRNAME/../lib/libadrenotools" '
-        '"$DIRNAME/deps-$ARCH_OPTION/libadrenotools"',
-        'cp -a -f "$DIRNAME/../lib/libadrenotools/." '
-        '"$DIRNAME/deps-$ARCH_OPTION/libadrenotools"')
-    s = s.replace("            git submodule update --init\n", "")
-
-    start = s.find(
-        '        if [ ! -f "$DIRNAME/deps-$ARCH_OPTION/mesa.stamp" ]; then')
-    if start > 0:
-        touch = s.find('touch "$DIRNAME/deps-$ARCH_OPTION/mesa.stamp"', start)
-        end = s.find("\n        fi\n", touch)
-        s = s[:start] + s[end + len("\n        fi\n"):]
-
+        "ifeq ($(TARGET_ARCH_ABI), arm64-v8a)\n"
+        "LOCAL_STATIC_LIBRARIES += libadrenotools liblinkernsbypass\n"
+        "endif\n", "")
+    s = s.replace("-I../lib/libadrenotools/include", "-I../lib/sdl2/include")
     open(path, "w", encoding="utf-8").write(s)
 
 
-def patch_build_gradle(path):
+def drop_gradle_mesa(path):
     s = open(path, encoding="utf-8").read()
     s = s.replace(
         "            if (project.getProperty('compile_arch') == 'all' ||\n"
@@ -41,10 +55,21 @@ def patch_build_gradle(path):
     open(path, "w", encoding="utf-8").write(s)
 
 
+def drop_sdl2_custom_driver(path):
+    try:
+        s = open(path, encoding="utf-8").read()
+    except FileNotFoundError:
+        return
+    s = s.replace("#ifdef __aarch64__", "#if 0")
+    open(path, "w", encoding="utf-8").write(s)
+
+
 def main():
-    root = sys.argv[1].rstrip("/") + "/android"
-    patch_make_deps(root + "/make_deps.sh")
-    patch_build_gradle(root + "/build.gradle")
+    root = sys.argv[1].rstrip("/")
+    drop_make_deps_blocks(root + "/android/make_deps.sh")
+    drop_android_mk_modules(root + "/android/Android.mk")
+    drop_gradle_mesa(root + "/android/build.gradle")
+    drop_sdl2_custom_driver(root + "/lib/sdl2/src/video/android/SDL_androidvulkan.c")
     print("android patch applied")
 
 
