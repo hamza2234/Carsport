@@ -13,6 +13,7 @@ signal menu_pressed
 signal resume_pressed
 signal car_selected(car_id: String)
 signal boost_changed(active: bool)
+signal camera_pressed
 
 var menu: Control
 var levels: Control
@@ -69,6 +70,7 @@ func _ready() -> void:
 	hud.tutorial_closed.connect(func() -> void: tutorial_closed.emit())
 	hud.listen_pressed.connect(func() -> void: listen_pressed.emit())
 	hud.boost_changed.connect(func(active: bool) -> void: boost_changed.emit(active))
+	hud.camera_pressed.connect(func() -> void: camera_pressed.emit())
 	profile.done.connect(func() -> void: show_only("menu"))
 	result.retry_pressed.connect(func() -> void: retry_pressed.emit())
 	result.next_pressed.connect(func() -> void: next_pressed.emit())

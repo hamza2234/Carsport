@@ -6,6 +6,7 @@ signal continue_pressed
 signal tutorial_closed
 signal listen_pressed
 signal boost_changed(active: bool)
+signal camera_pressed
 
 var _hearts: Array[TextureRect] = []
 var _avatar: TextureRect
@@ -36,6 +37,8 @@ var _current_target := ""
 var _toast: Label
 var _auto_hide_timer := -1.0
 var _pedal: Button
+var _pedal_hint: Label
+var _cam_btn: Button
 var _target_chip: PanelContainer
 var _target_label: Label
 var _speed_fx: ColorRect
@@ -104,11 +107,27 @@ func _build() -> void:
 	top.add_child(_streak_label)
 	top.add_child(UiTheme.spacer())
 
+	var side := VBoxContainer.new()
+	side.add_theme_constant_override("separation", 10)
+	side.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
+	side.offset_left = -96
+	side.offset_top = 22
+	side.offset_right = -20
+	side.offset_bottom = 190
+	side.alignment = BoxContainer.ALIGNMENT_BEGIN
+	add_child(side)
+
 	var pause := UiTheme.icon_button("pause", 64)
 	pause.pressed.connect(func() -> void:
 		Sound.play_sfx("click")
 		pause_pressed.emit())
-	top.add_child(pause)
+	side.add_child(pause)
+
+	_cam_btn = UiTheme.icon_button("camera", 70)
+	_cam_btn.pressed.connect(func() -> void:
+		Sound.play_sfx("click")
+		camera_pressed.emit())
+	side.add_child(_cam_btn)
 
 	var question_row := UiTheme.hbox(10)
 	question_row.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
@@ -260,6 +279,20 @@ func _build_pedal() -> void:
 	_pedal.button_down.connect(func() -> void: boost_changed.emit(true))
 	_pedal.button_up.connect(func() -> void: boost_changed.emit(false))
 	add_child(_pedal)
+
+	_pedal_hint = UiTheme.label("اضغط بانزين للانطلاق", 22, Color(1, 1, 1, 0.92), "bold", HORIZONTAL_ALIGNMENT_RIGHT)
+	_pedal_hint.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT)
+	_pedal_hint.offset_left = -300
+	_pedal_hint.offset_top = -232
+	_pedal_hint.offset_right = -22
+	_pedal_hint.offset_bottom = -196
+	_pedal_hint.visible = false
+	add_child(_pedal_hint)
+
+
+func set_pedal_hint(visible_now: bool) -> void:
+	if _pedal_hint != null:
+		_pedal_hint.visible = visible_now
 
 
 func _build_avatar() -> Control:

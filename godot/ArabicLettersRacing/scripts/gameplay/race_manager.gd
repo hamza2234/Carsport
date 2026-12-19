@@ -55,6 +55,11 @@ const GIFT_AHEAD := 260.0
 ## Roadside boards that repeat the element being asked, so the sound the child
 ## hears is also the shape the child sees while driving to the gates.
 const LessonSignScript := preload("res://scripts/world/lesson_sign.gd")
+## Traffic police car parked on the shoulder beside the question being asked.
+const PoliceScript := preload("res://scripts/gameplay/police_checkpoint.gd")
+
+var _police: Node3D
+var _police_side := 1.0
 
 var _signs: Array = []
 var _sign_next_z := 0.0
@@ -128,6 +133,7 @@ func start_level(level: Dictionary) -> void:
 	Sound.start_engine()
 	Sound.duck_music(false)
 	_spawn_lesson_signs(Content.level_color(level))
+	_reset_police()
 
 
 func stop_level() -> void:
@@ -135,6 +141,8 @@ func stop_level() -> void:
 	paused = false
 	Sound.stop_engine()
 	_clear_rows()
+	if is_instance_valid(_police):
+		_police.visible = false
 
 
 func _clear_rows() -> void:
@@ -167,6 +175,53 @@ func _spawn_lesson_signs(color: Color) -> void:
 		_signs.append(sign)
 
 
+func _reset_police() -> void:
+	if not is_instance_valid(_police):
+		_police = PoliceScript.new()
+		_police.name = "Police"
+		add_child(_police)
+	_police.visible = false
+
+
+## Parks the police car on the shoulder of the question the child is driving to and
+## moves it to the next question once the car is 12 m past the old one.
+func _tick_police() -> void:
+	if not is_instance_valid(_police):
+		return
+	var row := _police_row()
+	if row == null:
+		_police.visible = false
+		return
+	var target_z := row.position.z + 6.0
+	if absf(_police.position.z - target_z) > 0.5:
+		_police_side = -_police_side
+		_police.place(target_z, _police_side)
+	else:
+		_police.visible = true
+
+
+func _police_row() -> QuestionRow:
+	var car_z := car.global_position.z
+	var best: QuestionRow = null
+	for row in rows:
+		var r: QuestionRow = row
+		if r.state == 2 or not r.visible:
+			continue
+		# Still the question being asked while the car is within 12 m past it.
+		if r.position.z > car_z + 12.0:
+			continue
+		if best == null or r.position.z > best.position.z:
+			best = r
+	return best
+
+
+func _play_siren() -> void:
+	# Two short police beeps on the prompt, so the stop reads as a checkpoint.
+	Sound.play_sfx("beep", -2.0, 0.62)
+	await get_tree().create_timer(0.18).timeout
+	Sound.play_sfx("beep", -2.0, 0.74)
+
+
 func _set_lesson_text(text: String) -> void:
 	for s in _signs:
 		if is_instance_valid(s):
@@ -194,11 +249,13 @@ func _process(delta: float) -> void:
 		return
 	if _countdown > 0.0:
 		_tick_countdown(delta)
+		_tick_police()
 		return
 
 	_tick_thinking(delta)
 	world.update_for_car(car.global_position.z)
 	_tick_lesson_signs()
+	_tick_police()
 	var car_z := car.global_position.z
 	var car_lane := _car_lane()
 	_tick_reward_gate()
@@ -303,6 +360,7 @@ func _play_prompt(row: QuestionRow) -> void:
 	car.boost = false
 	car.boost_locked = true
 	car.hold = true
+	_play_siren()
 
 
 func _tick_thinking(delta: float) -> void:

@@ -7,6 +7,7 @@ var camera: CameraRig
 var race: RaceManager
 var traffic: Traffic
 var ui: UiRoot
+var showroom: Showroom
 
 var current_level_id := 1
 var in_race := false
@@ -25,6 +26,11 @@ func _ready() -> void:
 	car = CarController.new()
 	car.name = "Car"
 	add_child(car)
+
+	showroom = Showroom.new()
+	showroom.name = "Showroom"
+	add_child(showroom)
+	showroom.set_active(false)
 
 	camera = CameraRig.new()
 	camera.name = "ChaseCamera"
@@ -93,6 +99,7 @@ func _connect_ui() -> void:
 	ui.menu_pressed.connect(_on_menu_pressed)
 	ui.car_selected.connect(_on_car_selected)
 	ui.boost_changed.connect(_on_boost_changed)
+	ui.camera_pressed.connect(_on_camera_pressed)
 
 
 func _on_boost_changed(active: bool) -> void:
@@ -112,10 +119,17 @@ func _enter_menu() -> void:
 	world.reset_chunks()
 	world.apply_environment("city")
 	Sound.play_track("city")
-	camera.attract = true
+	world.visible = false
+	car.visible = false
+	showroom.set_active(true)
+	showroom.refresh_car(SaveGame.selected_car)
+	camera.attract = false
+	camera.lobby = true
+	camera.snap_lobby()
 	ui.show_only("menu")
 	ui.show_pause(false)
 	ui.hud.reset()
+	ui.hud.set_pedal_hint(false)
 	Sound.duck_music(false)
 
 
@@ -126,6 +140,10 @@ func start_level(level_id: int) -> void:
 	current_level_id = level_id
 	in_race = true
 	paused = false
+	showroom.set_active(false)
+	world.visible = true
+	car.visible = true
+	camera.lobby = false
 	camera.attract = false
 	ui.show_only("race")
 	ui.hud.reset()
@@ -211,7 +229,15 @@ func _on_menu_pressed() -> void:
 
 func _on_car_selected(car_id: String) -> void:
 	car.set_car(car_id)
+	showroom.refresh_car(car_id)
 	ui.garage.refresh()
+
+
+func _on_camera_pressed() -> void:
+	if not in_race:
+		return
+	camera.cycle_view()
+	ui.hud.show_toast("زاوية الكاميرا %d" % (camera.view_mode + 1))
 
 
 # ------------------------------------------------------------------ race events
@@ -264,6 +290,7 @@ func _on_countdown_tick(step: int) -> void:
 		ui.hud.show_countdown(str(step))
 	else:
 		ui.hud.show_countdown("انطلق!")
+	ui.hud.set_pedal_hint(step > 0)
 
 
 func _on_race_completed(summary: Dictionary) -> void:
